@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 일반 상대성 이론 (역학과 에너지 Ⅰ 05)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #n05-quiz .opt, #n05-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="n05-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="무거운 천체 둘레로 휘어진 시공간 격자와 휘어 지나가는 빛">
+      <g id="n05-covgrid" fill="none" stroke="#495057" stroke-width="2"></g>
+      <circle cx="800" cy="300" r="40" fill="#ffd43b"/>
+      <path d="M80 120 Q 800 150 1520 330" fill="none" stroke="#74c0fc" stroke-width="5"/>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 크기와 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅰ 시공간과 운동 · 05</p>
+    <h1>일반 상대성 이론</h1>
+    <p class="sub" data-step="1">중력은 휘어진 시공간이다</p>
+  </div>
+  <aside class="script">
+    <p>지금까지 중력을 뉴턴처럼 ‘끌어당기는 힘’으로 다루었습니다. 오늘은 아인슈타인이 중력을 어떻게 다시 보았는지 살펴봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">한 줄로 하면, 질량이 시공간을 휘게 하고 물체와 빛은 그 휘어진 시공간을 따라 움직인다는 생각입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="n05-hook" data-title="첫 추리 — 빛도 중력을 받을까" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>질량이 없는 빛도 중력 때문에 휠까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>만유인력 F = GMm/r²에서 m이 0이면 힘도 0이다.</p>
+      <p class="mt">그렇다면 별빛이 태양 바로 옆을 스쳐 지나도 곧게 갈까?</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>휜다? 곧게 간다? 까닭은?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>뉴턴의 식만 보면 빛은 중력과 상관없어 보입니다. ‘빛은 중력의 영향을 받지 않는다’고 답하는 학생이 많습니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="n05-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>상자 안의 생각 실험에서 블랙홀까지</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">등가 원리</li>
+        <li data-k="②">휘어진 시공간과 중력 렌즈</li>
+        <li data-k="③">중력 시간 지연과 블랙홀</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다. 계산은 g = 10 m/s².</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>아인슈타인은 창문 없는 상자 하나로 생각을 시작했습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 등가 원리 -->
+<section class="slide" id="n05-equiv" data-title="등가 원리" data-part="① 등가 원리">
+  <p class="kicker">① 등가 원리 · 창문 없는 두 상자</p>
+  <h2>지구 위 상자와 가속하는 우주선, 구별할 수 있을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="지표에 놓인 상자와 우주 공간에서 위로 g로 가속하는 우주선 안에서 공이 똑같이 떨어지는 그림">
+        <defs>
+          <marker id="n05e-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+          <marker id="n05e-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+        </defs>
+        <rect x="40" y="320" width="300" height="40" fill="#b2f2bb"/>
+        <rect x="70" y="60" width="240" height="260" fill="#f8f9fa" stroke="#495057" stroke-width="4"/>
+        <circle cx="190" cy="110" r="14" fill="#ff8787"/><circle cx="190" cy="170" r="14" fill="#ff8787" opacity=".5"/><circle cx="190" cy="280" r="14" fill="#ff8787" opacity=".3"/>
+        <line x1="240" y1="110" x2="240" y2="200" stroke="#e03131" stroke-width="5" marker-end="url(#n05e-r)"/>
+        <text x="190" y="390" font-size="20" font-weight="800" fill="#2b8a3e" text-anchor="middle">지표 위 (중력 g)</text>
+        <g data-step="1">
+          <rect x="450" y="60" width="240" height="260" fill="#f8f9fa" stroke="#495057" stroke-width="4"/>
+          <path d="M520 320 L570 370 L620 320 Z" fill="#ffa94d"/>
+          <circle cx="570" cy="110" r="14" fill="#ff8787"/><circle cx="570" cy="170" r="14" fill="#ff8787" opacity=".5"/><circle cx="570" cy="280" r="14" fill="#ff8787" opacity=".3"/>
+          <line x1="720" y1="250" x2="720" y2="90" stroke="#1971c2" stroke-width="5" marker-end="url(#n05e-b)"/>
+          <text x="570" y="44" font-size="19" font-weight="800" fill="#1864ab" text-anchor="middle">위로 가속 a = g</text>
+          <text x="570" y="390" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">우주 공간 (중력 없음)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">위로 가속하는 우주선 안: 공이 바닥으로 ‘떨어지는’ 것처럼 보인다 → 가속도 반대 방향의 <b class="blank" data-n="1" data-step="1">관성력</b></p>
+      <p class="mt" data-step="2">안에서는 어떤 실험으로도 중력과 관성력을 구별할 수 없다 → <b class="blank" data-n="2" data-step="2">등가 원리</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>왼쪽은 지표 위 상자, 공을 놓으면 g로 떨어집니다.</p>
+    <p data-at="1">오른쪽은 중력이 없는 우주에서 위로 g만큼 가속하는 우주선. 공을 놓으면 공은 그 자리에 있고 바닥이 올라와 부딪칩니다. 안에서 보면 공이 g로 떨어지죠. 가속하는 버스에서 몸이 뒤로 쏠리는 것과 같은 빈칸 1번, 관성력입니다.</p>
+    <p data-at="2">창문이 없다면 둘을 구별할 실험이 없습니다. 아인슈타인은 이것을 원리로 삼았습니다. 빈칸 2번, 등가 원리.</p>
+  </aside>
+</section>
+
+<!-- 5 가속 우주선 안의 빛 -->
+<section class="slide soft" id="n05-light" data-title="우주선 안을 가로지르는 빛" data-part="① 등가 원리">
+  <p class="kicker">① 등가 원리 · 빛으로 해 보면</p>
+  <h2>가속하는 우주선 안에서 빛을 수평으로 쏘면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="위로 가속하는 우주선 안에서 수평으로 쏜 빛이 반대편 벽에 더 낮게 닿아 휘어 보이는 그림">
+        <defs><marker id="n05l-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+        <rect x="100" y="50" width="520" height="300" fill="#f8f9fa" stroke="#495057" stroke-width="4"/>
+        <path d="M310 350 L360 395 L410 350 Z" fill="#ffa94d"/>
+        <line x1="680" y1="300" x2="680" y2="110" stroke="#1971c2" stroke-width="5" marker-end="url(#n05l-b)"/>
+        <text x="700" y="210" font-size="18" font-weight="800" fill="#1864ab">가속</text>
+        <rect x="104" y="130" width="26" height="40" fill="#495057"/>
+        <line x1="130" y1="150" x2="616" y2="150" stroke="#adb5bd" stroke-width="3" stroke-dasharray="8 8"/>
+        <text x="610" y="138" font-size="17" fill="#868e96" text-anchor="end">가속하지 않으면 여기</text>
+        <path data-step="1" d="M130 150 Q 380 150 616 270" fill="none" stroke="#fab005" stroke-width="6"/>
+        <g data-step="1"><circle cx="616" cy="270" r="8" fill="#e8590c"/><text x="600" y="300" font-size="18" font-weight="800" fill="#d9480f" text-anchor="end">실제로 닿는 곳</text></g>
+        <text x="740" y="392" font-size="15" fill="#5c677d" text-anchor="end">⚠ 휘는 정도를 크게 과장했습니다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>빛이 건너가는 동안 우주선이 위로 빨라진다</p>
+      <p class="mt" data-step="1">안에서 보면 빛의 길이 아래로 <b class="blank" data-n="3" data-step="1">휜다</b></p>
+      <p class="mt" data-step="2">등가 원리 → 중력이 있는 곳에서도 빛은 휘어야 한다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>왼쪽 벽에서 레이저를 수평으로 쏩니다. 빛은 곧게 가지만, 그동안 우주선은 위로 점점 빨라집니다.</p>
+    <p data-at="1">그래서 빛은 맞은편 벽의 더 낮은 곳에 닿습니다. 안에서 보면 빈칸 3번, 빛의 길이 아래로 휘어요. 던진 공이 포물선을 그리는 것과 같은 모양입니다.</p>
+    <p data-at="2">가속과 중력을 구별할 수 없다면, 지구 위 상자 안에서도 빛은 휘어야 합니다. 첫 추리의 답의 실마리입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 휘어진 시공간 -->
+<section class="slide" id="n05-sheet" data-title="휘어진 시공간" data-part="② 휘어진 시공간">
+  <p class="kicker">② 휘어진 시공간 · 고무판 모형</p>
+  <h2>질량이 시공간을 휘게 한다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="무거운 공이 놓여 깔때기처럼 꺼진 고무판과 그 둘레를 도는 작은 구슬">
+        <g id="n05-funnel" fill="none" stroke="#868e96" stroke-width="2"></g>
+        <circle cx="380" cy="230" r="24" fill="#fab005"/>
+        <g data-step="2"><circle cx="530" cy="178" r="12" fill="#4dabf7"/>
+          <text x="745" y="44" font-size="18" font-weight="800" fill="#1864ab" text-anchor="end">파란 구슬: 꺼진 곳 둘레를 돈다</text></g>
+        <text x="740" y="392" font-size="15" fill="#5c677d" text-anchor="end">⚠ 2차원으로 줄인 비유입니다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">무거운 천체 둘레의 <b class="blank" data-n="4" data-step="1">시공간</b>이 휘어진다</p>
+      <p class="mt" data-step="2">다른 물체는 휘어진 시공간을 따라 움직인다 → 이것이 ‘중력’</p>
+      <p class="mt" data-step="3">빛도 휘어진 시공간을 따라 진행한다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>팽팽한 고무판을 떠올립니다. 3차원 공간과 시간을 2차원 판으로 줄인 비유예요.</p>
+    <p data-at="1">무거운 공을 올리면 판이 꺼집니다. 빈칸 4번, 시공간이 휜다는 것을 이렇게 나타냅니다.</p>
+    <p data-at="2">작은 구슬을 굴리면 꺼진 곳 둘레를 돕니다. 끌어당기는 줄이 없는데도 원운동을 하죠. 아인슈타인은 행성의 공전을 이렇게 설명했습니다.</p>
+    <p data-at="3">질량이 없는 빛도 휘어진 판 위를 지나니 길이 휩니다.</p>
+  </aside>
+</section>
+
+<!-- 7 중력 렌즈 -->
+<section class="slide soft" id="n05-lens" data-title="중력 렌즈" data-part="② 휘어진 시공간">
+  <p class="kicker">② 휘어진 시공간 · 빛이 휘는 증거</p>
+  <h2>무거운 천체가 렌즈처럼 빛을 모은다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="먼 은하의 빛이 앞쪽 은하단 둘레로 휘어 지구에서 두 개의 상으로 보이는 그림">
+        <circle cx="60" cy="200" r="16" fill="#ffd8a8"/><text x="60" y="240" font-size="17" font-weight="800" fill="#d9480f" text-anchor="middle">먼 은하</text>
+        <circle cx="380" cy="200" r="42" fill="#fab005"/><text x="380" y="270" font-size="17" font-weight="800" fill="#e67700" text-anchor="middle">은하단(큰 질량)</text>
+        <circle cx="700" cy="200" r="16" fill="#4dabf7"/><text x="700" y="240" font-size="17" font-weight="800" fill="#1864ab" text-anchor="middle">지구</text>
+        <path d="M60 200 Q 380 120 700 200" fill="none" stroke="#fab005" stroke-width="5"/>
+        <path d="M60 200 Q 380 280 700 200" fill="none" stroke="#fab005" stroke-width="5"/>
+        <g data-step="2"><line x1="700" y1="200" x2="60" y2="40" stroke="#1971c2" stroke-width="2.5" stroke-dasharray="8 6"/><line x1="700" y1="200" x2="60" y2="360" stroke="#1971c2" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <circle cx="60" cy="40" r="14" fill="#ffd8a8" stroke="#1971c2" stroke-width="3"/><circle cx="60" cy="360" r="14" fill="#ffd8a8" stroke="#1971c2" stroke-width="3"/>
+          <text x="90" y="46" font-size="17" font-weight="800" fill="#1864ab">보이는 상</text><text x="90" y="366" font-size="17" font-weight="800" fill="#1864ab">보이는 상</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">무거운 천체 둘레에서 빛이 휘어 여러 상이나 고리로 보인다 → <b class="blank" data-n="5" data-step="1">중력 렌즈</b></p>
+      <p class="mt" data-step="3">1919년 개기 <b class="blank" data-n="6" data-step="3">일식</b> 때 태양 옆 별들의 위치가 예측만큼 어긋나 보였다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>먼 은하에서 나온 빛이 앞쪽에 있는 무거운 은하단 옆을 지나 지구로 옵니다.</p>
+    <p data-at="1">빛이 위아래로 휘어 지구에 모입니다. 빈칸 5번, 중력 렌즈입니다.</p>
+    <p data-at="2">우리는 빛이 들어온 방향의 연장선에서 은하를 봅니다. 그래서 한 은하가 두 곳에, 때로는 고리 모양으로 보여요.</p>
+    <p data-at="3">처음 확인된 것은 1919년 빈칸 6번, 개기 일식 때입니다. 태양이 가려진 틈에 태양 옆 별들을 찍었더니 위치가 어긋나 보였죠. 첫 추리의 답, 빛도 휩니다.</p>
+  </aside>
+</section>
+
+<!-- 8 중력 시간 지연 -->
+<section class="slide" id="n05-time" data-title="중력 시간 지연" data-part="③ 시간 지연과 블랙홀">
+  <p class="kicker">③ 시간 지연과 블랙홀 · 휜 것은 공간만이 아니다</p>
+  <h2>중력이 큰 곳의 시계는 천천히 간다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="지표의 시계와 높은 궤도 위성의 시계 비교, 지표 시계가 더 느리게 간다">
+        <ellipse cx="380" cy="560" rx="520" ry="230" fill="#d0ebff" stroke="#74c0fc" stroke-width="3"/>
+        <g>
+          <circle cx="200" cy="270" r="48" fill="#fff" stroke="#495057" stroke-width="4"/><line x1="200" y1="270" x2="200" y2="236" stroke="#1c3a5e" stroke-width="5"/><line x1="200" y1="270" x2="226" y2="282" stroke="#1c3a5e" stroke-width="4"/>
+          <text x="200" y="348" font-size="19" font-weight="800" fill="#1c3a5e" text-anchor="middle">지표 시계 (중력 큼)</text>
+        </g>
+        <g>
+          <rect x="520" y="40" width="60" height="30" fill="#adb5bd"/><rect x="470" y="48" width="46" height="14" fill="#4dabf7"/><rect x="584" y="48" width="46" height="14" fill="#4dabf7"/>
+          <circle cx="550" cy="140" r="48" fill="#fff" stroke="#495057" stroke-width="4"/><line x1="550" y1="140" x2="550" y2="106" stroke="#1c3a5e" stroke-width="5"/><line x1="550" y1="140" x2="582" y2="140" stroke="#1c3a5e" stroke-width="4"/>
+          <text x="550" y="218" font-size="19" font-weight="800" fill="#1c3a5e" text-anchor="middle">위성 시계 (중력 작음)</text>
+        </g>
+        <text x="740" y="392" font-size="15" fill="#5c677d" text-anchor="end">⚠ 실제 차이는 아주 작습니다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">중력이 큰 곳일수록 시간이 <b class="blank" data-n="7" data-step="1">느리게</b> 흐른다 (중력 시간 지연)</p>
+      <p class="mt" data-step="2">높은 곳의 시계는 지표의 시계보다 <b class="blank" data-n="8" data-step="2">빠르게</b> 간다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>일반 상대성 이론에서 휘는 것은 공간만이 아니라 시간도 포함한 시공간입니다.</p>
+    <p data-at="1">빈칸 7번, 중력이 큰 곳에서 시간은 느리게 흐릅니다. 2010년에는 높이를 겨우 33 cm 다르게 한 원자시계에서도 이 차이가 측정되었습니다.</p>
+    <p data-at="2">그러니 중력이 약한 높은 곳의 시계는 빈칸 8번, 빠르게 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 9 GPS -->
+<section class="slide soft" id="n05-gps" data-title="위성 위치 시스템의 보정" data-part="③ 시간 지연과 블랙홀">
+  <p class="kicker">③ 시간 지연과 블랙홀 · 휴대 전화 지도 속 상대성 이론</p>
+  <h2>위성 시계가 하루에 100만분의 38초 빠르면?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>위성 위치 시스템(GPS): 위성 신호가 오는 데 걸린 시간 × 빛의 속력 = 거리</p>
+      <p class="mt">위성 시계는 지표보다 하루 약 38 μs 빠르다 (빠른 속력에 의한 효과까지 합친 값)</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>38 × 10⁻⁶ s × 3 × 10⁸ m/s ≈ 11 km</p>
+      <p class="mt">그대로 두면 하루에 약 11 km씩 위치가 어긋난다</p>
+      <p class="mt" data-step="3">→ 위성 시계를 미리 <b class="blank" data-n="9" data-step="3">보정</b>해서 쏘아 올린다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>휴대 전화는 여러 위성에서 온 신호의 시간 차이로 위치를 계산합니다. 시간이 곧 거리예요.</p>
+    <p data-at="1">위성은 중력이 약한 높은 곳에 있어 시계가 빠르게 갑니다. 빠르게 움직이는 효과는 반대로 느리게 하지만, 합치면 하루 약 38 마이크로초 빠릅니다.</p>
+    <p data-at="2">빛은 그 사이 약 11 km를 갑니다. 하루만 지나도 지도가 쓸모없어지죠.</p>
+    <p data-at="3">그래서 빈칸 9번, 보정합니다. 상대성 이론이 매일 쓰이는 기술입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 블랙홀 -->
+<section class="slide" id="n05-bh" data-title="블랙홀" data-part="③ 시간 지연과 블랙홀">
+  <p class="kicker">③ 시간 지연과 블랙홀 · 탈출 속도가 빛의 속력이 되면</p>
+  <h2>빛조차 빠져나오지 못하는 천체</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="블랙홀과 사건의 지평선, 지평선 안으로 들어간 빛은 나오지 못하고 바깥을 지나는 빛은 휘어 지나간다">
+        <circle cx="380" cy="200" r="90" fill="#212529" stroke="#e8590c" stroke-width="5" stroke-dasharray="12 8"/>
+        <path d="M20 40 Q 380 20 740 120" fill="none" stroke="#fab005" stroke-width="4"/>
+        <path d="M20 140 Q 200 150 330 190" fill="none" stroke="#fab005" stroke-width="4"/>
+        <g data-step="2"><text x="470" y="320" font-size="19" font-weight="800" fill="#d9480f">↖ 사건의 지평선</text></g>
+        <text x="380" y="380" font-size="17" fill="#5c677d" text-anchor="middle">⚠ 블랙홀을 단순하게 나타낸 그림입니다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>v<sub>탈출</sub> = √(2GM ÷ R) 이 빛의 속력보다 커지면</p>
+      <p class="mt" data-step="1"><b class="blank" data-n="10" data-step="1">빛</b>조차 빠져나오지 못한다 → 블랙홀</p>
+      <p class="mt" data-step="2">빠져나올 수 없는 경계 = <b class="blank" data-n="11" data-step="2">사건의 지평선</b></p>
+      <p class="mt" data-step="3">태양 질량을 반지름 약 3 km, 지구 질량을 약 9 mm로 줄이면 블랙홀</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간 탈출 속도를 떠올립니다. 같은 질량이라도 반지름이 작을수록 탈출 속도가 컸죠.</p>
+    <p data-at="1">반지름을 계속 줄이면 탈출 속도가 빛의 속력을 넘습니다. 빈칸 10번, 빛조차 나오지 못합니다. 그래서 검게 보이는 블랙홀입니다.</p>
+    <p data-at="2">들어가면 다시 나올 수 없는 경계가 빈칸 11번, 사건의 지평선입니다. 그 밖을 지나는 빛은 크게 휘어 지나갑니다.</p>
+    <p data-at="3">탈출 속도 식에 빛의 속력을 넣어 보면 태양은 약 3 km, 지구는 약 9 mm까지 줄여야 합니다. 2019년에는 블랙홀 그림자 사진도 찍혔습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 진공청소기 오해 -->
+<section class="slide soft" id="n05-vacuum" data-title="블랙홀은 진공청소기일까" data-part="③ 시간 지연과 블랙홀">
+  <p class="kicker">③ 시간 지연과 블랙홀 · 흔한 오해</p>
+  <h2>태양이 같은 질량의 블랙홀이 되면 지구는 빨려 들까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 360" aria-label="태양과 같은 질량의 블랙홀 둘레에서 지구 궤도는 그대로라는 비교 그림">
+        <circle cx="190" cy="170" r="130" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="8 8"/>
+        <circle cx="190" cy="170" r="34" fill="#fab005"/><circle cx="320" cy="170" r="12" fill="#4dabf7"/>
+        <text x="190" y="340" font-size="19" font-weight="800" fill="#e67700" text-anchor="middle">태양</text>
+        <g data-step="1"><circle cx="570" cy="170" r="130" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="8 8"/>
+          <circle cx="570" cy="170" r="5" fill="#212529"/><circle cx="700" cy="170" r="12" fill="#4dabf7"/>
+          <text x="570" y="340" font-size="19" font-weight="800" fill="#1c3a5e" text-anchor="middle">같은 질량의 블랙홀</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>멀리서 받는 중력은 질량 M과 거리 r로 정해진다 (F = GMm/r²)</p>
+      <p class="mt" data-step="1">M과 r이 같으면 지구의 궤도와 공전 주기는 <b class="blank" data-n="12" data-step="1">그대로</b></p>
+      <p class="mt" data-step="2">블랙홀이 특별한 것은 아주 가까이 다가갔을 때뿐 (다만 지구는 햇빛을 잃어 얼어붙는다)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>블랙홀은 주변의 모든 것을 진공청소기처럼 빨아들인다고 생각하기 쉽습니다.</p>
+    <p data-at="1">만유인력 식에는 질량과 거리만 있습니다. 태양이 같은 질량의 블랙홀로 바뀌어도 1억 5천만 km 떨어진 지구가 받는 중력은 똑같아요. 빈칸 12번, 궤도는 그대로입니다. 케플러 제3법칙도 그대로 1년이죠.</p>
+    <p data-at="2">블랙홀의 무서운 중력은 반지름이 아주 작아서 아주 가까이 다가갈 수 있을 때만 나타납니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="n05-check" data-title="확인 — 줄 끊긴 엘리베이터" data-part="정리">
+  <p class="kicker">확인 · 등가 원리를 거꾸로 쓰면</p>
+  <h2>줄이 끊겨 자유 낙하하는 엘리베이터 안에서 사람은?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 평소보다 무겁게 느낀다</div>
+    <div class="opt right" data-step="1">㉡ 무게가 없는 것처럼 떠 있다</div>
+    <div class="opt wrong" data-step="1">㉢ 천장으로 세게 밀려 올라간다</div>
+  </div>
+  <p class="big center mt2" data-step="2">아래로 g로 가속 → 위쪽 관성력 mg가 중력을 지운다 — <span class="c-orange">우주 정거장과 같은 까닭</span></p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 사람과 엘리베이터가 함께 g로 떨어지니 바닥을 누르지 않습니다.</p>
+    <p data-at="2">가속도 반대 방향, 곧 위쪽으로 관성력 mg가 생겨 중력과 상쇄됩니다. 지난 시간 우주 정거장 속 우주인과 같습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="n05-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>중력은 휘어진 시공간이다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>등가 원리</b>: 가속하는 우주선 안의 관성력과 중력은 구별할 수 없다 → 빛도 휜다</li>
+    <li data-k="2" data-step="2">질량이 <b>시공간</b>을 휘게 하고, 물체와 빛은 그 휜 시공간을 따라 진행 · <b>중력 렌즈</b>, 1919년 일식 관측</li>
+    <li data-k="3" data-step="3">중력이 큰 곳일수록 시간이 느리게 흐른다 · GPS 위성 시계는 빠르게 가서 <b>보정</b></li>
+    <li data-k="4" data-step="4"><b>블랙홀</b>: 빛도 빠져나오지 못함, 경계는 <b>사건의 지평선</b> · 같은 질량이면 멀리서 받는 중력은 그대로</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 빛이 태양 옆에서 휘는지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="n05-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 똑같은 원자시계를 해수면과 높은 산꼭대기에 두었다. 더 느리게 가는 시계는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 해수면의 시계</div>
+        <div class="opt wrong" data-step="1">㉡ 산꼭대기의 시계</div>
+        <div class="opt wrong" data-step="1">㉢ 둘이 똑같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 태양이 같은 질량의 블랙홀로 바뀌면 지구의 공전 주기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 0에 가까워진다(빨려 든다)</div>
+        <div class="opt right" data-step="2">㉡ 그대로 1년</div>
+        <div class="opt wrong" data-step="2">㉢ 훨씬 길어진다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 중력이 더 큰 해수면의 시간이 느리게 흐릅니다.</p>
+    <p data-at="2">2번은 ㉡. 질량과 거리가 그대로이니 중력도, 케플러 제3법칙의 주기도 그대로입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="n05-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>대야 위의 랩 시공간</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>대야나 둥근 통 위에 랩을 팽팽하게 씌우고 가운데에 무거운 쇠구슬을 올려 보자. 가벼운 구슬을 옆으로 굴리면 어떤 길을 갈까? 가운데 구슬을 더 무거운 것으로 바꾸면 길이 어떻게 달라질까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · Ⅱ 열과 에너지</h3><p>Ⅰ 시공간과 운동을 마칩니다. 다음 단원에서는 기체를 누르거나 데울 때 에너지가 어떻게 오가는지, 단열과 열팽창부터 살펴봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>구슬이 가운데 둘레를 몇 바퀴 돌다 빨려 드는 모습이 나옵니다. 마찰 때문에 빨려 드는 것이라 실제 행성과 다른 점도 함께 짚어 줍니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function add(g, d) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); g.appendChild(p); }
+    /* 고무판 깔때기: 반지름 r인 고리일수록 덜 꺼진다. 화면 높이 y = 150 + 4800 / (r + 20) */
+    var f = document.getElementById("n05-funnel");
+    function cy(r) { return 150 + 4800 / (r + 20); }
+    for (var r = 50; r <= 350; r += 50) { var y = cy(r), ry = r * 0.28; add(f, "M" + (380 - r) + " " + y.toFixed(1) + " A" + r + " " + ry.toFixed(1) + " 0 1 0 " + (380 + r) + " " + y.toFixed(1) + " A" + r + " " + ry.toFixed(1) + " 0 1 0 " + (380 - r) + " " + y.toFixed(1)); }
+    for (var k = 0; k < 16; k++) { var a = k * Math.PI / 8, d = ""; for (var rr = 50; rr <= 350; rr += 10) { var x = 380 + rr * Math.cos(a), yy = cy(rr) + rr * 0.28 * Math.sin(a); d += (rr === 50 ? "M" : " L") + x.toFixed(1) + " " + yy.toFixed(1); } add(f, d); }
+    /* 표지 격자: 가운데(800, 300) 쪽으로 꺼진 가로줄 */
+    var c = document.getElementById("n05-covgrid");
+    for (var j = 0; j < 8; j++) { var y0 = 60 + j * 60, dd = ""; for (var x2 = 0; x2 <= 1600; x2 += 20) { var dx = (x2 - 800) / 260, w = 90 * Math.exp(-dx * dx) * Math.exp(-Math.pow((y0 - 300) / 260, 2)); dd += (x2 ? " L" : "M") + x2 + " " + (y0 + w).toFixed(1); } add(c, dd); }
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

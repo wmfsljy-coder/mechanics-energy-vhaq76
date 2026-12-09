@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 정상파 (역학과 에너지 Ⅲ 05)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-05.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-05.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">역학과 에너지 · Ⅲ 탄성파와 소리 · 05 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 정상파</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 정상파</h2>
+  <ul>
+    <li>반대로 진행하는 같은 파동이 겹쳐 제자리에서 진동하는 것처럼 보이는 합성파 → <b class="blank" data-n="1">정상파</b> (최대 진폭 2A)</li>
+    <li>진동하지 않는 곳 → <b class="blank" data-n="2">마디</b> · 가장 크게 진동하는 곳 → <b class="blank" data-n="3">배</b> · 이웃한 마디 사이 거리 → <b class="blank" data-n="4">λ/2</b></li>
+  </ul>
+
+  <h2>② 현악기 (양 끝이 고정된 줄)</h2>
+  <ul>
+    <li>양 끝은 늘 마디 → L = n × λ/2 → 파장 λ<sub>n</sub> = <b class="blank" data-n="5">2L/n</b> (n = 1, 2, 3 …)</li>
+    <li>L = 0.5 m, v = 200 m/s: n = 1 → <b class="blank" data-n="6">기본 진동</b>, λ<sub>1</sub> = <b class="blank" data-n="7">1</b> m, f<sub>1</sub> = 200 Hz · 2배 진동 400 Hz · 3배 진동 600 Hz</li>
+    <li>정상파가 생기는 정해진 진동수 f<sub>n</sub> = nv/2L → <b class="blank" data-n="8">고유 진동수</b></li>
+    <li>진동하는 길이를 짧게 → 진동수가 <b class="blank" data-n="9">높아진다</b> · 줄의 <b class="blank" data-n="10">장력</b>을 크게 하거나 가는 줄 → 속력↑ → 높은 음</li>
+  </ul>
+
+  <h2>③ 관악기와 공명</h2>
+  <ul>
+    <li>열린 끝 → <b class="blank" data-n="11">배</b> · 막힌 끝 → 마디 · 열린 관 λ<sub>1</sub> = 2L, 닫힌 관 λ<sub>1</sub> = <b class="blank" data-n="12">4L</b> (L = 0.5 m: 340 Hz, 170 Hz)</li>
+    <li>외부 진동수가 고유 진동수와 같을 때 진폭이 크게 커지는 현상 → <b class="blank" data-n="13">공명</b> (그네, 울림통, 소리굽쇠)</li>
+    <li>공명관: 680 Hz, y<sub>2</sub> − y<sub>1</sub> = 0.25 m = λ/2 → λ = 0.5 m → v = fλ = <b class="blank" data-n="14">340</b> m/s</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 양 끝이 고정된 길이 0.6 m인 줄의 기본 진동 파장은? <span class="ans">→ ㉢</span> &nbsp; ㉠ 0.3 m &nbsp; ㉡ 0.6 m &nbsp; ㉢ 1.2 m</p>
+    <p>2. 기타 줄을 눌러 진동하는 길이를 짧게 하면 나는 음은? <span class="ans">→ ㉠</span> &nbsp; ㉠ 높아진다 &nbsp; ㉡ 낮아진다 &nbsp; ㉢ 변하지 않는다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>짧은 빨대 피리가 높은 소리를 내는 까닭을 ‘파장’, ‘진동수’를 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-05.html · 역학과 에너지 Ⅲ 05 정상파</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

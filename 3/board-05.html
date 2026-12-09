@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 정상파 (역학과 에너지 Ⅲ 05)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+  .dtab { width: 100%; border-collapse: collapse; font-size: 28px; margin-top: 8px; }
+  .dtab th, .dtab td { border: 2px solid #ced4da; padding: 14px 16px; text-align: center; }
+  .dtab th { background: #e7f0ff; font-weight: 900; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="양 끝이 고정된 줄에서 제자리에 멈춰 선 듯 진동하는 정상파"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅲ 탄성파와 소리 · 05</p>
+    <h1>정상파</h1>
+    <p class="sub" data-step="1">악기는 어떻게 정해진 높이의 소리를 낼까</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 두 스피커에서 온 소리의 간섭을 봤습니다. 오늘은 줄 하나 안에서 오가는 파동이 서로 간섭하는 모습입니다.</p>
+    <p data-at="1">기타, 바이올린, 리코더, 클라리넷이 정해진 높이의 소리를 내는 까닭이 여기에 있습니다. 탄성파와 소리 단원의 마지막 시간입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="빨대 피리" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>짧은 빨대 피리와 긴 빨대 피리</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>빨대 끝을 납작하게 눌러 잘라 피리를 만들었습니다. 같은 세기로 불었는데 짧은 빨대는 높은 소리, 긴 빨대는 낮은 소리가 납니다.</p>
+      <p class="big mt">빨대 길이가 소리 높이를 바꾸는 까닭은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 짧으면 바람이 더 세게 나온다</div>
+        <div class="opt">㉡ 길이가 소리의 파장을 정한다</div>
+        <div class="opt">㉢ 길면 소리가 오래 걸려 낮아진다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>바람 세기나 걸리는 시간으로 설명하는 학생이 많습니다. 그 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 줄 위에 멈춰 선 파동부터 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>정상파</b><span>제자리에서 진동하는 것처럼 보이는 합성파</span></div>
+    <div class="card"><b>마디 · 배</b><span>진동하지 않는 곳과 가장 크게 진동하는 곳</span></div>
+    <div class="card"><b>고유 진동수</b><span>정상파가 생기는 정해진 진동수</span></div>
+    <div class="card"><b>공명</b><span>고유 진동수로 흔들면 크게 진동</span></div>
+    <div class="card"><b>현악기 · 관악기</b><span>줄과 공기 기둥의 정상파</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 정상파 -->
+<section class="slide" id="s-make" data-title="정상파가 생기는 까닭" data-part="① 정상파">
+  <p class="kicker">① 정상파 · 마주 달리는 두 파동</p>
+  <h2>반대로 진행하는 같은 파동이 겹치면 제자리에 선다</h2>
+  <svg id="mkSvg" viewBox="0 0 1400 390" width="1400" height="390" aria-label="오른쪽으로 가는 파동과 왼쪽으로 가는 같은 파동을 더하면, 어느 쪽으로도 나아가지 않고 제자리에서 진동하는 합성파가 된다. 여러 순간의 모습을 겹쳐 그렸다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">진행하지 않고 제자리에서 진동하는 것처럼 보이는 합성파 → <b class="blank" data-n="1" data-step="1">정상파</b></p>
+    <p class="cap" data-step="2">가장 크게 흔들리는 곳의 진폭은 각 파동 진폭의 2배 (2A)</p>
+  </div>
+  <aside class="script">
+    <p>줄 한쪽에서 보낸 파동이 끝에서 반사되면, 같은 진동수, 같은 진폭의 파동이 반대 방향으로 오게 됩니다. 위의 두 파동이 그것입니다.</p>
+    <p data-at="1">빈칸 1번, 정상파. 둘을 더한 모습을 여러 순간 겹쳐 그렸습니다. 마루가 옆으로 달려가지 않고 제자리에서 위아래로만 오르내립니다. 멈춰 선 파동이라는 뜻에서 정상파라고 부릅니다.</p>
+    <p data-at="2">두 파동의 마루가 같은 자리에서 만나는 순간에는 진폭이 2A가 되고, 마루와 골이 만나는 순간에는 줄 전체가 평평해집니다. 지난 시간의 보강, 상쇄가 시간에 따라 번갈아 일어나는 셈입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 마디와 배 -->
+<section class="slide soft" id="s-node" data-title="마디와 배" data-part="① 정상파">
+  <p class="kicker">① 정상파 · 움직이지 않는 점과 가장 크게 움직이는 점</p>
+  <h2>마디는 서 있고, 배는 가장 크게 흔들린다</h2>
+  <svg id="ndSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="양 끝이 고정된 줄의 정상파. 진동하지 않는 마디와 가장 크게 진동하는 배가 번갈아 있고, 이웃한 마디 사이 거리는 반파장"></svg>
+  <div class="cols" style="gap:24px;grid-template-columns:1fr 1fr 1fr">
+    <p class="cap" data-step="1">진동하지 않는 곳 → <b class="blank" data-n="2" data-step="1">마디</b></p>
+    <p class="cap" data-step="2">가장 크게 진동하는 곳 → <b class="blank" data-n="3" data-step="2">배</b></p>
+    <p class="cap" data-step="3">이웃한 마디와 마디 사이 → <b class="blank" data-n="4" data-step="3">λ/2</b></p>
+  </div>
+  <aside class="script">
+    <p>정상파를 한 장에 담으면 이런 모양입니다. 실선과 점선은 줄이 가장 위, 가장 아래로 갔을 때입니다.</p>
+    <p data-at="1">빈칸 2번, 마디. 늘 상쇄되어 전혀 움직이지 않는 점입니다. 줄이 끊어진 것이 아니라 이어진 채 서 있을 뿐입니다.</p>
+    <p data-at="2">빈칸 3번, 배. 늘 보강되어 2A로 가장 크게 오르내리는 점입니다. 마디와 배는 번갈아 나옵니다.</p>
+    <p data-at="3">빈칸 4번, λ/2. 이웃한 마디 사이, 이웃한 배 사이 거리는 모두 반파장입니다. 마디와 바로 옆 배 사이는 λ/4입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 양 끝 고정 줄 -->
+<section class="slide" id="s-string" data-title="양 끝이 고정된 줄" data-part="② 현악기">
+  <p class="kicker">② 현악기 · 양 끝을 묶은 줄</p>
+  <h2>양 끝이 마디라서 정해진 파장만 남는다</h2>
+  <svg id="stSvg" viewBox="0 0 1400 390" width="1400" height="390" aria-label="길이 L인 줄의 기본 진동(배 1개, 파장 2L), 2배 진동(배 2개, 파장 L), 3배 진동(배 3개, 파장 2L/3)"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">묶인 양 끝은 늘 마디 → 줄 길이 L = 반파장 × n</p>
+    <p class="cap" data-step="2">정상파의 파장 λ<sub>n</sub> = <b class="blank" data-n="5" data-step="2">2L/n</b> (n = 1, 2, 3 …)</p>
+  </div>
+  <aside class="script">
+    <p>기타 줄은 양 끝이 묶여 있어 그 두 점은 움직일 수 없습니다. 곧 양 끝이 마디입니다.</p>
+    <p data-at="1">마디 사이가 반파장이므로 줄 길이 안에 반파장이 1개, 2개, 3개처럼 딱 맞게 들어가야 정상파가 오래 남습니다. 딱 맞지 않는 파동은 반사를 되풀이하며 서로 지워집니다.</p>
+    <p data-at="2">빈칸 5번, 2L/n. L = n × λ/2에서 λ = 2L/n입니다. 배가 1개면 λ = 2L, 2개면 L, 3개면 2L/3입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 고유 진동수 -->
+<section class="slide soft" id="s-freq" data-title="기본 진동과 고유 진동수" data-part="② 현악기">
+  <p class="kicker">② 현악기 · 숫자로 확인</p>
+  <h2>길이 0.5 m, 파동 속력 200 m/s인 줄</h2>
+  <table class="dtab">
+    <tr><th>n</th><th>이름</th><th>파장 λ<sub>n</sub> = 2L/n</th><th>진동수 f<sub>n</sub> = v/λ<sub>n</sub></th></tr>
+    <tr data-step="1"><td>1</td><td><b class="blank" data-n="6" data-step="1">기본 진동</b></td><td><b class="blank" data-n="7" data-step="1">1</b> m</td><td>200 Hz</td></tr>
+    <tr data-step="2"><td>2</td><td>2배 진동</td><td>0.5 m</td><td>400 Hz</td></tr>
+    <tr data-step="2"><td>3</td><td>3배 진동</td><td>약 0.33 m</td><td>600 Hz</td></tr>
+  </table>
+  <p class="cap" style="margin-top:22px" data-step="3">정상파가 생기는 정해진 진동수 f<sub>n</sub> = nv/2L → <b class="blank" data-n="8" data-step="3">고유 진동수</b> · 모두 기본 진동수의 정수 배</p>
+  <aside class="script">
+    <p>길이 0.5 m인 줄에서 파동이 200 m/s로 달린다고 합시다.</p>
+    <p data-at="1">빈칸 6번, 기본 진동. 빈칸 7번, 1. n = 1이 가장 낮은 진동수의 정상파, 기본 진동입니다. 파장은 2 × 0.5 = 1 m, 진동수는 200 ÷ 1 = 200 Hz입니다.</p>
+    <p data-at="2">n = 2는 파장 0.5 m, 진동수 400 Hz로 기본 진동의 2배라서 2배 진동, n = 3은 600 Hz로 3배 진동입니다.</p>
+    <p data-at="3">빈칸 8번, 고유 진동수. 이 줄은 200, 400, 600 Hz처럼 정해진 진동수로만 정상파를 만듭니다. 줄을 튕기면 이 진동들이 함께 섞여 나오고, 들리는 음높이는 주로 기본 진동이 정합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 음높이 조절 -->
+<section class="slide" id="s-pitch" data-title="음높이 바꾸기" data-part="② 현악기">
+  <p class="kicker">② 현악기 · 기타리스트가 하는 일</p>
+  <h2>줄을 짧게, 팽팽하게, 가늘게 하면 높은 음</h2>
+  <svg id="ptSvg" viewBox="0 0 1400 280" width="1400" height="280" aria-label="손가락으로 줄을 눌러 진동하는 길이를 절반으로 줄이면 기본 진동의 파장이 절반이 되어 진동수가 2배가 된다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">진동하는 길이를 짧게 → 파장이 짧아져 진동수가 <b class="blank" data-n="9" data-step="1">높아진다</b></p>
+    <p class="cap" data-step="2">줄의 <b class="blank" data-n="10" data-step="2">장력</b>을 크게(조율 나사) 하거나 가는 줄 → 속력 v↑ → 높은 음</p>
+  </div>
+  <aside class="script">
+    <p>기타는 줄 길이가 같은데도 여러 음을 냅니다. 왼손과 조율 나사가 하는 일을 봅시다.</p>
+    <p data-at="1">빈칸 9번, 높아진다. 손가락으로 줄을 누르면 진동하는 부분이 짧아집니다. 절반으로 줄이면 기본 진동의 파장이 절반이 되어 진동수가 2배, 한 옥타브 높은 음입니다.</p>
+    <p data-at="2">빈칸 10번, 장력. 조율 나사를 조여 줄을 팽팽하게 하면 줄을 따라 가는 파동의 속력이 커지고, f = v/2L에서 진동수가 커집니다. 같은 장력이면 굵고 무거운 줄일수록 속력이 작아 낮은 음을 냅니다. 그래서 기타의 저음 줄이 굵습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 관악기 -->
+<section class="slide soft" id="s-pipe" data-title="열린 관과 닫힌 관" data-part="③ 관악기와 공명">
+  <p class="kicker">③ 관악기와 공명 · 관 속 공기 기둥</p>
+  <h2>열린 끝은 배, 막힌 끝은 마디</h2>
+  <svg id="ppSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="양쪽이 열린 관의 기본 진동은 양 끝이 배이고 파장 2L, 한쪽이 막힌 관의 기본 진동은 막힌 끝이 마디, 열린 끝이 배이고 파장 4L"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">공기가 자유롭게 드나드는 열린 끝 → <b class="blank" data-n="11" data-step="1">배</b> · 열린 관 λ<sub>1</sub> = 2L</p>
+    <p class="cap" data-step="2">막힌 끝은 마디 · 닫힌 관 기본 진동 λ<sub>1</sub> = <b class="blank" data-n="12" data-step="2">4L</b> (홀수 배 진동만)</p>
+  </div>
+  <aside class="script">
+    <p>관악기는 줄 대신 관 속 공기 기둥이 정상파를 만듭니다. 그림의 곡선은 공기 입자가 앞뒤로 흔들리는 폭을 나타냅니다.</p>
+    <p data-at="1">빈칸 11번, 배. 열린 끝에서는 공기가 마음대로 드나들어 가장 크게 흔들립니다. 리코더, 플루트처럼 양쪽이 열린 관은 양 끝이 배이고, 기본 진동 파장이 2L로 줄과 같습니다. 길이 0.5 m면 340 Hz입니다.</p>
+    <p data-at="2">빈칸 12번, 4L. 막힌 끝에서는 공기가 벽에 막혀 움직이지 못하니 마디입니다. 클라리넷처럼 한쪽이 막힌 관은 관 길이가 λ/4이라 λ = 4L, 같은 길이 0.5 m면 170 Hz로 한 옥타브 낮습니다. 3배, 5배 진동만 생깁니다. 도입의 답은 ㉡, 빨대 길이가 파장을 정합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 공명 -->
+<section class="slide" id="s-res" data-title="공명" data-part="③ 관악기와 공명">
+  <p class="kicker">③ 관악기와 공명 · 진동수가 맞으면</p>
+  <h2>고유 진동수와 같은 진동수로 흔들면 크게 울린다</h2>
+  <svg id="rsSvg" viewBox="0 0 1400 280" width="1400" height="280" aria-label="같은 진동수의 소리굽쇠 두 개. 한쪽을 치면 떨어져 있는 다른 쪽도 울리기 시작한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">외부 진동수가 고유 진동수와 같을 때 진폭이 크게 커지는 현상 → <b class="blank" data-n="13" data-step="1">공명</b></p>
+    <p class="cap" data-step="2">그네를 박자 맞춰 밀기 · 기타·바이올린 울림통 · 소리굽쇠 공명 상자</p>
+  </div>
+  <aside class="script">
+    <p>똑같은 진동수의 소리굽쇠 두 개를 떨어뜨려 놓고 왼쪽만 칩니다.</p>
+    <p data-at="1">빈칸 13번, 공명. 오른쪽 소리굽쇠의 고유 진동수와 같은 진동수의 소리가 계속 밀어 주니 오른쪽도 크게 울립니다. 진동수가 다른 소리굽쇠는 거의 울리지 않습니다.</p>
+    <p data-at="2">그네도 고유한 박자에 맞춰 밀어야 높이 올라갑니다. 악기의 울림통과 관은 줄이나 입술의 진동에 공명해 소리를 크게 키워 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 11 공명관 -->
+<section class="slide soft" id="s-tube" data-title="공명으로 음속 재기" data-part="③ 관악기와 공명">
+  <p class="kicker">③ 관악기와 공명 · 물을 채운 공명관</p>
+  <h2>소리가 가장 커지는 수면 위치로 파장을 잰다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg id="tbSvg" viewBox="0 0 640 400" width="640" height="400" aria-label="위가 열린 유리관 속 수면을 내리며 680 Hz 소리를 들려주면 y1과 y2에서 공명이 일어난다. 두 위치의 차는 반파장"></svg>
+    <div class="lines">
+      <p data-step="1">680 Hz 소리를 들려주며 수면을 내림 → 소리가 가장 커지는 위치 y<sub>1</sub>, y<sub>2</sub></p>
+      <p data-step="2">y<sub>2</sub> − y<sub>1</sub> = 0.25 m = λ/2 → λ = 0.5 m</p>
+      <p data-step="3">v = fλ = 680 × 0.5 = <b class="blank" data-n="14" data-step="3">340</b> m/s</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>유리관 아래쪽에 물을 채우면 수면이 막힌 끝이 됩니다. 물통을 내려 수면을 천천히 낮추며 680 Hz 소리를 들려줍니다.</p>
+    <p data-at="1">관 길이가 맞으면 공명해 소리가 갑자기 커집니다. 그 수면 위치를 y<sub>1</sub>, 더 내려 다음으로 커지는 위치를 y<sub>2</sub>라 합니다.</p>
+    <p data-at="2">수면은 마디이고, 이웃한 마디 사이는 반파장입니다. 그래서 두 위치의 차가 λ/2입니다. 관 입구 쪽 오차를 신경 쓸 필요가 없는 것이 이 방법의 장점입니다.</p>
+    <p data-at="3">빈칸 14번, 340. v = 2f(y<sub>2</sub> − y<sub>1</sub>)로 정리해도 됩니다. 공기 중 음속은 v = 331.5 + 0.6t로 온도에 따라 조금 달라집니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 마디의 줄" data-part="③ 관악기와 공명">
+  <p class="kicker">확인</p>
+  <h2>정상파의 마디에서 줄은 어떤 상태일까?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 줄이 끊어진 것처럼 따로따로 떨어져 있다</div>
+      <div class="opt right" data-step="1">㉡ 줄은 이어져 있고, 그 점만 움직이지 않는다</div>
+      <div class="opt wrong" data-step="1">㉢ 줄이 가장 크게 진동한다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. 마디는 오른쪽, 왼쪽으로 가는 두 파동이 늘 상쇄되는 점일 뿐, 줄은 이어져 있습니다. 가장 크게 진동하는 곳은 배입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>길이가 파장을 정하고, 파장이 음높이를 정한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>정상파</b>: 반대로 진행하는 같은 파동의 중첩 · 마디(정지)와 배(최대)가 번갈아, 마디 사이 λ/2</li>
+    <li data-k="2" data-step="2"><b>현악기</b>: 양 끝 마디 → λ<sub>n</sub> = 2L/n, <b>고유 진동수</b> f<sub>n</sub> = nv/2L · 짧고 팽팽하고 가늘수록 높은 음</li>
+    <li data-k="3" data-step="3"><b>관악기</b>: 열린 끝은 배, 막힌 끝은 마디 · 열린 관 λ<sub>1</sub> = 2L, 닫힌 관 λ<sub>1</sub> = 4L</li>
+    <li data-k="4" data-step="4"><b>공명</b>: 고유 진동수와 같은 진동수로 흔들면 진폭이 커짐 · 공명관으로 음속 측정</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 빨대 피리를 다시 묻습니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 양 끝이 고정된 길이 0.6 m인 줄의 기본 진동 파장은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 0.3 m</div>
+        <div class="opt wrong" data-step="1">㉡ 0.6 m</div>
+        <div class="opt right" data-step="1">㉢ 1.2 m</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 기타 줄을 눌러 진동하는 길이를 짧게 하면 나는 음은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 높아진다</div>
+        <div class="opt wrong" data-step="2">㉡ 낮아진다</div>
+        <div class="opt wrong" data-step="2">㉢ 변하지 않는다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 기본 진동은 줄 길이가 반파장이므로 λ = 2 × 0.6 = 1.2 m입니다.</p>
+    <p data-at="2">2번은 ㉠. 길이가 짧아지면 파장이 짧아지고, 속력은 그대로라 진동수가 커집니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 단원 마무리" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>빨대 피리로 음계를 만들어 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>빨대 팬플루트</h3><p>빨대 한쪽 끝을 막고 길이를 다르게 잘라 나란히 붙이세요. 스마트폰 진동수 측정 앱으로 각 빨대의 진동수를 재고, 길이와 진동수를 곱해 보세요. 끝을 막지 않으면 어떻게 달라질까요? 생각해 볼 질문: 길이를 절반으로 자르면 몇 Hz가 될까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>Ⅲ 단원 마무리</h3><p>단진동에서 시작해 탄성파, 도플러 효과, 간섭, 정상파까지 왔습니다. 모두 ‘제자리에서 진동하는 매질’과 v = fλ 한 줄로 이어집니다.</p></div>
+  </div>
+  <aside class="script"><p>한쪽이 막힌 빨대는 f = v/4L이므로 길이와 진동수의 곱이 거의 일정합니다(약 85 m/s). 길이를 절반으로 자르면 진동수는 2배, 끝을 열면 f = v/2L이라 같은 길이에서 한 옥타브 높아집니다. 실제로는 끝 보정 때문에 조금 어긋납니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function P(d, col, w, extra) { return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 4) + "' fill='none'" + (extra || "") + "/>"; }
+  /* 곡선: x0부터 len, 중심 y, 함수 g(u) (u = 0~1) × A */
+  function curve(x0, len, y, A, g) { var d = ""; for (var x = 0; x <= len; x += 4) d += (x ? " L" : "M") + (x0 + x) + " " + (y - A * g(x / len)).toFixed(1); return d; }
+  function sine(x0, len, y, A, lam, ph) { return curve(x0, len, y, A, function (u) { return Math.sin(2 * Math.PI * u * len / lam + (ph || 0)); }); }
+  function wall(x, y, h) { return "<rect x='" + (x - 8) + "' y='" + (y - h / 2) + "' width='16' height='" + h + "' fill='#868e96'/>"; }
+  /* 양 끝 고정 줄의 정상파 봉투: n개의 배 */
+  function env(x0, len, y, A, n, col, w) { var f = function (u) { return Math.sin(n * Math.PI * u); }; return P(curve(x0, len, y, A, f), col, w || 4) + P(curve(x0, len, y, -A, f), col, w || 4, " stroke-dasharray='10 7'"); }
+
+  /* 표지 */
+  (function () {
+    var h = "", x0 = 220, len = 1160, y = 180;
+    h += "<rect x='" + (x0 - 14) + "' y='" + (y - 70) + "' width='14' height='140' fill='#868e96'/><rect x='" + (x0 + len) + "' y='" + (y - 70) + "' width='14' height='140' fill='#868e96'/>";
+    [1, 0.6, 0.2, -0.2, -0.6, -1].forEach(function (c, i) { h += P(curve(x0, len, y, 110 * c, function (u) { return Math.sin(3 * Math.PI * u); }), Math.abs(c) === 1 ? "#ffd43b" : "#74c0fc", Math.abs(c) === 1 ? 5 : 2, Math.abs(c) === 1 ? "" : " opacity='0.6'"); });
+    h += "<g data-step='1'>";
+    for (var k = 0; k <= 3; k++) h += "<circle cx='" + (x0 + len * k / 3) + "' cy='" + y + "' r='9' fill='#ff6b6b'/>";
+    h += "</g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 두 진행파와 정상파 */
+  (function () {
+    var x0 = 150, len = 1100, lam = 440, A = 28, h = "<defs>" + mk("mk-b", "#1c7ed6") + mk("mk-o", "#e8590c") + "</defs>";
+    h += P(sine(x0, len, 50, A, lam, 0), "#1c7ed6", 4) + L(1270, 50, 1350, 50, "#1c7ed6", 4, " marker-end='url(#mk-b)'") + T(1310, 30, "오른쪽으로", 19, "#1c7ed6", "middle");
+    h += T(x0 - 30, 140, "+", 30, "#495057", "end") + P(sine(x0, len, 130, A, lam, 0), "#e8590c", 4) + L(130, 180, 50, 180, "#e8590c", 4, " marker-end='url(#mk-o)'") + T(90, 210, "왼쪽으로", 19, "#e8590c", "middle");
+    h += "<g data-step='1'>" + T(x0 - 30, 290, "=", 30, "#495057", "end");
+    [1, 0.6, 0.2, -0.2, -0.6, -1].forEach(function (c) { h += P(sine(x0, len, 280, 2 * A * c, lam, 0), "#7048e8", Math.abs(c) === 1 ? 5 : 2, Math.abs(c) === 1 ? "" : " opacity='0.45'"); });
+    for (var m = 0; m * lam / 2 <= len; m++) h += "<circle cx='" + (x0 + m * lam / 2) + "' cy='280' r='8' fill='#e03131'/>";
+    h += T(700, 375, "여러 순간을 겹친 모습: 옆으로 가지 않고 제자리에서 오르내린다", 21, "#7048e8", "middle") + "</g>";
+    $("mkSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 마디와 배 */
+  (function () {
+    var x0 = 150, len = 1100, y = 165, A = 95, n = 3, h = "<defs>" + mk("nd-g", "#2f9e44") + mk("nd-o", "#e8590c") + "</defs>", k;
+    h += wall(x0 - 8, y, 120) + wall(x0 + len + 8, y, 120) + L(x0, y, x0 + len, y, "#dee2e6", 2) + env(x0, len, y, A, n, "#1c7ed6", 5);
+    h += "<g data-step='1'>";
+    for (k = 0; k <= n; k++) { var xn = x0 + len * k / n; h += "<circle cx='" + xn + "' cy='" + y + "' r='10' fill='#e03131'/>" + T(xn, y + 128, "마디", 21, "#e03131", "middle"); }
+    h += "</g><g data-step='2'>";
+    for (k = 0; k < n; k++) { var xa = x0 + len * (k + 0.5) / n; h += L(xa, y - A, xa, y + A, "#e8590c", 2, " stroke-dasharray='5 5'") + T(xa + 12, y - A - 10, "배", 22, "#e8590c"); }
+    h += L(x0 + len * 0.5 / n - 40, y - A + 4, x0 + len * 0.5 / n - 40, y + A - 4, "#e8590c", 3, " marker-start='url(#nd-o)' marker-end='url(#nd-o)'") + T(x0 + len * 0.5 / n - 52, y + 8, "2A", 21, "#e8590c", "end") + "</g>";
+    h += "<g data-step='3'>" + L(x0 + len / 3 + 6, 312, x0 + 2 * len / 3 - 6, 312, "#2f9e44", 4, " marker-start='url(#nd-g)' marker-end='url(#nd-g)'") + T(x0 + len / 2, 300, "λ/2", 22, "#2f9e44", "middle") + "</g>";
+    $("ndSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 기본·2배·3배 진동 */
+  (function () {
+    var x0 = 200, len = 760, h = "", rows = [[1, "기본 진동", "λ₁ = 2L"], [2, "2배 진동", "λ₂ = L"], [3, "3배 진동", "λ₃ = 2L/3"]];
+    rows.forEach(function (r, i) {
+      var y = 90 + i * 120, g = "<g data-step='" + (i === 0 ? 0 : 1) + "'>";
+      g += wall(x0 - 8, y, 80) + wall(x0 + len + 8, y, 80) + env(x0, len, y, 42, r[0], ["#1c7ed6", "#7048e8", "#e8590c"][i], 4);
+      for (var k = 0; k <= r[0]; k++) g += "<circle cx='" + (x0 + len * k / r[0]) + "' cy='" + y + "' r='7' fill='#e03131'/>";
+      g += T(x0 + len + 50, y - 4, "n = " + r[0] + " · " + r[1], 22, "#343a40") + T(x0 + len + 50, y + 28, r[2], 22, ["#1c7ed6", "#7048e8", "#e8590c"][i]) + "</g>";
+      h += i === 0 ? g.replace("<g data-step='0'>", "<g>") : g;
+    });
+    h += L(x0, 32, x0 + len, 32, "#495057", 2) + L(x0, 24, x0, 40, "#495057", 2) + L(x0 + len, 24, x0 + len, 40, "#495057", 2) + T(x0 + len / 2, 22, "줄 길이 L", 20, "#495057", "middle");
+    $("stSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 눌러서 짧게 */
+  (function () {
+    var x0 = 150, len = 900, h = "";
+    h += T(x0, 34, "(가) 그대로 튕김: 길이 L", 21, "#343a40") + wall(x0 - 8, 90, 80) + wall(x0 + len + 8, 90, 80) + env(x0, len, 90, 40, 1, "#1c7ed6", 4) + T(x0 + len + 50, 98, "f", 26, "#1c7ed6");
+    h += "<g data-step='1'>" + T(x0, 174, "(나) 가운데를 누름: 길이 L/2", 21, "#343a40") + wall(x0 - 8, 230, 80) + wall(x0 + len + 8, 230, 80) + L(x0 + len / 2, 230, x0 + len, 230, "#adb5bd", 3) + env(x0, len / 2, 230, 40, 1, "#e8590c", 4);
+    h += "<circle cx='" + (x0 + len / 2) + "' cy='212' r='16' fill='#ffc9c9' stroke='#e03131' stroke-width='3'/>" + T(x0 + len / 2 + 26, 200, "손가락", 20, "#e03131") + T(x0 + len + 50, 238, "2f (한 옥타브 위)", 24, "#e8590c") + "</g>";
+    $("ptSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 열린 관 · 닫힌 관 */
+  (function () {
+    var x0 = 150, len = 700, h = "", A = 46;
+    function pipe(y, closed) { var g = L(x0, y - 60, x0 + len, y - 60, "#495057", 6) + L(x0, y + 60, x0 + len, y + 60, "#495057", 6); if (closed) g += "<rect x='" + (x0 - 14) + "' y='" + (y - 66) + "' width='16' height='132' fill='#495057'/>"; return g; }
+    var y1 = 90, y2 = 270;
+    h += "<g data-step='1'>" + T(x0, 18, "양쪽이 열린 관 (리코더·플루트)", 21, "#343a40") + pipe(y1, false);
+    h += P(curve(x0, len, y1, A, function (u) { return Math.cos(Math.PI * u); }), "#1c7ed6", 4) + P(curve(x0, len, y1, -A, function (u) { return Math.cos(Math.PI * u); }), "#1c7ed6", 4, " stroke-dasharray='10 7'");
+    h += T(x0 - 20, y1 + 8, "배", 22, "#e8590c", "end") + T(x0 + len + 20, y1 + 8, "배", 22, "#e8590c") + "<circle cx='" + (x0 + len / 2) + "' cy='" + y1 + "' r='8' fill='#e03131'/>";
+    h += T(x0 + len + 80, y1 - 10, "λ₁ = 2L", 24, "#1c7ed6") + T(x0 + len + 80, y1 + 26, "L = 0.5 m → 340 Hz", 21, "#495057") + "</g>";
+    h += "<g data-step='2'>" + T(x0, 198, "한쪽이 막힌 관 (클라리넷)", 21, "#343a40") + pipe(y2, true);
+    h += P(curve(x0, len, y2, A, function (u) { return Math.sin(Math.PI * u / 2); }), "#7048e8", 4) + P(curve(x0, len, y2, -A, function (u) { return Math.sin(Math.PI * u / 2); }), "#7048e8", 4, " stroke-dasharray='10 7'");
+    h += "<circle cx='" + x0 + "' cy='" + y2 + "' r='8' fill='#e03131'/>" + T(x0 - 22, y2 + 8, "마디", 21, "#e03131", "end") + T(x0 + len + 20, y2 + 8, "배", 22, "#e8590c");
+    h += T(x0 + len + 80, y2 - 10, "λ₁ = 4L", 24, "#7048e8") + T(x0 + len + 80, y2 + 26, "L = 0.5 m → 170 Hz", 21, "#495057") + "</g>";
+    h += T(x0 + len / 2, 374, "곡선: 공기 입자가 앞뒤로 흔들리는 폭 (v = 340 m/s)", 20, "#868e96", "middle");
+    $("ppSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 소리굽쇠 공명 */
+  (function () {
+    var h = "";
+    function fork(x, col) { return "<rect x='" + (x - 110) + "' y='200' width='220' height='60' rx='8' fill='#e9c46a' stroke='#b08968' stroke-width='3'/>" + P("M" + (x - 26) + " 40 V150 Q" + (x - 26) + " 185 " + x + " 185 Q" + (x + 26) + " 185 " + (x + 26) + " 150 V40", col, 12) + L(x, 185, x, 200, col, 12); }
+    h += fork(300, "#868e96") + fork(1100, "#868e96") + T(300, 24, "① 이쪽을 친다 (440 Hz)", 21, "#343a40", "middle");
+    h += "<g data-step='1'>";
+    for (var j = 1; j <= 4; j++) h += P("M" + (380 + 60 * j) + " " + (120 - 18 * j) + " Q" + (420 + 60 * j) + " 120 " + (380 + 60 * j) + " " + (120 + 18 * j), "#1c7ed6", 4);
+    h += T(1100, 24, "② 같은 440 Hz → 크게 울린다", 21, "#e8590c", "middle");
+    [-44, 44].forEach(function (dx) { h += P("M" + (1100 + dx) + " 50 q" + (dx > 0 ? 14 : -14) + " 40 0 80", "#e8590c", 3); });
+    h += "</g>";
+    $("rsSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 공명관 */
+  (function () {
+    var h = "<defs>" + mk("tb-g", "#2f9e44") + "</defs>", x1 = 250, x2 = 350, top = 50, lp = 280, yA = top + lp / 4, yB = top + 3 * lp / 4;
+    h += "<rect x='" + x1 + "' y='" + yB + "' width='" + (x2 - x1) + "' height='" + (390 - yB) + "' fill='#a5d8ff'/>";
+    h += L(x1, top, x1, 390, "#495057", 4) + L(x2, top, x2, 390, "#495057", 4) + L(x1, 390, x2, 390, "#495057", 4);
+    h += "<rect x='270' y='6' width='60' height='26' rx='6' fill='#495057'/>" + T(345, 26, "680 Hz", 20, "#343a40");
+    var cx = (x1 + x2) / 2, d1 = "", d2 = "";
+    for (var y = top; y <= yB; y += 4) { var a = 38 * Math.cos(2 * Math.PI * (y - top) / lp); d1 += (y === top ? "M" : " L") + (cx + a).toFixed(1) + " " + y; d2 += (y === top ? "M" : " L") + (cx - a).toFixed(1) + " " + y; }
+    h += "<g data-step='1'>" + P(d1, "#7048e8", 3) + P(d2, "#7048e8", 3, " stroke-dasharray='8 6'");
+    h += L(x2 + 10, yA, 470, yA, "#e03131", 2, " stroke-dasharray='6 6'") + T(480, yA + 8, "y₁ (첫 공명)", 21, "#e03131");
+    h += L(x2 + 10, yB, 470, yB, "#e03131", 2, " stroke-dasharray='6 6'") + T(480, yB + 8, "y₂ (둘째 공명)", 21, "#e03131") + T(cx, 380, "물", 20, "#1864ab", "middle") + "</g>";
+    h += "<g data-step='2'>" + L(200, yA + 4, 200, yB - 4, "#2f9e44", 4, " marker-start='url(#tb-g)' marker-end='url(#tb-g)'") + T(188, (yA + yB) / 2 - 4, "λ/2", 22, "#2f9e44", "end") + T(188, (yA + yB) / 2 + 24, "0.25 m", 20, "#2f9e44", "end") + "</g>";
+    $("tbSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>
