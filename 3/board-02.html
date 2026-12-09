@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 탄성파 (역학과 에너지 Ⅲ 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="줄을 따라 진행하는 횡파와, 빽빽한 곳과 듬성한 곳이 번갈아 나타나는 종파"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅲ 탄성파와 소리 · 02</p>
+    <h1>탄성파</h1>
+    <p class="sub" data-step="1">물질이 제자리에서 흔들리며 진동을 이웃에게 넘겨주는 파동</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 용수철 진자 하나의 진동을 봤습니다. 오늘은 그 진동이 이웃으로 퍼져 나가는 파동입니다.</p>
+    <p data-at="1">줄의 파동, 소리, 지진파처럼 물질의 탄성으로 전해지는 파동을 탄성파라고 합니다. 종류, 속력, 경계에서의 행동, 쓰임까지 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="리본은 어디로?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>파동이 지나가면 리본은 어디로 갈까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>바닥에 길게 놓은 용수철 가운데에 리본을 묶었습니다. 한쪽 끝을 좌우로 한 번 흔들자 파동이 반대쪽 끝까지 달려갑니다.</p>
+      <p class="big mt">파동이 리본을 지나간 뒤, 리본은 어디에 있을까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 파동을 따라 반대쪽 끝까지 간다</div>
+        <div class="opt">㉡ 흔들리다 제자리로 돌아온다</div>
+        <div class="opt">㉢ 파동 방향으로 조금 밀려나 있다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>물결을 타고 떠내려가는 나뭇잎을 떠올려 ㉠이나 ㉢을 고르는 학생이 많습니다. 그 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 다음 장면에서 입자 하나를 따라가며 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>탄성파</b><span>물질의 탄성으로 진동이 전달되는 파동</span></div>
+    <div class="card"><b>종파 · 횡파</b><span>진동 방향과 진행 방향이 나란한지, 수직인지</span></div>
+    <div class="card"><b>파장 · 진동수</b><span>한 파의 길이와 1초당 진동 횟수</span></div>
+    <div class="card"><b>파동의 속력</b><span>v = fλ, 매질에 따라 다름</span></div>
+    <div class="card"><b>반사 · 투과</b><span>경계에서 되돌아오고 넘어가기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 매질과 탄성파 -->
+<section class="slide" id="s-what" data-title="진동이 이웃으로" data-part="① 탄성파와 종류">
+  <p class="kicker">① 탄성파와 종류 · 입자 하나를 따라가 보면</p>
+  <h2>진동은 이웃으로 가고, 입자는 제자리에 남는다</h2>
+  <svg id="whSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="(가) 용수철로 이어진 입자들이 가만히 있다. (나) 파동이 지나가는 동안 입자들은 위아래로 흔들리고, 빨간 입자는 제자리에서 위아래로만 움직인다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">파동을 전달하는 물질 (용수철·줄·공기·물) → <b class="blank" data-n="1" data-step="1">매질</b></p>
+    <p class="cap" data-step="2">물질의 탄성으로 진동이 이웃에 전달되는 파동 → <b class="blank" data-n="2" data-step="2">탄성파</b></p>
+  </div>
+  <p class="cap" data-step="3">매질은 제자리에서 진동할 뿐, 파동과 함께 이동하지 않는다 · 전달되는 것은 진동(에너지)</p>
+  <aside class="script">
+    <p>(가)는 용수철로 이어진 입자들입니다. 이웃끼리 탄성력으로 연결돼 있어요.</p>
+    <p data-at="1">빈칸 1번, 매질. 왼쪽 입자를 흔들면 이웃 입자가 끌려 흔들리고, 그 이웃이 또 다음 입자를 흔듭니다. 이렇게 파동을 전달하는 물질을 매질이라고 합니다.</p>
+    <p data-at="2">빈칸 2번, 탄성파. 물질의 탄성 때문에 진동이 이웃으로 전달되는 파동입니다. 줄의 파동, 소리, 지진파가 모두 탄성파예요.</p>
+    <p data-at="3">빨간 입자만 보세요. 위아래로 오르내릴 뿐 오른쪽으로 가지 않습니다. 도입의 답은 ㉡, 리본은 제자리로 돌아옵니다. 옮겨 가는 것은 진동, 곧 에너지입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 횡파와 종파 -->
+<section class="slide soft" id="s-type" data-title="횡파와 종파" data-part="① 탄성파와 종류">
+  <p class="kicker">① 탄성파와 종류 · 흔드는 방향에 따라</p>
+  <h2>진동 방향이 진행 방향에 수직이냐, 나란하냐</h2>
+  <svg id="tlSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="(가) 용수철을 좌우로 흔들면 진동 방향과 진행 방향이 수직인 파동, (나) 앞뒤로 흔들면 빽빽한 곳과 듬성한 곳이 생기며 진동 방향과 진행 방향이 나란한 파동"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">진동 ⊥ 진행 → <b class="blank" data-n="3" data-step="1">횡파</b> &nbsp;(줄의 파동, 지진 S파)</p>
+    <p class="cap" data-step="2">진동 ∥ 진행 → <b class="blank" data-n="4" data-step="2">종파</b> &nbsp;(소리, 지진 P파)</p>
+  </div>
+  <aside class="script">
+    <p>바닥의 용수철을 두 가지 방법으로 흔들어 봅니다.</p>
+    <p data-at="1">빈칸 3번, 횡파. 좌우로 흔들면 매질은 좌우로, 파동은 앞으로 갑니다. 두 방향이 수직입니다. 줄의 파동과 지진의 S파가 횡파입니다.</p>
+    <p data-at="2">빈칸 4번, 종파. 앞뒤로 밀고 당기면 고리가 빽빽한 곳과 듬성한 곳이 생겨 앞으로 갑니다. 진동 방향과 진행 방향이 나란합니다. 소리와 지진의 P파가 종파입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 소리 -->
+<section class="slide" id="s-sound" data-title="소리는 종파" data-part="① 탄성파와 종류">
+  <p class="kicker">① 탄성파와 종류 · 소리</p>
+  <h2>소리는 공기를 밀고 당기며 가는 종파다</h2>
+  <svg id="sdSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="스피커 앞 공기 입자가 빽빽한 곳(밀)과 듬성한 곳(소)을 번갈아 만들며 소리가 진행한다. 오른쪽은 유리 종 안의 버저에서 공기를 빼는 실험"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">스피커 진동판이 공기를 밀고 당김 → 밀·소가 번갈아 전달되는 종파</p>
+    <p class="cap" data-step="2">매질이 없는 <b class="blank" data-n="5" data-step="2">진공</b> 에서는 소리가 전달되지 않는다</p>
+  </div>
+  <aside class="script">
+    <p>스피커 진동판이 앞으로 나오면 공기를 밀어 빽빽한 곳이, 뒤로 가면 듬성한 곳이 생깁니다.</p>
+    <p data-at="1">빽빽한 곳(밀)과 듬성한 곳(소)이 번갈아 앞으로 전달되는 것이 소리입니다. 공기 입자는 제자리에서 앞뒤로 떨 뿐, 스피커에서 귀까지 날아오지 않습니다.</p>
+    <p data-at="2">빈칸 5번, 진공. 유리 종 안에 버저를 넣고 공기를 빼면 소리가 점점 작아집니다. 소리를 실어 나를 매질이 없기 때문입니다. 우주 영화의 폭발음은 효과음이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 파형 -->
+<section class="slide soft" id="s-wave" data-title="진폭과 파장" data-part="② 파동의 표현과 속력">
+  <p class="kicker">② 파동의 표현과 속력 · 한 순간의 사진</p>
+  <h2>어느 순간 매질의 모습을 위치에 따라 그리면</h2>
+  <svg id="wfSvg" viewBox="0 0 1400 340" width="1400" height="340" aria-label="가로축 위치, 세로축 변위인 파동 그래프. 가장 높은 곳 마루, 가장 낮은 곳 골, 진동 중심에서 최대 변위 진폭, 이웃한 마루 사이 거리 파장"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">진동 중심에서 매질의 최대 변위 → <b class="blank" data-n="6" data-step="1">진폭</b></p>
+    <p class="cap" data-step="2">이웃한 마루와 마루(골과 골) 사이 거리 λ → <b class="blank" data-n="7" data-step="2">파장</b></p>
+  </div>
+  <aside class="script">
+    <p>파동이 진행하는 어느 한 순간을 사진 찍듯 그렸습니다. 가로축은 위치, 세로축은 진동 중심에서 벗어난 변위입니다. 가장 높은 곳이 마루, 가장 낮은 곳이 골입니다.</p>
+    <p data-at="1">빈칸 6번, 진폭. 진동 중심에서 마루까지입니다. 마루에서 골까지가 아닙니다.</p>
+    <p data-at="2">빈칸 7번, 파장. 이웃한 마루와 마루, 또는 골과 골 사이 거리이고 기호는 λ(람다)입니다. 종파에서는 이웃한 밀과 밀 사이 거리입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 주기와 진동수 -->
+<section class="slide" id="s-point" data-title="주기와 진동수" data-part="② 파동의 표현과 속력">
+  <p class="kicker">② 파동의 표현과 속력 · 한 점의 동영상</p>
+  <h2>매질의 한 점 P를 시간에 따라 그리면</h2>
+  <svg id="ptSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="가로축 시간, 세로축 매질의 한 점 P의 변위인 그래프. 한 번 진동하는 시간이 주기 T"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">한 점이 한 번 진동하는 시간 → 주기 T (s)<br>1초 동안 진동하는 횟수 f = 1/T → <b class="blank" data-n="8" data-step="1">진동수</b> (Hz)</p>
+    <p class="cap" data-step="2">확인: 주기가 0.1 s인 파동의 진동수는?<br>→ f = 1 / 0.1 s = 10 Hz</p>
+  </div>
+  <aside class="script">
+    <p>이번에는 매질의 한 점 P만 골라, 시간에 따라 위아래 위치를 그렸습니다. 지난 시간 단진동 그래프와 같은 모양이에요.</p>
+    <p data-at="1">한 번 진동하는 데 걸리는 시간이 주기 T입니다. 빈칸 8번, 진동수. 1초 동안 진동하는 횟수 f이고 주기의 역수, 단위는 Hz입니다.</p>
+    <p data-at="2">주기가 0.1 s이면 1초에 10번 진동하니 10 Hz입니다. 같은 사인 곡선이라도 가로축이 위치면 파장, 시간이면 주기를 읽습니다. 축부터 확인하는 습관을 들이게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 파동의 속력 -->
+<section class="slide soft" id="s-speed" data-title="파동의 속력 v = fλ" data-part="② 파동의 표현과 속력">
+  <p class="kicker">② 파동의 표현과 속력 · 얼마나 빨리 갈까</p>
+  <h2>한 주기 동안 파동은 한 파장만큼 나아간다</h2>
+  <svg id="vfSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="시각 0일 때와 한 주기 T 뒤의 파동. 한 주기 동안 파동의 앞머리가 한 파장 λ만큼 나아간다"></svg>
+  <div class="lines">
+    <p data-step="1">속력 = 거리 ÷ 시간 = λ / T &nbsp;→&nbsp; <span class="fml">v = <b class="blank" data-n="9" data-step="1">fλ</b></span></p>
+    <p data-step="2">공기 중 소리 340 m/s, 진동수 680 Hz → λ = 340 ÷ 680 = <b class="blank" data-n="10" data-step="2">0.5</b> m</p>
+    <p data-step="3">속력은 매질의 성질로 정해진다: 공기 약 340 m/s · 물 약 1500 m/s · 강철 약 5000 m/s 이상</p>
+  </div>
+  <aside class="script">
+    <p>위는 처음 모습, 아래는 한 주기 T가 지난 뒤입니다. 파동의 앞머리가 정확히 한 파장 나아갔습니다.</p>
+    <p data-at="1">빈칸 9번, fλ. 한 파장을 한 주기에 가므로 v = λ/T이고, 1/T가 f이므로 v = fλ입니다.</p>
+    <p data-at="2">빈칸 10번, 0.5. 공기 중 소리 속력을 약 340 m/s로 두면 680 Hz 소리의 파장은 0.5 m입니다.</p>
+    <p data-at="3">같은 공기에서는 진동수를 바꿔도 속력은 그대로이고 파장이 바뀝니다. 속력을 바꾸는 것은 매질입니다. 액체, 고체로 갈수록 대체로 빨라집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 반사와 투과 -->
+<section class="slide" id="s-bound" data-title="경계에서 반사·투과" data-part="③ 반사·투과와 이용">
+  <p class="kicker">③ 반사·투과와 이용 · 성질이 다른 매질을 만나면</p>
+  <h2>경계에서 일부는 되돌아오고, 일부는 넘어간다</h2>
+  <svg id="bdSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="가는 줄(속력 빠름)과 굵은 줄(속력 느림)이 이어진 경계. 입사한 펄스가 경계에 닿은 뒤 뒤집힌 반사파는 되돌아오고, 같은 모양의 투과파는 넘어간다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">경계에서 되돌아오는 파동 → <b class="blank" data-n="11" data-step="1">반사</b> (빠른 줄→느린 줄: 뒤집힘)</p>
+    <p class="cap" data-step="2">다른 매질로 넘어가는 파동 → <b class="blank" data-n="12" data-step="2">투과</b> (모양은 입사파와 같은 쪽)</p>
+  </div>
+  <aside class="script">
+    <p>가는 줄과 굵은 줄을 이었습니다. 가는 줄에서는 파동이 빠르고, 굵은 줄에서는 느립니다. 왼쪽에서 펄스 하나를 보냅니다.</p>
+    <p data-at="1">빈칸 11번, 반사. 경계에서 일부가 되돌아옵니다. 빠른 줄에서 느린 줄로 갈 때는 반사파가 뒤집힙니다. 벽에 묶인 줄 끝에서처럼 뒤집혀 고정단 반사라 하고, 반대로 느린 줄에서 빠른 줄로 갈 때는 뒤집히지 않아 자유단 반사라 합니다.</p>
+    <p data-at="2">빈칸 12번, 투과. 나머지는 굵은 줄로 넘어갑니다. 투과파는 입사파와 같은 쪽으로 볼록합니다. 느린 줄에서는 폭이 좁아집니다.</p>
+  </aside>
+</section>
+
+<!-- 11 이용 -->
+<section class="slide soft" id="s-use" data-title="초음파 진단·탐사" data-part="③ 반사·투과와 이용">
+  <p class="kicker">③ 반사·투과와 이용 · 되돌아오는 시간을 재면</p>
+  <h2>반사파가 돌아오는 시간으로 보이지 않는 속을 본다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg id="usSvg" viewBox="0 0 640 400" width="640" height="400" aria-label="배에서 바다 밑으로 음파를 쏘고 해저에서 반사되어 돌아오는 데 2.0초가 걸린다. 물속 음파 속력 1500 m/s"></svg>
+    <div class="lines">
+      <p data-step="1">사람이 들을 수 없는 높은 진동수(20000 Hz 이상)의 소리 → <b class="blank" data-n="13" data-step="1">초음파</b></p>
+      <p data-step="2">몸속 조직 경계에서 반사된 초음파로 장기·태아를 본다(초음파 진단) · 구조물 속 결함 찾기(비파괴 검사) · 해저 지형·지하 탐사</p>
+      <p data-step="3">물속 1500 m/s, 왕복 2.0 s<br>깊이 = 1500 × 2.0 ÷ 2 = <b class="blank" data-n="14" data-step="3">1500</b> m</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>경계에서 반사가 일어난다는 사실을 거꾸로 이용합니다. 소리를 보내고 돌아오는 시간을 재면 경계까지의 거리를 알 수 있습니다.</p>
+    <p data-at="1">빈칸 13번, 초음파. 사람이 듣는 소리는 대략 20 Hz~20000 Hz입니다. 그보다 진동수가 높은 소리가 초음파이고, 파장이 짧아 작은 구조까지 구별합니다.</p>
+    <p data-at="2">근육, 지방, 뼈처럼 조직마다 초음파가 반사되는 정도가 달라 경계가 영상으로 보입니다. 다리나 비행기를 부수지 않고 속의 금을 찾는 비파괴 검사, 바다 밑 지형과 지하 자원 탐사도 같은 원리입니다.</p>
+    <p data-at="3">빈칸 14번, 1500. 2.0초는 내려갔다 올라온 왕복 시간이므로 이동 거리 3000 m를 2로 나눕니다. 2로 나누는 것을 빠뜨리는 실수가 가장 많습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 소리의 정체" data-part="③ 반사·투과와 이용">
+  <p class="kicker">확인</p>
+  <h2>소리에 대한 설명으로 옳은 것은?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 공기 입자가 소리와 함께 340 m/s로 귀까지 날아온다</div>
+      <div class="opt right" data-step="1">㉡ 공기가 진동 방향과 진행 방향이 나란하게 떨며 전달하는 종파이다</div>
+      <div class="opt wrong" data-step="1">㉢ 방해하는 공기가 없는 진공에서 더 잘 전달된다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. ㉠은 매질도 함께 간다는 오개념, ㉢은 소리가 진공에서도 전달된다는 오개념입니다. 매질은 제자리에서 떨 뿐이고, 매질이 없으면 소리도 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>매질은 제자리, 진동만 퍼져 간다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>탄성파</b>: 매질의 탄성으로 진동(에너지)이 전달되는 파동 · 매질은 제자리에서 진동, 진공에서는 소리 없음</li>
+    <li data-k="2" data-step="2"><b>횡파</b>(진동 ⊥ 진행: 줄, S파) · <b>종파</b>(진동 ∥ 진행: 소리, P파)</li>
+    <li data-k="3" data-step="3"><b>파동의 속력</b> v = λ/T = fλ · 속력은 매질이 정한다 (공기 중 소리 약 340 m/s)</li>
+    <li data-k="4" data-step="4">경계에서 <b>반사</b>와 <b>투과</b> → 반사 시간으로 초음파 진단·비파괴 검사·해저 탐사</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 리본 질문을 다시 묻습니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 진동수 5 Hz, 파장 2 m인 파동의 속력은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 0.4 m/s</div>
+        <div class="opt wrong" data-step="1">㉡ 2.5 m/s</div>
+        <div class="opt right" data-step="1">㉢ 10 m/s</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 지진파 가운데 진동 방향과 진행 방향이 나란한 파동은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ P파</div>
+        <div class="opt wrong" data-step="2">㉡ S파</div>
+        <div class="opt wrong" data-step="2">㉢ 둘 다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. v = fλ = 5 × 2 = 10 m/s. 나누면 ㉠, ㉡이 나옵니다.</p>
+    <p data-at="2">2번은 ㉠. 나란한 것은 종파, 지진의 P파입니다. S파는 횡파입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>용수철로 종파와 횡파를 만들어 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>리본 단 용수철 흔들기</h3><p>바닥에 용수철을 길게 놓고 가운데에 리본을 묶으세요. 좌우로, 또 앞뒤로 흔들며 리본이 어떻게 움직이는지 보고, 흔드는 빠르기를 바꾸어 파장이 어떻게 달라지는지 찍어 보세요. 용수철로 장난치지 않습니다. 생각해 볼 질문: 빨리 흔들면 파동이 더 빨리 갈까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 도플러 효과</h3><p>구급차가 다가올 때와 멀어질 때 사이렌 소리가 다르게 들립니다. 음원이 움직이면 파장과 진동수가 어떻게 바뀌는지 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>같은 용수철에서는 속력이 거의 그대로라 빨리 흔들면 파장이 짧아집니다. v = fλ에서 f가 커지면 λ가 작아지는 것을 영상으로 확인하게 합니다. 용수철을 세게 당겨 팽팽하게 하면 속력 자체가 빨라진다는 것도 덧붙입니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  /* 사인 곡선: x0부터 길이 len, 중심 y, 진폭 A, 파장 lam */
+  function sine(x0, len, y, A, lam, col, w) { var d = ""; for (var x = 0; x <= len; x += 4) d += (x ? " L" : "M") + (x0 + x) + " " + (y - A * Math.sin(2 * Math.PI * x / lam)).toFixed(1); return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 5) + "' fill='none'/>"; }
+  /* 종파 고리: u0~u1, 간격 s, 위아래 y1~y2, 변위 진폭 a, 파장 lam */
+  function coil(u0, u1, s, y1, y2, a, lam, col, w) { var h = ""; for (var u = u0; u <= u1; u += s) { var x = (u + a * Math.sin(2 * Math.PI * (u - u0) / lam)).toFixed(1); h += L(x, y1, x, y2, col, w || 3); } return h; }
+
+  /* 표지 */
+  (function () {
+    var h = sine(150, 1300, 120, 70, 325, "#74c0fc", 5);
+    h += "<g data-step='1'>" + coil(150, 1450, 20, 240, 320, 12, 325, "#ffd43b", 4) + "</g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 입자 사슬 */
+  (function () {
+    var h = "<defs>" + mk("wh-a", "#e03131") + mk("wh-v", "#1c7ed6") + "</defs>", n = 9, sx = 140, x0 = 140;
+    function row(y0, amp) {
+      var p = [], g = "";
+      for (var i = 0; i < n; i++) p.push([x0 + i * sx, y0 - amp * Math.sin(2 * Math.PI * i / 8)]);
+      for (i = 0; i < n - 1; i++) g += L(p[i][0], p[i][1].toFixed(1), p[i + 1][0], p[i + 1][1].toFixed(1), "#adb5bd", 4);
+      for (i = 0; i < n; i++) g += "<circle cx='" + p[i][0] + "' cy='" + p[i][1].toFixed(1) + "' r='18' fill='" + (i === 2 ? "#ff8787" : "#a5d8ff") + "' stroke='" + (i === 2 ? "#e03131" : "#1c7ed6") + "' stroke-width='3'/>";
+      return g;
+    }
+    h += T(40, 50, "(가) 진동 전", 21, "#343a40") + row(100, 0);
+    h += "<g data-step='1'>" + T(40, 182, "(나) 파동이 지나가는 중", 21, "#343a40") + row(270, 60);
+    h += L(900, 200, 1250, 200, "#1c7ed6", 5, " marker-end='url(#wh-v)'") + T(1075, 184, "파동의 진행 방향", 20, "#1c7ed6", "middle") + "</g>";
+    h += "<g data-step='3'>" + L(420, 100, 420, 340, "#e03131", 2, " stroke-dasharray='6 6'") + L(470, 216, 470, 324, "#e03131", 4, " marker-start='url(#wh-a)' marker-end='url(#wh-a)'") + T(420, 385, "빨간 입자: 제자리에서 위아래로만, 오른쪽으로 가지 않는다", 20, "#e03131", "middle") + "</g>";
+    $("whSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 횡파와 종파 */
+  (function () {
+    var h = "<defs>" + mk("tl-a", "#e8590c") + mk("tl-v", "#1c7ed6") + "</defs>";
+    h += "<g data-step='1'>" + T(150, 28, "(가) 좌우로 흔들 때", 21, "#343a40") + sine(150, 1000, 100, 50, 250, "#1c7ed6", 5);
+    h += L(95, 52, 95, 148, "#e8590c", 4, " marker-start='url(#tl-a)' marker-end='url(#tl-a)'") + T(95, 182, "진동", 20, "#e8590c", "middle");
+    h += L(1180, 100, 1330, 100, "#1c7ed6", 5, " marker-end='url(#tl-v)'") + T(1255, 82, "진행", 20, "#1c7ed6", "middle") + "</g>";
+    h += "<g data-step='2'>" + T(150, 228, "(나) 앞뒤로 흔들 때", 21, "#343a40") + coil(150, 1150, 20, 250, 330, 12, 250, "#495057", 3);
+    h += L(32, 290, 128, 290, "#e8590c", 4, " marker-start='url(#tl-a)' marker-end='url(#tl-a)'") + T(80, 268, "진동", 20, "#e8590c", "middle");
+    h += L(1180, 290, 1330, 290, "#1c7ed6", 5, " marker-end='url(#tl-v)'") + T(1255, 272, "진행", 20, "#1c7ed6", "middle");
+    h += T(275, 364, "빽빽(밀)", 20, "#e8590c", "middle") + T(400, 364, "듬성(소)", 20, "#1c7ed6", "middle") + T(525, 364, "빽빽(밀)", 20, "#e8590c", "middle") + "</g>";
+    $("tlSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 소리와 진공 종 */
+  (function () {
+    var h = "<defs>" + mk("sd-v", "#1c7ed6") + "</defs>";
+    h += "<rect x='50' y='120' width='50' height='100' rx='6' fill='#495057'/><path d='M100 140 L140 100 V240 L100 200 Z' fill='#868e96'/>" + T(95, 272, "스피커", 20, "#343a40", "middle");
+    var col = 0;
+    for (var u = 170; u <= 890; u += 18, col++) {
+      var x = u + 7 * Math.sin(2 * Math.PI * (u - 170) / 180);
+      for (var j = 0; j < 6; j++) h += "<circle cx='" + x.toFixed(1) + "' cy='" + (100 + j * 28 + ((col * 7 + j * 13) % 9) - 4) + "' r='4.5' fill='#495057'/>";
+    }
+    h += L(420, 58, 700, 58, "#1c7ed6", 5, " marker-end='url(#sd-v)'") + T(560, 40, "소리의 진행", 20, "#1c7ed6", "middle");
+    h += "<g data-step='1'>";
+    [260, 440, 620, 800].forEach(function (c) { h += T(c, 290, "밀", 22, "#e8590c", "middle"); });
+    [350, 530, 710].forEach(function (c) { h += T(c, 290, "소", 22, "#1c7ed6", "middle"); });
+    h += "</g>";
+    h += "<g data-step='2'><path d='M1040 270 V140 Q1040 70 1170 70 Q1300 70 1300 140 V270 Z' fill='#f1f3f5' stroke='#868e96' stroke-width='4'/><rect x='1020' y='270' width='300' height='20' fill='#adb5bd'/>";
+    h += "<rect x='1140' y='200' width='60' height='50' rx='6' fill='#ffd43b' stroke='#e67700' stroke-width='3'/>" + T(1170, 182, "버저", 20, "#e67700", "middle");
+    h += T(1170, 48, "유리 종 · 공기를 빼면", 20, "#343a40", "middle") + T(1170, 330, "소리가 점점 작아진다", 21, "#e03131", "middle") + "</g>";
+    $("sdSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 위치-변위 그래프 */
+  (function () {
+    var x0 = 100, y0 = 170, A = 100, lam = 400, h = "<defs>" + mk("wf-a", "#495057") + mk("wf-o", "#e8590c") + mk("wf-g", "#2f9e44") + "</defs>";
+    h += L(x0, y0, x0 + 1160, y0, "#495057", 3, " marker-end='url(#wf-a)'") + L(x0, y0 + A + 40, x0, 40, "#495057", 3, " marker-end='url(#wf-a)'");
+    h += T(x0 + 1170, y0 + 8, "위치", 21, "#495057") + T(x0 - 12, 50, "변위", 20, "#495057", "end");
+    h += sine(x0, 1100, y0, A, lam, "#1c7ed6", 5);
+    h += T(x0 + 900, y0 - A - 14, "마루", 21, "#343a40", "middle") + T(x0 + 700, y0 + A + 34, "골", 21, "#343a40", "middle");
+    h += "<g data-step='1'>" + L(x0 + 900, y0, x0 + 900, y0 - A + 4, "#e8590c", 4, " marker-end='url(#wf-o)'") + T(x0 + 900, y0 + 32, "진폭 A", 21, "#e8590c", "middle") + "</g>";
+    h += "<g data-step='2'>" + L(x0 + 100, y0 - A, x0 + 100, 44, "#2f9e44", 2, " stroke-dasharray='6 6'") + L(x0 + 500, y0 - A, x0 + 500, 44, "#2f9e44", 2, " stroke-dasharray='6 6'");
+    h += L(x0 + 106, 52, x0 + 494, 52, "#2f9e44", 4, " marker-start='url(#wf-g)' marker-end='url(#wf-g)'") + T(x0 + 300, 40, "파장 λ", 21, "#2f9e44", "middle") + "</g>";
+    $("wfSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 한 점 P의 시간-변위 그래프 */
+  (function () {
+    var x0 = 100, y0 = 150, A = 90, Tp = 400, h = "<defs>" + mk("pt-a", "#495057") + mk("pt-g", "#7048e8") + "</defs>";
+    h += L(x0, y0, x0 + 1160, y0, "#495057", 3, " marker-end='url(#pt-a)'") + L(x0, y0 + A + 30, x0, 30, "#495057", 3, " marker-end='url(#pt-a)'");
+    h += T(x0 + 1170, y0 + 8, "시간", 21, "#495057") + T(x0 - 12, 42, "P의 변위", 20, "#495057", "end");
+    h += sine(x0, 1100, y0, A, Tp, "#e8590c", 5);
+    h += "<g data-step='1'>" + L(x0, y0 + A + 2, x0, 300, "#7048e8", 2, " stroke-dasharray='6 6'") + L(x0 + Tp, y0, x0 + Tp, 300, "#7048e8", 2, " stroke-dasharray='6 6'");
+    h += L(x0 + 6, 300, x0 + Tp - 6, 300, "#7048e8", 4, " marker-start='url(#pt-g)' marker-end='url(#pt-g)'") + T(x0 + Tp / 2, 290, "주기 T", 21, "#7048e8", "middle") + "</g>";
+    $("ptSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 한 주기 동안 한 파장 */
+  (function () {
+    var h = "<defs>" + mk("vf-g", "#2f9e44") + "</defs>", lam = 200;
+    h += T(30, 98, "t = 0", 21, "#343a40") + sine(110, 2 * lam, 90, 45, lam, "#1c7ed6", 5) + "<circle cx='" + (110 + 2 * lam) + "' cy='90' r='8' fill='#e8590c'/>";
+    h += "<g data-step='1'>" + T(30, 248, "t = T", 21, "#343a40") + sine(110, 3 * lam, 240, 45, lam, "#1c7ed6", 5) + "<circle cx='" + (110 + 3 * lam) + "' cy='240' r='8' fill='#e8590c'/>";
+    h += L(110 + 2 * lam, 98, 110 + 2 * lam, 290, "#868e96", 2, " stroke-dasharray='6 6'") + L(110 + 3 * lam, 180, 110 + 3 * lam, 290, "#868e96", 2, " stroke-dasharray='6 6'");
+    h += L(110 + 2 * lam + 6, 175, 110 + 3 * lam - 6, 175, "#2f9e44", 4, " marker-start='url(#vf-g)' marker-end='url(#vf-g)'") + T(110 + 2.5 * lam, 163, "λ", 22, "#2f9e44", "middle");
+    h += T(760, 168, "한 주기 T 동안 파동의 앞머리가 한 파장 λ만큼 나아간다", 21, "#2f9e44") + "</g>";
+    $("vfSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 경계에서 반사와 투과 */
+  (function () {
+    var h = "<defs>" + mk("bd-i", "#1c7ed6") + mk("bd-r", "#e03131") + mk("bd-t", "#2f9e44") + "</defs>", bx = 700;
+    function strings(y) { return L(60, y, bx, y, "#495057", 3) + L(bx, y, 1340, y, "#495057", 9); }
+    function pulse(c, y, amp, sg, col, x1, x2) { var d = ""; for (var x = x1; x <= x2; x += 4) d += (x === x1 ? "M" : " L") + x + " " + (y - amp * Math.exp(-Math.pow((x - c) / sg, 2))).toFixed(1); return "<path d='" + d + "' stroke='" + col + "' stroke-width='6' fill='none'/>"; }
+    h += L(bx, 30, bx, 380, "#868e96", 2, " stroke-dasharray='8 8'") + T(bx + 12, 30, "경계면", 20, "#495057");
+    h += T(60, 30, "(가) 경계에 닿기 전", 21, "#343a40") + strings(130) + pulse(360, 130, 75, 40, "#1c7ed6", 240, 480);
+    h += L(450, 70, 570, 70, "#1c7ed6", 4, " marker-end='url(#bd-i)'") + T(360, 40, "입사파", 20, "#1c7ed6", "middle");
+    h += T(200, 168, "가는 줄 (속력 빠름)", 20, "#495057", "middle") + T(1020, 168, "굵은 줄 (속력 느림)", 20, "#495057", "middle");
+    h += "<g data-step='1'>" + T(60, 212, "(나) 경계에 닿은 뒤", 21, "#343a40") + strings(300) + pulse(420, 300, -42, 40, "#e03131", 300, 540);
+    h += T(420, 280, "반사파 (뒤집힘)", 20, "#e03131", "middle") + L(470, 372, 350, 372, "#e03131", 4, " marker-end='url(#bd-r)'") + "</g>";
+    h += "<g data-step='2'>" + pulse(960, 300, 45, 26, "#2f9e44", 880, 1040) + T(960, 238, "투과파", 20, "#2f9e44", "middle") + L(1060, 260, 1170, 260, "#2f9e44", 4, " marker-end='url(#bd-t)'") + "</g>";
+    $("bdSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 음파 탐지기로 바다 깊이 재기 */
+  (function () {
+    var h = "<defs>" + mk("us-d", "#1c7ed6") + mk("us-u", "#e8590c") + "</defs>";
+    h += "<rect x='20' y='90' width='600' height='260' fill='#d0ebff'/><path d='M20 340 Q160 310 300 345 T620 330 V400 H20 Z' fill='#e6ccb2' stroke='#b08968' stroke-width='3'/>";
+    h += "<path d='M250 90 L270 60 H370 L390 90 Z' fill='#495057'/><rect x='300' y='38' width='30' height='22' fill='#868e96'/>" + T(410, 70, "배 (음파 탐지기)", 20, "#343a40");
+    h += L(290, 96, 290, 318, "#1c7ed6", 5, " marker-end='url(#us-d)'") + L(350, 320, 350, 98, "#e8590c", 5, " stroke-dasharray='12 8' marker-end='url(#us-u)'");
+    h += T(278, 210, "깊이 d", 21, "#343a40", "end") + T(370, 170, "물속 1500 m/s", 21, "#1864ab") + T(370, 210, "왕복 2.0 s", 21, "#e8590c") + T(320, 385, "바다 밑 (경계면)", 20, "#7f5539", "middle");
+    $("usSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

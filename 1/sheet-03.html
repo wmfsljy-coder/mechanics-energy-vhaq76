@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 케플러 법칙과 중력 (역학과 에너지 Ⅰ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">역학과 에너지 · Ⅰ 시공간과 운동 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 케플러 법칙과 중력</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 케플러 법칙</h2>
+  <ul>
+    <li>제1법칙: 행성은 태양 둘레를 <b class="blank" data-n="1">타원</b> 궤도로 돌고, 태양은 그 한 <b class="blank" data-n="2">초점</b>에 있다 (긴 지름의 절반 = 긴반지름 a)</li>
+    <li>제2법칙: 태양과 행성을 잇는 선이 같은 시간 동안 쓸고 간 <b class="blank" data-n="3">넓이</b>는 같다(면적 속도 일정) → 태양에 가까울수록 <b class="blank" data-n="4">빠르게</b> 돈다</li>
+    <li>제3법칙: 공전 주기의 제곱은 긴반지름의 <b class="blank" data-n="5">세제곱</b>에 비례 <span class="formula">T² ∝ a³</span> → 긴반지름 4배면 주기 <b class="blank" data-n="6">8</b>배</li>
+    <li>행성들의 a³–T² 그래프: 원점을 지나는 <b class="blank" data-n="7">직선</b> (T² ÷ a³이 모든 행성에 같다)</li>
+  </ul>
+
+  <h2>② 만유인력</h2>
+  <ul>
+    <li>원궤도의 구심력 4π²mr ÷ T²에 T² ∝ r³을 넣으면 F ∝ m ÷ r²</li>
+    <li>만유인력 법칙 <span class="formula">F = G × Mm ÷ r²</span>: 질량의 곱에 비례, 거리의 <b class="blank" data-n="8">제곱</b>에 반비례 → 거리 2배면 중력 <b class="blank" data-n="9">¼</b>배</li>
+    <li>달은 계속 떨어지면서 돈다: 지구의 중력이 <b class="blank" data-n="10">구심력</b> 역할 (뉴턴의 대포)</li>
+  </ul>
+
+  <h2>③ 인공위성</h2>
+  <ul>
+    <li><span class="formula">GMm ÷ r² = mv² ÷ r → v = √(GM ÷ r)</span>: 궤도 반지름이 클수록 속력이 <b class="blank" data-n="11">느리다</b> (반지름 4배 → 속력 ½배)</li>
+    <li>우주 정거장(지상 약 400 km)에도 지표 중력의 약 90%가 작용 → 우주인이 떠 보이는 것은 정거장과 함께 <b class="blank" data-n="12">자유 낙하</b>하기 때문</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 긴반지름이 지구 궤도의 9배인 행성의 공전 주기는? <span class="ans">→ ㉡ 27년</span><br>
+      ㉠ 9년 &nbsp; ㉡ 27년 &nbsp; ㉢ 81년</p>
+    <p>2. 두 물체 사이 거리가 3배가 되면 중력의 크기는? <span class="ans">→ ㉡ 1/9배</span><br>
+      ㉠ ⅓배 &nbsp; ㉡ 1/9배 &nbsp; ㉢ 3배</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>달이 지구의 중력을 받는데도 지구로 떨어지지 않고 계속 도는 까닭을, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 역학과 에너지 Ⅰ 03 케플러 법칙과 중력</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 케플러 법칙과 중력 (역학과 에너지 Ⅰ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #n03-quiz .opt, #n03-check .opt { font-size: 27px; padding: 14px 22px; }
+  .ktab { border-collapse: collapse; font-size: 26px; margin-top: 10px; }
+  .ktab th, .ktab td { border-bottom: 2px solid #dee2e6; padding: 8px 18px; text-align: center; }
+  .ktab th { color: #5c677d; font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="n03-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="태양을 한 초점으로 하는 타원 궤도를 도는 행성">
+      <ellipse cx="800" cy="250" rx="420" ry="200" fill="none" stroke="#868e96" stroke-width="4" stroke-dasharray="10 10"/>
+      <circle cx="431" cy="250" r="46" fill="#ffd43b"/>
+      <circle cx="1220" cy="250" r="22" fill="#74c0fc"/>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 크기와 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅰ 시공간과 운동 · 03</p>
+    <h1>케플러 법칙과 중력</h1>
+    <p class="sub" data-step="1">하늘의 규칙에서 중력의 법칙으로</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간 원운동에는 중심으로 당기는 구심력이 필요하다고 했습니다. 오늘은 그 힘이 하늘에서는 무엇인지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">케플러가 관측 자료에서 찾은 세 규칙을 보고, 뉴턴이 그 규칙에서 중력의 법칙을 끌어낸 과정을 따라갑니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="n03-hook" data-title="첫 추리 — 떨어지지 않는 달" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>사과는 떨어지는데, 달은 왜 떨어지지 않을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>사과는 지구의 중력 때문에 땅으로 떨어진다.</p>
+      <p class="mt">달도 지구의 중력을 받는다.</p>
+      <p class="mt">그런데 달은 수십억 년째 지구 둘레를 돌고 있다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>달은 정말 떨어지지 않는 걸까? 무엇이 달을 지구 둘레에 붙잡고 있을까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘달은 너무 멀어서 중력이 없다’거나 ‘우주에는 중력이 없다’고 답하는 학생이 많습니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="n03-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>관측 → 규칙 → 법칙</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">케플러 법칙 세 가지</li>
+        <li data-k="②">뉴턴의 만유인력 법칙</li>
+        <li data-k="③">중력이 구심력인 인공위성</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>튀코 브라헤의 행성 관측 자료를 케플러가 세 규칙으로 정리했고, 뉴턴은 그 규칙을 설명하는 힘을 찾았습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 제1법칙 -->
+<section class="slide" id="n03-law1" data-title="제1법칙 — 타원 궤도" data-part="① 케플러 법칙">
+  <p class="kicker">① 케플러 법칙 · 제1법칙</p>
+  <h2>행성의 길은 원이 아니다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 500" aria-label="두 초점 중 하나에 태양이 있는 타원 궤도와 긴반지름">
+        <ellipse cx="380" cy="250" rx="300" ry="240" fill="none" stroke="#868e96" stroke-width="4" stroke-dasharray="10 8"/>
+        <g data-step="2"><circle cx="560" cy="250" r="7" fill="#868e96"/><text x="560" y="290" font-size="18" font-weight="800" fill="#5c677d" text-anchor="middle">빈 초점</text></g>
+        <circle cx="200" cy="250" r="30" fill="#fab005"/>
+        <text x="200" y="306" font-size="19" font-weight="800" fill="#e67700" text-anchor="middle">태양</text>
+                <circle cx="560" cy="58" r="16" fill="#4dabf7"/>
+        <text x="585" y="50" font-size="19" font-weight="800" fill="#1864ab">행성</text>
+        <g data-step="3"><line x1="380" y1="250" x2="680" y2="250" stroke="#e8590c" stroke-width="4"/><circle cx="380" cy="250" r="5" fill="#e8590c"/>
+          <text x="530" y="236" font-size="19" font-weight="800" fill="#d9480f" text-anchor="middle">긴반지름 a</text></g>
+        <text x="740" y="492" font-size="15" fill="#5c677d" text-anchor="end">⚠ 찌그러짐을 과장해 그렸습니다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">행성은 태양 둘레를 <b class="blank" data-n="1" data-step="1">타원</b> 궤도로 돈다</p>
+      <p class="mt" data-step="2">태양은 타원의 중심이 아니라 한 <b class="blank" data-n="2" data-step="2">초점</b>에 있다</p>
+      <p class="mt" data-step="3">타원 지름의 절반 = 긴반지름 a (궤도의 크기)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>케플러는 화성의 위치 자료를 원으로 맞추려다 실패하고, 타원으로 맞춰 냈습니다.</p>
+    <p data-at="1">빈칸 1번, 타원 궤도. 실제 행성 궤도는 원에 아주 가까운 타원이라 그림은 크게 과장했습니다.</p>
+    <p data-at="2">타원에는 초점이 둘 있습니다. 태양은 그중 하나, 빈칸 2번 초점에 있어요. 그래서 태양과의 거리가 궤도 위치마다 다릅니다.</p>
+    <p data-at="3">긴 지름의 절반을 긴반지름이라 합니다. 제3법칙에서 다시 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 5 제2법칙 -->
+<section class="slide soft" id="n03-law2" data-title="제2법칙 — 면적 속도 일정" data-part="① 케플러 법칙">
+  <p class="kicker">① 케플러 법칙 · 제2법칙</p>
+  <h2>같은 시간 동안 쓸고 간 넓이는 같다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 500" aria-label="같은 시간 동안 태양과 행성을 잇는 선이 쓸고 간 두 부채꼴. 가까운 쪽은 짧고 넓고, 먼 쪽은 길고 좁다">
+        <ellipse cx="380" cy="250" rx="300" ry="240" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="10 8"/>
+        <path id="n03-secA" d="" fill="#ffa94d" fill-opacity=".55" stroke="#e8590c" stroke-width="2"/>
+        <path id="n03-secB" d="" fill="#74c0fc" fill-opacity=".55" stroke="#1971c2" stroke-width="2"/>
+        <circle cx="200" cy="250" r="24" fill="#fab005"/>
+        <g data-step="2"><text x="20" y="36" font-size="20" font-weight="800" fill="#d9480f">가깝다 → 빠르다</text>
+          <text x="740" y="36" font-size="20" font-weight="800" fill="#1864ab" text-anchor="end">멀다 → 느리다</text></g>
+        <text x="380" y="492" font-size="18" font-weight="800" fill="#495057" text-anchor="middle">두 부채꼴 모두 같은 시간 동안</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">태양과 행성을 잇는 선이 같은 시간 동안 쓸고 간 <b class="blank" data-n="3" data-step="1">넓이</b>는 같다 (면적 속도 일정)</p>
+      <p class="mt" data-step="2">태양에 가까울수록 <b class="blank" data-n="4" data-step="2">빠르게</b>, 멀수록 느리게 돈다</p>
+      <p class="mt" data-step="3">행성의 속력은 궤도 어디서나 같지 않다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>주황과 파랑은 같은 시간 동안 행성이 지나간 구간입니다. 그림의 부채꼴은 계산해서 넓이를 똑같이 맞췄습니다.</p>
+    <p data-at="1">빈칸 3번, 넓이. 이것을 면적 속도 일정 법칙이라 합니다.</p>
+    <p data-at="2">가까운 쪽 부채꼴은 반지름이 짧으니 호가 길어야 넓이가 같습니다. 같은 시간에 더 긴 길을 가니 빈칸 4번, 빠르게 돕니다.</p>
+    <p data-at="3">행성이 늘 같은 빠르기로 돈다는 생각은 오해입니다. 지구도 태양에 가장 가까운 1월 초에 가장 빠릅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 제3법칙 -->
+<section class="slide" id="n03-law3" data-title="제3법칙 — 조화 법칙" data-part="① 케플러 법칙">
+  <p class="kicker">① 케플러 법칙 · 제3법칙</p>
+  <h2>멀리 있는 행성일수록 한 바퀴가 훨씬 오래 걸린다</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="ktab">
+        <tr><th>행성</th><th>긴반지름 a (AU)</th><th>주기 T (년)</th></tr>
+        <tr><td>지구</td><td>1</td><td>1</td></tr>
+        <tr><td>화성</td><td>1.52</td><td>1.88</td></tr>
+        <tr><td>목성</td><td>5.20</td><td>11.9</td></tr>
+      </table>
+      <p class="mt" style="font-size:20px;color:#5c677d">1 AU = 태양~지구 평균 거리</p>
+    </div>
+    <div class="card">
+      <p data-step="1">공전 주기의 제곱은 긴반지름의 <b class="blank" data-n="5" data-step="1">세제곱</b>에 비례</p>
+      <p class="big mt" data-step="1">T² ∝ a³</p>
+      <p class="mt" data-step="2">긴반지름 4배 → a³ 64배 → T² 64배 → 주기 <b class="blank" data-n="6" data-step="2">8</b>배</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>표를 봅니다. 목성은 지구보다 약 5배 멀리 있는데 주기는 12배 가까이 깁니다. 단순 비례가 아니죠.</p>
+    <p data-at="1">케플러가 10년 가까이 찾아낸 관계가 빈칸 5번, T²이 a의 세제곱에 비례한다는 것입니다. 목성: 5.2³ ≈ 141, 11.9² ≈ 141.</p>
+    <p data-at="2">긴반지름이 4배면 4³ = 64, T² = 64배이니 주기는 빈칸 6번, 8배입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 그래프 -->
+<section class="slide soft" id="n03-graph" data-title="T²–a³ 그래프" data-part="① 케플러 법칙">
+  <p class="kicker">① 케플러 법칙 · 실제 행성 자료로 확인</p>
+  <h2>a³을 가로축, T²을 세로축에 찍으면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="수성, 금성, 지구, 화성의 a 세제곱과 T 제곱이 원점을 지나는 직선 위에 놓인다">
+        <line x1="80" y1="360" x2="720" y2="360" stroke="#495057" stroke-width="3"/><line x1="80" y1="360" x2="80" y2="20" stroke="#495057" stroke-width="3"/>
+        <g font-size="16" fill="#5c677d" text-anchor="middle"><text x="80" y="386">0</text><text x="235" y="386">1</text><text x="390" y="386">2</text><text x="545" y="386">3</text><text x="700" y="386">4</text></g>
+        <g font-size="16" fill="#5c677d" text-anchor="end"><text x="70" y="285">1</text><text x="70" y="205">2</text><text x="70" y="125">3</text><text x="70" y="45">4</text></g>
+        <text x="720" y="412" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="end">a³ (AU³)</text>
+        <text x="92" y="22" font-size="18" font-weight="800" fill="#1c3a5e">T² (년²)</text>
+        <line data-step="1" x1="80" y1="360" x2="700" y2="40" stroke="#e8590c" stroke-width="3" stroke-dasharray="10 6"/>
+        <g fill="#1971c2"><circle cx="89" cy="355" r="9"/><circle cx="138" cy="329" r="9"/><circle cx="235" cy="280" r="9"/><circle cx="629" cy="77" r="9"/></g>
+        <g font-size="18" font-weight="800" fill="#1864ab"><text x="100" y="340">수성</text><text x="150" y="312">금성</text><text x="248" y="270">지구</text><text x="612" y="72" text-anchor="end">화성</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>네 행성의 점이</p>
+      <p class="mt" data-step="1">원점을 지나는 <b class="blank" data-n="7" data-step="1">직선</b> 위에 놓인다</p>
+      <p class="mt" data-step="2">→ T² ÷ a³ 값이 모든 행성에 같다 (태양만 정한다)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>수성부터 화성까지 실제 값입니다. 화성은 a³ ≈ 3.54, T² ≈ 3.54.</p>
+    <p data-at="1">빈칸 7번, 원점을 지나는 직선. 비례 관계라는 뜻입니다.</p>
+    <p data-at="2">기울기 T²/a³이 행성마다 같다는 것은, 이 값이 행성이 아니라 가운데의 태양에 의해 정해진다는 단서입니다. 뉴턴이 이 단서를 잡았습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 만유인력 -->
+<section class="slide" id="n03-newton" data-title="뉴턴의 만유인력 법칙" data-part="② 만유인력">
+  <p class="kicker">② 만유인력 · 뉴턴이 이끌어 낸 힘</p>
+  <h2>원궤도 + 제3법칙 → 거리의 제곱에 반비례하는 힘</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>원궤도라고 보면 구심력 F = mv² ÷ r, v = 2πr ÷ T</p>
+      <p class="mt">→ F = 4π²mr ÷ T²</p>
+      <p class="mt">T² ∝ r³을 넣으면 → F ∝ m ÷ r²</p>
+    </div>
+    <div class="card" data-step="2">
+      <p class="big">F = G × Mm ÷ r²</p>
+      <p class="mt">두 물체의 질량의 곱에 비례, 거리의 <b class="blank" data-n="8" data-step="2">제곱</b>에 반비례</p>
+      <p class="mt" data-step="3">거리 2배 → 중력 <b class="blank" data-n="9" data-step="3">¼</b>배</p>
+      <p class="note" style="position:static;margin-top:14px">G = 6.67 × 10⁻¹¹ N·m²/kg²</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>궤도를 원으로 보면 행성에 필요한 구심력은 4π²mr/T². 여기에 T²이 r³에 비례한다는 제3법칙을 넣습니다.</p>
+    <p data-at="1">r 하나가 남고 r³이 나누니 1/r². 행성을 끄는 힘은 거리의 제곱에 반비례해야 한다는 결론입니다.</p>
+    <p data-at="2">뉴턴은 이 힘이 사과와 달, 모든 물체 사이에 작용한다고 보았습니다. 만유인력 법칙, 빈칸 8번 제곱에 반비례.</p>
+    <p data-at="3">거리가 2배면 2² = 4로 나누니 빈칸 9번, 4분의 1. 3배면 9분의 1입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 뉴턴의 대포 -->
+<section class="slide soft" id="n03-cannon" data-title="달은 계속 떨어지고 있다" data-part="② 만유인력">
+  <p class="kicker">② 만유인력 · 뉴턴의 대포 (사고 실험)</p>
+  <h2>더 빠르게 쏘면, 떨어져도 땅에 닿지 않는다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="높은 산에서 점점 빠르게 쏜 포탄이 더 멀리 떨어지다가 결국 지구를 한 바퀴 도는 그림">
+        <circle cx="380" cy="230" r="130" fill="#d0ebff" stroke="#74c0fc" stroke-width="3"/>
+        <path d="M370 102 L380 82 L390 102 Z" fill="#868e96"/>
+        <path d="M380 82 Q 470 70 487 155" fill="none" stroke="#e03131" stroke-width="4"/>
+        <path data-step="1" d="M380 82 C 490 72 545 200 502 275" fill="none" stroke="#e8590c" stroke-width="4"/>
+        <circle data-step="2" cx="380" cy="230" r="148" fill="none" stroke="#1971c2" stroke-width="4" stroke-dasharray="12 8"/>
+        <g data-step="2"><text x="560" y="70" font-size="19" font-weight="800" fill="#1864ab">충분히 빠르면</text><text x="560" y="94" font-size="19" font-weight="800" fill="#1864ab">지구를 돈다</text></g>
+        <text x="380" y="240" font-size="22" font-weight="800" fill="#1864ab" text-anchor="middle">지구</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>느리게 쏘면 가까이, 빠르게 쏘면 멀리 떨어진다</p>
+      <p class="mt" data-step="2">떨어지는 만큼 땅도 둥글게 휘어 내려가면 → 영원히 떨어지며 돈다</p>
+      <p class="mt" data-step="3">달도 같다: 지구의 중력이 <b class="blank" data-n="10" data-step="3">구심력</b> 역할을 하여 원에 가까운 궤도를 돈다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>뉴턴이 그린 사고 실험입니다. 공기가 없는 높은 산꼭대기에서 대포를 수평으로 쏩니다.</p>
+    <p data-at="1">더 세게 쏘면 더 멀리 떨어집니다. 지난 시간 수평으로 던진 공과 같아요.</p>
+    <p data-at="2">충분히 빠르면 떨어지는 만큼 지구 표면도 휘어 내려가서, 계속 떨어지지만 땅에 닿지 않습니다.</p>
+    <p data-at="3">첫 추리의 답입니다. 달은 떨어지고 있습니다. 지구의 중력이 빈칸 10번, 구심력이 되어 달의 방향을 계속 지구 쪽으로 휘고 있는 거예요.</p>
+  </aside>
+</section>
+
+<!-- 10 인공위성 -->
+<section class="slide" id="n03-sat" data-title="인공위성의 속력" data-part="③ 인공위성">
+  <p class="kicker">③ 인공위성 · 중력 = 구심력</p>
+  <h2>GMm ÷ r² = mv² ÷ r → v = √(GM ÷ r)</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 360" aria-label="궤도 반지름이 클수록 인공위성 속력이 느리다는 막대그래프">
+        <g font-size="20" font-weight="800" fill="#1c3a5e">
+          <text x="20" y="70">우주 정거장</text><text x="20" y="96" font-size="15" fill="#5c677d">r ≈ 6800 km</text>
+          <text x="20" y="180">GPS 위성</text><text x="20" y="206" font-size="15" fill="#5c677d">r ≈ 26600 km</text>
+          <text x="20" y="290">정지 위성</text><text x="20" y="316" font-size="15" fill="#5c677d">r ≈ 42200 km</text>
+        </g>
+        <rect x="170" y="50" width="462" height="44" rx="6" fill="#4dabf7"/><text x="645" y="81" font-size="22" font-weight="800" fill="#1864ab">7.7 km/s</text>
+        <rect x="170" y="160" width="234" height="44" rx="6" fill="#4dabf7"/><text x="417" y="191" font-size="22" font-weight="800" fill="#1864ab">3.9 km/s</text>
+        <rect x="170" y="270" width="186" height="44" rx="6" fill="#4dabf7"/><text x="369" y="301" font-size="22" font-weight="800" fill="#1864ab">3.1 km/s</text>
+        <text x="740" y="352" font-size="15" fill="#5c677d" text-anchor="end">r = 지구 중심에서 잰 궤도 반지름</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>위성의 질량 m은 지워진다 → 속력은 r만으로 정해진다</p>
+      <p class="mt" data-step="1">궤도 반지름이 클수록 속력이 <b class="blank" data-n="11" data-step="1">느리다</b></p>
+      <p class="mt" data-step="2">반지름 약 4배(우주 정거장 → GPS) → 속력 약 ½배</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>위성에 작용하는 힘은 지구의 중력 하나, 그것이 구심력입니다. 양변의 m이 지워져 v = √(GM/r).</p>
+    <p data-at="1">r이 분모에 있으니 빈칸 11번, 멀수록 느립니다. 우주 정거장은 초속 7.7 km, 정지 위성은 3.1 km.</p>
+    <p data-at="2">r이 4배면 √4 = 2로 나누니 속력은 절반. 막대에서 7.7과 3.9를 비교해 보세요.</p>
+  </aside>
+</section>
+
+<!-- 11 우주 정거장 오해 -->
+<section class="slide soft" id="n03-iss" data-title="우주 정거장에는 중력이 없을까" data-part="③ 인공위성">
+  <p class="kicker">③ 인공위성 · 흔한 오해</p>
+  <h2>우주 정거장 안의 우주인은 중력이 없어서 떠 있을까?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>지상 약 400 km: 지구 중심까지 약 6800 km (지표 약 6400 km)</p>
+      <p class="mt">중력 ∝ 1/r² → (6400 ÷ 6800)² ≈ 0.89</p>
+      <p class="mt">지표 중력의 약 <span class="c-orange"><b>90 %</b></span>가 그대로 작용한다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>우주 정거장과 우주인이 함께 중력만 받아 <b class="blank" data-n="12" data-step="2">자유 낙하</b>하는 중</p>
+      <p class="mt">→ 서로에 대해 떨어지지 않으니 떠 있는 것처럼 보인다</p>
+      <p class="mt" data-step="3">떨어지는 엘리베이터 안에서 물건이 뜨는 것과 같다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>우주 정거장 안의 영상을 보면 중력이 없다고 생각하기 쉽습니다.</p>
+    <p data-at="1">계산해 보면 지표 중력의 약 90%입니다. 중력이 없다면 정거장은 궤도를 돌지 못하고 직진해 날아가 버리겠죠.</p>
+    <p data-at="2">정거장도 우주인도 빈칸 12번, 자유 낙하를 하고 있습니다. 뉴턴의 대포처럼 떨어지면서 돌고 있어요.</p>
+    <p data-at="3">함께 떨어지니 서로 상대가 떠 있는 것처럼 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="n03-check" data-title="확인 — 혜성의 속력" data-part="정리">
+  <p class="kicker">확인 · 길쭉한 타원 궤도를 도는 혜성</p>
+  <h2>혜성이 가장 빠른 곳은?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 궤도 어디서나 속력이 같다</div>
+    <div class="opt right" data-step="1">㉡ 태양에 가장 가까운 곳</div>
+    <div class="opt wrong" data-step="1">㉢ 태양에서 가장 먼 곳</div>
+  </div>
+  <p class="big center mt2" data-step="2">같은 시간 동안 쓸고 간 넓이가 같다 → <span class="c-orange">가까울수록 빠르다</span> (제2법칙)</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 핼리 혜성은 태양 가까이에서 순식간에 지나가고 먼 곳에서는 아주 느리게 움직입니다.</p>
+    <p data-at="2">제2법칙, 면적 속도 일정입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="n03-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>하늘의 규칙이 중력의 법칙이 되었다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">제1법칙: 태양을 한 <b>초점</b>으로 하는 <b>타원</b> 궤도 · 제2법칙: 같은 시간 같은 <b>넓이</b>, 가까울수록 빠르다</li>
+    <li data-k="2" data-step="2">제3법칙: <b>T² ∝ a³</b> (T²–a³ 그래프는 직선) · 긴반지름 4배 → 주기 8배</li>
+    <li data-k="3" data-step="3">만유인력 F = GMm/r²: 거리의 <b>제곱</b>에 반비례 · 거리 2배 → ¼배</li>
+    <li data-k="4" data-step="4">중력이 <b>구심력</b> · v = √(GM/r), 멀수록 느리다 · 우주 정거장은 <b>자유 낙하</b> 중</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 달이 왜 떨어지지 않는지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="n03-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 긴반지름이 지구 궤도의 9배인 행성의 공전 주기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 9년</div>
+        <div class="opt right" data-step="1">㉡ 27년</div>
+        <div class="opt wrong" data-step="1">㉢ 81년</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 두 물체 사이 거리가 3배가 되면 중력의 크기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ ⅓배</div>
+        <div class="opt right" data-step="2">㉡ 1/9배</div>
+        <div class="opt wrong" data-step="2">㉢ 3배</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. T² = 9³ = 729, T = 27년. 9년은 단순 비례로 착각한 답입니다.</p>
+    <p data-at="2">2번은 ㉡. 3² = 9로 나눕니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="n03-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>실과 압정 두 개로 타원 그리기</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>종이에 압정 두 개를 꽂고 둥글게 묶은 실을 걸어, 연필로 실을 팽팽히 당기며 한 바퀴 돌려 보자. 압정 사이를 넓히면 타원이 어떻게 바뀔까? 압정 하나를 태양이라 하면, 행성이 가장 빠른 곳은 어디일까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 탈출 속도</h3><p>뉴턴의 대포를 더 빠르게 쏘면 어떻게 될까? 지구의 중력을 아예 벗어나 돌아오지 않으려면 얼마나 빨라야 하는지, 에너지로 따져 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>압정 두 개가 초점입니다. 압정을 하나로 합치면 원이 된다는 것도 확인하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 제2법칙 그림: 타원 a=300, b=240 (화면 px), 태양은 왼쪽 초점(200, 250). 평균 근점 이각 M이 같은 폭이면 같은 시간 → 같은 넓이 */
+    var A = 300, B = 240, CX = 380, CY = 250, e = Math.sqrt(A * A - B * B) / A, FX = CX - A * e;
+    function pos(M) { var E = M; for (var i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return [CX - A * Math.cos(E), CY - B * Math.sin(E)]; }
+    function sector(m1, m2) { var d = "M" + FX.toFixed(1) + " " + CY; for (var k = 0; k <= 30; k++) { var p = pos(m1 + (m2 - m1) * k / 30); d += " L" + p[0].toFixed(1) + " " + p[1].toFixed(1); } return d + " Z"; }
+    document.getElementById("n03-secA").setAttribute("d", sector(-0.22, 0.22));
+    document.getElementById("n03-secB").setAttribute("d", sector(Math.PI - 0.22, Math.PI + 0.22));
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

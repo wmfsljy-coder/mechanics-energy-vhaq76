@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 도플러 효과 (역학과 에너지 Ⅲ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+  .dtab { width: 100%; border-collapse: collapse; font-size: 27px; margin-top: 8px; }
+  .dtab th, .dtab td { border: 2px solid #ced4da; padding: 12px 16px; text-align: center; }
+  .dtab th { background: #e7f0ff; font-weight: 900; }
+  .ucard p { font-size: 26px; line-height: 1.45; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="오른쪽으로 움직이는 음원에서 나온 파면이 앞쪽은 촘촘하고 뒤쪽은 성기다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅲ 탄성파와 소리 · 03</p>
+    <h1>도플러 효과</h1>
+    <p class="sub" data-step="1">다가오면 높게, 멀어지면 낮게 들리는 까닭</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에 v = fλ를 배웠습니다. 오늘은 음원이나 듣는 사람이 움직일 때 이 관계가 어떻게 달라지는지 봅니다.</p>
+    <p data-at="1">구급차 사이렌, 야구장 스피드건, 병원의 혈류 검사, 일기 예보 레이더가 모두 오늘 주제와 연결됩니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="사이렌 소리가 낮아진다" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>구급차가 지나가는 순간 사이렌이 낮아진다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>길가에 서 있는데 구급차가 사이렌을 울리며 다가옵니다. ‘삐뽀’ 소리가 높게 들리다가, 내 앞을 지나는 순간 ‘뿌뽀’처럼 툭 낮아집니다.</p>
+      <p class="big mt">소리가 낮아진 까닭은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 지나간 뒤 사이렌 음을 바꾼다</div>
+        <div class="opt">㉡ 멀어져서 작아졌을 뿐, 높이는 같다</div>
+        <div class="opt">㉢ 움직임 때문에 높이가 달리 들린다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>높이(진동수)와 크기(진폭)를 섞어 ㉡을 고르는 학생이 많습니다. 그 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 파면 그림으로 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>도플러 효과</b><span>상대 운동으로 관측 진동수가 달라지는 현상</span></div>
+    <div class="card"><b>음원 운동</b><span>앞쪽 파장은 짧게, 뒤쪽 파장은 길게</span></div>
+    <div class="card"><b>관찰자 운동</b><span>파장은 그대로, 만나는 빠르기가 변함</span></div>
+    <div class="card"><b>진동수 변화</b><span>가까워지면 커지고 멀어지면 작아짐</span></div>
+    <div class="card"><b>스피드건</b><span>반사파의 진동수로 속력 측정</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 움직이는 음원의 파면 -->
+<section class="slide" id="s-front" data-title="움직이는 음원의 파면" data-part="① 다가오면 높게">
+  <p class="kicker">① 다가오면 높게 · 파면을 그려 보면</p>
+  <h2>음원이 움직이면 앞은 촘촘, 뒤는 성기다</h2>
+  <svg id="frSvg" viewBox="0 0 1400 410" width="1400" height="410" aria-label="(가) 정지한 음원의 파면은 같은 간격의 동심원, (나) 오른쪽으로 움직이는 음원의 파면은 앞쪽 간격이 좁고 뒤쪽 간격이 넓다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">음원 앞쪽: 파면 간격이 좁아져 파장이 <b class="blank" data-n="1" data-step="1">짧아진다</b></p>
+    <p class="cap" data-step="2">음원 뒤쪽: 파면 간격이 넓어져 파장이 <b class="blank" data-n="2" data-step="2">길어진다</b></p>
+  </div>
+  <aside class="script">
+    <p>(가)는 제자리에서 소리를 내는 음원입니다. 한 주기마다 나간 파면이 같은 간격의 동심원을 그립니다. 간격이 곧 파장입니다.</p>
+    <p data-at="1">(나)는 음원이 오른쪽으로 움직입니다. 파면을 하나 내보내고 앞으로 조금 간 다음 또 내보내니, 파면의 중심이 오른쪽으로 옮겨 갑니다. 빈칸 1번, 앞쪽에서는 간격이 좁아져 파장이 짧아집니다.</p>
+    <p data-at="2">빈칸 2번, 뒤쪽에서는 음원이 파면에서 멀어지며 다음 파면을 내니 간격이 넓어져 파장이 길어집니다.</p>
+  </aside>
+</section>
+
+<!-- 5 다가올 때와 멀어질 때 -->
+<section class="slide soft" id="s-amb" data-title="다가올 때·멀어질 때" data-part="① 다가오면 높게">
+  <p class="kicker">① 다가오면 높게 · 길가의 두 사람</p>
+  <h2>앞에 선 사람은 높게, 뒤에 선 사람은 낮게 듣는다</h2>
+  <svg id="amSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="오른쪽으로 달리는 구급차. 앞쪽 관찰자 B에게는 파면이 촘촘하게 와서 높은 소리, 뒤쪽 관찰자 A에게는 성기게 와서 낮은 소리로 들린다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">B: 1초에 귀에 닿는 파면 수가 늘어 진동수가 <b class="blank" data-n="3" data-step="1">커진다</b> (높은 소리)</p>
+    <p class="cap" data-step="2">음원·관찰자의 상대 운동으로 관측 진동수가 달라지는 현상 → <b class="blank" data-n="4" data-step="2">도플러 효과</b></p>
+  </div>
+  <p class="cap" data-step="3">사이렌이 내는 진동수 자체는 그대로다 · 바뀌는 것은 듣는 사람에게 닿는 진동수</p>
+  <aside class="script">
+    <p>구급차 앞에 B, 뒤에 A가 서 있습니다. 소리의 속력은 공기가 정하므로 두 사람 모두 같은 빠르기로 파면을 맞습니다.</p>
+    <p data-at="1">빈칸 3번, 커진다. B 쪽은 파장이 짧으니 1초에 더 많은 파면이 귀에 닿습니다. v = fλ에서 v가 같고 λ가 작으니 f가 큽니다. A는 반대로 낮은 소리를 듣습니다.</p>
+    <p data-at="2">빈칸 4번, 도플러 효과. 1842년 오스트리아의 도플러가 처음 설명했습니다.</p>
+    <p data-at="3">구급차 안의 운전자는 원래 높이를 그대로 듣습니다. 사이렌이 바뀌는 것이 아니라 듣는 쪽에 닿는 진동수가 바뀝니다. 도입의 답은 ㉢입니다. 크기가 줄어드는 것도 맞지만 높이가 툭 떨어지는 것은 도플러 효과예요.</p>
+  </aside>
+</section>
+
+<!-- 6 진동수-시간 그래프 -->
+<section class="slide" id="s-graph" data-title="지나가는 순간" data-part="① 다가오면 높게">
+  <p class="kicker">① 다가오면 높게 · 들리는 진동수를 시간에 따라</p>
+  <h2>지나가는 순간 높은 소리에서 낮은 소리로</h2>
+  <svg id="gfSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="구급차가 640 Hz 소리를 내며 20 m/s로 지나갈 때 길가 관찰자가 듣는 진동수. 다가올 때 680 Hz, 지나간 뒤 약 604 Hz"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">다가오는 동안: 원래보다 높은 진동수로 일정</p>
+    <p class="cap" data-step="2">지나가는 순간 진동수가 <b class="blank" data-n="5" data-step="2">낮아진다</b> (크기만 변하는 것이 아니다)</p>
+  </div>
+  <aside class="script">
+    <p>구급차가 640 Hz 소리를 내며 20 m/s(시속 72 km)로 달린다고 합시다. 소리 속력은 340 m/s로 둡니다.</p>
+    <p data-at="1">다가오는 동안은 680 Hz로 원래보다 높게, 거의 일정하게 들립니다. 가까워질수록 높아지는 것이 아니라 계속 높은 것입니다.</p>
+    <p data-at="2">빈칸 5번, 낮아진다. 지나가는 순간 약 604 Hz로 떨어집니다. 소리 크기는 가까울 때 크고 멀수록 작아지지만, 높이의 변화는 그것과 별개입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 음원이 움직일 때 -->
+<section class="slide soft" id="s-src" data-title="음원이 움직일 때" data-part="② 진동수 계산">
+  <p class="kicker">② 진동수 계산 · 음원이 속력 v<sub>S</sub>로 다가올 때</p>
+  <h2>한 주기 동안 음원이 따라간 만큼 파장이 줄어든다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg id="srSvg" viewBox="0 0 640 380" width="640" height="380" aria-label="한 주기 T 동안 파면은 vT, 음원은 vS T만큼 나아가, 음원 앞의 파장은 λ − vS T가 된다"></svg>
+    <div class="lines">
+      <p data-step="1">앞쪽 파장 λ' = λ − v<sub>S</sub>T : 한 주기 동안 음원이 <b class="blank" data-n="6" data-step="1">따라간 거리</b>만큼 짧아짐</p>
+      <p data-step="2"><span class="fml">f' = v / (v − v<sub>S</sub>) × f</span><br>멀어질 때는 v + v<sub>S</sub> → 진동수 작아짐</p>
+      <p data-step="3">640 Hz, v<sub>S</sub> = 20 m/s, v = 340 m/s<br>다가올 때 340/320 × 640 = <b class="blank" data-n="7" data-step="3">680</b> Hz · 멀어질 때 약 604 Hz</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>파면 하나가 나간 뒤 한 주기 T가 지나면 그 파면은 vT, 곧 λ만큼 나아갑니다. 그동안 음원도 v<sub>S</sub>T만큼 따라갑니다.</p>
+    <p data-at="1">빈칸 6번, 따라간 거리. 다음 파면은 음원이 따라간 자리에서 나오므로 앞쪽 파장은 λ − v<sub>S</sub>T입니다. 정리하면 (v − v<sub>S</sub>)/f입니다.</p>
+    <p data-at="2">소리 속력은 그대로 v이므로 f' = v/λ' = v/(v − v<sub>S</sub>) × f입니다. 멀어질 때는 뒤쪽 파장 λ + v<sub>S</sub>T를 써서 v/(v + v<sub>S</sub>) × f입니다.</p>
+    <p data-at="3">빈칸 7번, 680. 앞 장면 그래프의 숫자입니다. 멀어질 때는 340/360 × 640 ≈ 604 Hz입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 관찰자가 움직일 때 -->
+<section class="slide" id="s-obs" data-title="관찰자가 움직일 때" data-part="② 진동수 계산">
+  <p class="kicker">② 진동수 계산 · 관찰자가 속력 v<sub>O</sub>로 다가갈 때</p>
+  <h2>파장은 그대로, 파면을 더 빨리 만난다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg id="obSvg" viewBox="0 0 640 380" width="640" height="380" aria-label="정지한 음원에서 같은 간격 λ의 파면이 오른쪽으로 v로 오고, 관찰자는 왼쪽으로 vO로 다가간다"></svg>
+    <div class="lines">
+      <p data-step="1">음원이 정지 → 파장 λ는 <b class="blank" data-n="8" data-step="1">그대로</b></p>
+      <p data-step="2">관찰자에게 다가오는 소리의 상대 속력 v + v<sub>O</sub><br><span class="fml">f' = (v + v<sub>O</sub>) / λ</span></p>
+      <p data-step="3">680 Hz (λ = 0.5 m), v<sub>O</sub> = 17 m/s<br>f' = 357 ÷ 0.5 = <b class="blank" data-n="9" data-step="3">714</b> Hz</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이번에는 음원이 가만히 있고 듣는 사람이 다가갑니다. 파면 간격은 처음과 같습니다.</p>
+    <p data-at="1">빈칸 8번, 그대로. 음원이 움직이지 않으니 파장은 바뀌지 않습니다.</p>
+    <p data-at="2">대신 관찰자가 파면 쪽으로 달려가니 파면을 만나는 빠르기, 곧 상대 속력이 v + v<sub>O</sub>가 됩니다. 1초에 만나는 파면 수가 늘어납니다. 멀어지면 v − v<sub>O</sub>입니다.</p>
+    <p data-at="3">빈칸 9번, 714. 680 Hz 소리의 파장은 340 ÷ 680 = 0.5 m이고, (340 + 17) ÷ 0.5 = 714 Hz입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 한 표로 -->
+<section class="slide soft" id="s-all" data-title="네 경우 한눈에" data-part="② 진동수 계산">
+  <p class="kicker">② 진동수 계산 · 네 경우를 한 표로</p>
+  <h2>누가 움직이든 가까워지면 높게, 멀어지면 낮게</h2>
+  <table class="dtab">
+    <tr><th style="width:22%">경우</th><th>무엇이 바뀌나</th><th>들리는 진동수</th></tr>
+    <tr data-step="1"><td>음원이 다가옴</td><td>앞쪽 파장 짧아짐</td><td>f' = v / (v − v<sub>S</sub>) × f &nbsp;↑</td></tr>
+    <tr data-step="1"><td>음원이 멀어짐</td><td>뒤쪽 파장 길어짐</td><td>f' = v / (v + v<sub>S</sub>) × f &nbsp;↓</td></tr>
+    <tr data-step="2"><td>관찰자가 다가감</td><td>상대 속력 커짐</td><td>f' = (v + v<sub>O</sub>) / v × f &nbsp;↑</td></tr>
+    <tr data-step="2"><td>관찰자가 멀어짐</td><td>상대 속력 작아짐</td><td>f' = (v − v<sub>O</sub>) / v × f &nbsp;↓</td></tr>
+  </table>
+  <p class="cap" style="margin-top:22px" data-step="3">음원과 관찰자가 서로 <b class="blank" data-n="10" data-step="3">가까워지면</b> 진동수가 커지고, 멀어지면 작아진다</p>
+  <p class="cap" data-step="3">둘 다 움직이면 <span class="fml">f' = (v ± v<sub>O</sub>) / (v ∓ v<sub>S</sub>) × f</span></p>
+  <aside class="script">
+    <p>지금까지의 네 경우를 한 표로 모았습니다. 관찰자 식의 (v ± v<sub>O</sub>)/λ는 λ = v/f를 넣어 f로 바꿨습니다.</p>
+    <p data-at="1">음원이 움직이면 파장이 바뀝니다.</p>
+    <p data-at="2">관찰자가 움직이면 파장은 그대로이고 만나는 빠르기가 바뀝니다.</p>
+    <p data-at="3">빈칸 10번, 가까워지면. 식을 외우기보다 이 한 문장으로 부호를 정하게 합니다. 가까워지면 진동수가 커지는 쪽으로 위아래 부호를 고르면 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 10 스피드건 -->
+<section class="slide" id="s-gun" data-title="스피드건" data-part="③ 도플러 효과의 이용">
+  <p class="kicker">③ 도플러 효과의 이용 · 야구장 스피드건</p>
+  <h2>되돌아온 파동의 진동수로 공의 속력을 잰다</h2>
+  <svg id="gnSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="스피드건이 쏜 파동이 다가오는 공에 반사되어 더 촘촘한 반사파로 되돌아온다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">다가오는 공에서 반사된 파동의 진동수가 <b class="blank" data-n="11" data-step="1">커진다</b></p>
+    <p class="cap" data-step="2">진동수 차이가 클수록 공의 속력이 <b class="blank" data-n="12" data-step="2">빠르다</b></p>
+  </div>
+  <aside class="script">
+    <p>스피드건은 전파나 초음파를 일정한 진동수로 쏩니다. 투수가 던진 공이 스피드건 쪽으로 다가옵니다.</p>
+    <p data-at="1">빈칸 11번, 커진다. 다가오는 공은 파면을 더 자주 만나고, 반사할 때는 다가오는 음원처럼 파동을 내보냅니다. 그래서 돌아온 반사파는 쏜 것보다 진동수가 큽니다.</p>
+    <p data-at="2">빈칸 12번, 빠르다. 공이 빠를수록 진동수 차이가 큽니다. 그 차이를 계산해 속력을 화면에 띄웁니다. 도로의 과속 단속 장치도 자동차에서 반사된 전파로 같은 일을 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 여러 이용 -->
+<section class="slide soft" id="s-use" data-title="병원·날씨·우주" data-part="③ 도플러 효과의 이용">
+  <p class="kicker">③ 도플러 효과의 이용 · 병원에서 우주까지</p>
+  <h2>움직임이 있는 곳이면 진동수 변화를 읽는다</h2>
+  <div class="cols c3" style="gap:28px">
+    <div class="card ucard" data-step="1"><h3>도플러 초음파 검사</h3><p>혈관 속 적혈구에서 반사된 초음파의 진동수 변화로 피가 흐르는 <b class="blank" data-n="13" data-step="1">속도</b>와 방향을 잰다 (심장·혈관·태아 검사)</p></div>
+    <div class="card ucard" data-step="2"><h3>도플러 레이더</h3><p>빗방울에서 반사된 전파의 진동수 변화로 비구름이 다가오는지 멀어지는지, 바람의 빠르기를 알아낸다 (일기 예보)</p></div>
+    <div class="card ucard" data-step="3"><h3>멀어지는 은하</h3><svg id="rsSvg" viewBox="0 0 400 130" width="100%" aria-label="정지한 광원의 스펙트럼 선과 비교해, 멀어지는 은하의 스펙트럼 선은 붉은 쪽으로 옮겨 가 있다"></svg><p>빛의 파장이 길어져 스펙트럼선이 붉은 쪽으로 → <b class="blank" data-n="14" data-step="3">적색 편이</b> → 우주 팽창</p></div>
+  </div>
+  <aside class="script">
+    <p>도플러 효과는 소리뿐 아니라 전파, 빛 같은 모든 파동에서 일어납니다.</p>
+    <p data-at="1">빈칸 13번, 속도. 병원 초음파 화면에서 빨강과 파랑으로 보이는 것이 피가 탐촉자 쪽으로 오는지 멀어지는지를 나타낸 것입니다.</p>
+    <p data-at="2">일기 예보의 레이더 영상도 빗방울의 움직임을 도플러 효과로 읽어 냅니다.</p>
+    <p data-at="3">빈칸 14번, 적색 편이. 먼 은하에서 오는 빛의 스펙트럼선이 붉은 쪽, 곧 긴 파장 쪽으로 밀려 있습니다. 은하들이 우리에게서 멀어지고 있다는 뜻이고, 우주가 팽창한다는 증거가 됐습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 왜 높게 들릴까" data-part="③ 도플러 효과의 이용">
+  <p class="kicker">확인</p>
+  <h2>다가오는 구급차의 사이렌이 높게 들리는 까닭은?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 사이렌이 실제로 더 높은 진동수의 소리를 낸다</div>
+      <div class="opt wrong" data-step="1">㉡ 가까워져 소리가 커지면 높게 들린다</div>
+      <div class="opt right" data-step="1">㉢ 앞쪽 파장이 짧아져 1초에 귀에 닿는 파면 수가 늘어난다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉢입니다. ㉠은 음원 자체의 진동수가 바뀐다는 오개념, ㉡은 크기와 높이를 섞은 오개념입니다. 구급차 안에서는 원래 높이로 들린다는 것을 다시 떠올리게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>가까워지면 높게, 멀어지면 낮게</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>도플러 효과</b>: 음원·관찰자의 상대 운동으로 관측 진동수가 달라짐 · 음원 자체의 진동수는 그대로</li>
+    <li data-k="2" data-step="2"><b>음원의 운동</b>: 앞쪽 파장 짧아짐(높게), 뒤쪽 파장 길어짐(낮게) · f' = v / (v ∓ v<sub>S</sub>) × f</li>
+    <li data-k="3" data-step="3"><b>관찰자의 운동</b>: 파장 그대로, 상대 속력 v ± v<sub>O</sub> → f' = (v ± v<sub>O</sub>) / λ</li>
+    <li data-k="4" data-step="4"><b>스피드건</b>·도플러 초음파·기상 레이더·적색 편이: 진동수 변화로 속도를 잰다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉢이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 정지한 680 Hz 음원(파장 0.5 m)으로 관찰자가 34 m/s로 다가갈 때 듣는 진동수는? (소리 340 m/s)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 612 Hz</div>
+        <div class="opt wrong" data-step="1">㉡ 680 Hz</div>
+        <div class="opt right" data-step="1">㉢ 748 Hz</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 다가오는 자동차 A, B에서 반사된 전파의 진동수를 재니 A가 B보다 컸다. 더 빠른 차는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ A</div>
+        <div class="opt wrong" data-step="2">㉡ B</div>
+        <div class="opt wrong" data-step="2">㉢ 알 수 없다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. f' = (340 + 34) ÷ 0.5 = 748 Hz. 멀어지는 경우로 계산하면 ㉠ 612 Hz가 나옵니다.</p>
+    <p data-at="2">2번은 ㉠. 다가오는 속력이 클수록 반사파의 진동수가 더 커집니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>스마트폰으로 도플러 효과를 재 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>수레 위의 소리 발생기</h3><p>한 대는 소리 발생기 앱을 켜서 수레에 싣고, 다른 한 대는 진동수 측정 앱을 켜서 고정하세요. 수레를 밀어 다가올 때와 멀어질 때의 진동수를 기록하고, 두 기기의 자리를 바꿔 다시 재 보세요. 기기가 떨어지지 않게 고정합니다. 생각해 볼 질문: 수레를 더 빨리 밀면 차이는?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 음파의 간섭</h3><p>두 스피커에서 나온 같은 소리가 만나면 어떤 자리는 크게, 어떤 자리는 작게 들립니다. 소음 제거 이어폰의 원리를 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>수레 속력이 1 m/s 안팎이면 2000 Hz 소리에서 차이가 약 6 Hz로 작습니다. 진동수를 높게 정할수록 차이가 커서 재기 쉽다는 점을 알려 줍니다. 수레를 빨리 밀수록 차이가 커지는지 확인하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function C(cx, cy, r, col, w) { return "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='none' stroke='" + col + "' stroke-width='" + (w || 3) + "'/>"; }
+  /* 원호: 중심 (cx, cy), 반지름 r, 각도 a1 → a2 (도, 시계 방향) */
+  function arc(cx, cy, r, a1, a2, col, w) { var p = Math.PI / 180, x1 = cx + r * Math.cos(a1 * p), y1 = cy + r * Math.sin(a1 * p), x2 = cx + r * Math.cos(a2 * p), y2 = cy + r * Math.sin(a2 * p); return "<path d='M" + x1.toFixed(1) + " " + y1.toFixed(1) + " A" + r + " " + r + " 0 0 1 " + x2.toFixed(1) + " " + y2.toFixed(1) + "' fill='none' stroke='" + col + "' stroke-width='" + (w || 3) + "'/>"; }
+  function sub(s) { return "<tspan font-size='18' baseline-shift='sub'>" + s + "</tspan>"; }
+  function person(x, y, col) { return "<circle cx='" + x + "' cy='" + y + "' r='16' fill='" + col + "'/>" + L(x, y + 16, x, y + 62, col, 6) + L(x, y + 62, x - 14, y + 92, col, 5) + L(x, y + 62, x + 14, y + 92, col, 5) + L(x - 20, y + 34, x + 20, y + 34, col, 5); }
+
+  /* 표지: 움직이는 음원의 파면 */
+  (function () {
+    var h = "", sx = 900, cy = 180;
+    for (var j = 1; j <= 6; j++) h += C(sx - 15 * j, cy, 24 * j, "#74c0fc", 3);
+    h += "<circle cx='" + sx + "' cy='" + cy + "' r='10' fill='#ffd43b'/>";
+    h += "<g data-step='1'>" + T(sx + 190, cy + 8, "높게", 26, "#ffd43b") + T(sx - 270, cy + 8, "낮게", 26, "#74c0fc", "end") + "</g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 정지한 음원과 움직이는 음원 */
+  (function () {
+    var h = "", j;
+    for (j = 1; j <= 5; j++) h += C(240, 200, 36 * j, "#1c7ed6", 3);
+    h += "<circle cx='240' cy='200' r='9' fill='#e03131'/>" + T(240, 402, "(가) 정지한 음원: 사방으로 같은 간격", 20, "#343a40", "middle");
+    h += "<g data-step='1'>";
+    for (j = 1; j <= 5; j++) h += C(900 - 24 * j, 200, 36 * j, "#1c7ed6", 3);
+    h += "<circle cx='900' cy='200' r='9' fill='#e03131'/>" + T(800, 402, "(나) 오른쪽으로 움직이는 음원", 20, "#343a40", "middle");
+    h += T(970, 194, "앞: 간격 좁음", 21, "#e8590c") + T(970, 222, "→ 파장 짧음", 21, "#e8590c") + "</g>";
+    h += "<g data-step='2'>" + T(578, 194, "뒤: 간격 넓음", 21, "#1864ab", "end") + T(578, 222, "→ 파장 김", 21, "#1864ab", "end") + "</g>";
+    $("frSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 구급차와 두 관찰자 */
+  (function () {
+    var h = "<defs>" + mk("am-a", "#e03131") + "</defs>", sx = 700, cy = 165;
+    for (var j = 2; j <= 6; j++) { h += arc(sx - 18 * j, cy, 40 * j, -35, 35, "#e8590c", 3) + arc(sx - 18 * j, cy, 40 * j, 145, 215, "#1c7ed6", 3); }
+    h += "<rect x='" + (sx - 32) + "' y='" + (cy - 22) + "' width='64' height='44' rx='6' fill='#fff' stroke='#e03131' stroke-width='3'/>" + L(sx, cy - 12, sx, cy + 12, "#e03131", 5) + L(sx - 12, cy, sx + 12, cy, "#e03131", 5) + "<rect x='" + (sx - 8) + "' y='" + (cy - 32) + "' width='16' height='10' fill='#4dabf7'/>";
+    h += L(sx - 40, 318, sx + 50, 318, "#e03131", 4, " marker-end='url(#am-a)'") + T(sx - 54, 324, "구급차", 20, "#e03131", "end");
+    h += person(1180, 110, "#495057") + T(1180, 236, "관찰자 B (앞)", 20, "#343a40", "middle");
+    h += person(160, 110, "#495057") + T(160, 236, "관찰자 A (뒤)", 20, "#343a40", "middle");
+    h += "<g data-step='1'>" + T(1180, 268, "높은 소리 (진동수 ↑)", 21, "#e8590c", "middle") + "</g>";
+    h += "<g data-step='1'>" + T(160, 268, "낮은 소리 (진동수 ↓)", 21, "#1864ab", "middle") + "</g>";
+    $("amSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 들리는 진동수-시간 */
+  (function () {
+    var x0 = 140, y0 = 290, h = "<defs>" + mk("gf-a", "#495057") + "</defs>";
+    function Y(f) { return 160 - (f - 640) * 2; }
+    h += L(x0, y0, x0 + 1150, y0, "#495057", 3, " marker-end='url(#gf-a)'") + L(x0, y0, x0, 30, "#495057", 3, " marker-end='url(#gf-a)'");
+    h += T(x0 + 1160, y0 + 8, "시간", 21, "#495057") + T(x0 + 14, 40, "들리는 진동수", 19, "#495057");
+    h += L(x0, Y(640), x0 + 1100, Y(640), "#868e96", 2, " stroke-dasharray='10 8'") + T(x0 + 1100, Y(640) - 10, "사이렌이 내는 640 Hz", 20, "#868e96", "end");
+    [680, 640, 604].forEach(function (f) { h += T(x0 - 12, Y(f) + 7, f === 604 ? "604" : String(f), 19, "#495057", "end"); });
+    var tc = x0 + 560, d = "";
+    for (var x = 0; x <= 1100; x += 5) { var f = 642 - 38 * Math.tanh((x0 + x - tc) / 30); d += (x ? " L" : "M") + (x0 + x) + " " + Y(f).toFixed(1); }
+    h += "<g data-step='1'><path d='" + d + "' stroke='#e8590c' stroke-width='5' fill='none'/>" + T(x0 + 250, Y(680) - 16, "다가올 때 680 Hz", 21, "#e8590c", "middle") + "</g>";
+    h += "<g data-step='2'>" + L(tc, 40, tc, y0, "#7048e8", 2, " stroke-dasharray='6 6'") + T(tc + 12, 50, "내 앞을 지나는 순간", 20, "#7048e8") + T(x0 + 850, Y(604) + 34, "멀어질 때 약 604 Hz", 21, "#1864ab", "middle") + "</g>";
+    $("gfSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 음원 앞 파장 */
+  (function () {
+    var h = "<defs>" + mk("sr-a", "#495057") + mk("sr-b", "#e03131") + mk("sr-c", "#2f9e44") + "</defs>", y = 200, a = 60, b = 200, f = 540;
+    h += L(30, y, 610, y, "#ced4da", 2);
+    h += arc(a, y, f - a, -10, 10, "#1c7ed6", 5) + T(f, 104, "한 주기 전에 낸 파면", 19, "#1c7ed6", "middle");
+    h += "<circle cx='" + a + "' cy='" + y + "' r='11' fill='#ced4da' stroke='#868e96' stroke-width='3'/>" + T(a, y + 40, "T 전", 19, "#868e96", "middle");
+    h += "<circle cx='" + b + "' cy='" + y + "' r='11' fill='#e03131'/>" + T(b, y + 40, "지금 음원", 19, "#e03131", "middle");
+    h += L(a + 4, 150, f - 10, 150, "#495057", 3, " marker-start='url(#sr-a)' marker-end='url(#sr-a)'") + T((a + f) / 2, 140, "소리가 간 거리 vT = λ", 20, "#495057", "middle");
+    h += "<g data-step='1'>" + L(a + 4, 290, b - 4, 290, "#e03131", 4, " marker-start='url(#sr-b)' marker-end='url(#sr-b)'") + "<text x='" + ((a + b) / 2) + "' y='326' font-size='20' font-weight='900' fill='#e03131' text-anchor='middle'>v" + sub("S") + "T</text>";
+    h += L(b + 4, 290, f - 10, 290, "#2f9e44", 4, " marker-start='url(#sr-c)' marker-end='url(#sr-c)'") + "<text x='" + ((b + f) / 2) + "' y='326' font-size='20' font-weight='900' fill='#2f9e44' text-anchor='middle'>λ' = λ − v" + sub("S") + "T</text></g>";
+    $("srSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 관찰자가 다가갈 때 */
+  (function () {
+    var h = "<defs>" + mk("ob-a", "#1c7ed6") + mk("ob-b", "#e8590c") + mk("ob-c", "#2f9e44") + "</defs>", sx = 40, y = 200;
+    h += "<circle cx='" + sx + "' cy='" + y + "' r='11' fill='#e03131'/>" + T(sx, y + 44, "음원", 19, "#e03131", "middle");
+    for (var j = 1; j <= 4; j++) h += arc(sx, y, 100 * j, -18, 18, "#1c7ed6", 4);
+    h += L(150, 60, 330, 60, "#1c7ed6", 4, " marker-end='url(#ob-a)'") + T(240, 44, "소리 v", 20, "#1c7ed6", "middle");
+    h += person(540, 150, "#e8590c") + L(580, 270, 490, 270, "#e8590c", 4, " marker-end='url(#ob-b)'") + "<text x='540' y='304' font-size='20' font-weight='900' fill='#e8590c' text-anchor='middle'>관찰자 v" + sub("O") + "</text>";
+    h += "<g data-step='1'>" + L(144, 350, 236, 350, "#2f9e44", 4, " marker-start='url(#ob-c)' marker-end='url(#ob-c)'") + T(190, 340, "λ 그대로", 20, "#2f9e44", "middle") + "</g>";
+    $("obSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 스피드건 */
+  (function () {
+    var h = "<defs>" + mk("gn-a", "#e03131") + "</defs>", j;
+    h += "<path d='M60 130 H200 V170 H130 L110 230 H80 L95 170 H60 Z' fill='#495057'/>" + T(120, 270, "스피드건", 20, "#343a40", "middle");
+    for (j = 0; j < 6; j++) h += arc(200, 150, 70 + 64 * j, -12, 12, "#1c7ed6", 4);
+    h += T(430, 70, "쏜 파동 (원래 진동수)", 21, "#1c7ed6", "middle");
+    h += "<circle cx='980' cy='150' r='28' fill='#fff' stroke='#e03131' stroke-width='4'/><path d='M962 132 Q980 150 962 168 M998 132 Q980 150 998 168' stroke='#e03131' stroke-width='2' fill='none'/>";
+    h += L(1080, 230, 990, 230, "#e03131", 4, " marker-end='url(#gn-a)'") + T(1094, 238, "공의 운동", 20, "#e03131");
+    h += "<g data-step='1'>";
+    for (j = 0; j < 8; j++) h += arc(980, 150, 60 + 40 * j, 168, 192, "#e8590c", 4);
+    h += T(780, 280, "반사파: 파면이 촘촘 → 진동수 커짐", 21, "#e8590c", "middle") + "</g>";
+    $("gnSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 적색 편이 띠 */
+  (function () {
+    var h = "<defs><linearGradient id='rs-g' x1='0' x2='1'><stop offset='0' stop-color='#7048e8'/><stop offset='.35' stop-color='#1c7ed6'/><stop offset='.6' stop-color='#40c057'/><stop offset='.8' stop-color='#fcc419'/><stop offset='1' stop-color='#e03131'/></linearGradient></defs>";
+    h += "<rect x='10' y='10' width='380' height='40' fill='url(#rs-g)'/><rect x='10' y='76' width='380' height='40' fill='url(#rs-g)'/>";
+    [90, 170, 250].forEach(function (x) { h += L(x, 10, x, 50, "#111", 4) + L(x + 50, 76, x + 50, 116, "#111", 4); });
+    $("rsSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

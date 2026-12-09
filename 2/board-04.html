@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 열역학 제2법칙 (역학과 에너지 Ⅱ 04)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  #s-many .kw span { font-size: 30px; color: #161b28; font-weight: 800; }
+  .eq { font-size: 40px; font-weight: 900; text-align: center; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="칸막이를 연 상자에서 한쪽에 모여 있던 기체 분자들이 퍼져 나간다">
+      <g transform="translate(0,120)">
+        <rect x="520" y="260" width="560" height="240" fill="none" stroke="#adb5bd" stroke-width="6"/>
+        <line x1="800" y1="260" x2="800" y2="500" stroke="#adb5bd" stroke-width="4" stroke-dasharray="14 12"/>
+        <g fill="#74c0fc"><circle cx="570" cy="300" r="10"/><circle cx="650" cy="350" r="10"/><circle cx="600" cy="430" r="10"/><circle cx="720" cy="310" r="10"/><circle cx="740" cy="460" r="10"/><circle cx="690" cy="400" r="10"/></g>
+        <g fill="#ffd43b"><circle cx="860" cy="330" r="10"/><circle cx="980" cy="420" r="10"/><circle cx="1030" cy="300" r="10"/></g>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 분자 수는 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">역학과 에너지 · Ⅱ 열과 에너지 · 04</p>
+  <h1>열역학 제2법칙</h1>
+  <p class="sub">왜 시간은 한쪽으로만 흐를까 — 비가역 현상과 엔트로피</p>
+  <aside class="script">
+    <p>오늘은 저절로 거꾸로 일어나지 않는 비가역 현상, 확산을 확률로 보는 방법, 엔트로피와 열역학 제2법칙, 그리고 열효율 100 % 열기관이 불가능한 까닭을 배웁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="저절로 뜨거워지는 커피" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>식은 커피가 방의 열을 모아 저절로 뜨거워질 수 있을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>뜨거운 커피를 책상에 두면 방으로 열을 내보내며 식는다.</p>
+      <p class="mt">거꾸로, 식은 커피가 방의 열을 다시 모아 저절로 뜨거워지는 일은 에너지 보존(열역학 제1법칙)을 어기지 않는다. 그런데 왜 본 적이 없을까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 일어날 수 있고, 가끔 실제로 일어난다</div>
+        <div class="opt">㉡ 에너지 보존은 지키지만 그렇게 될 확률이 너무 작다</div>
+        <div class="opt">㉢ 에너지 보존 법칙에 어긋나서 불가능하다</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>에너지 보존만으로는 거꾸로 가는 변화를 막을 수 없다는 점을 먼저 짚습니다. 하나를 고르게 합니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>비가역 현상</b><span>저절로 거꾸로 일어나지 않는 변화</span></div>
+    <div class="card"><b>확산</b><span>분자가 퍼져 고르게 섞이는 현상</span></div>
+    <div class="card"><b>엔트로피</b><span>배열 가짓수와 관련된 무질서한 정도</span></div>
+    <div class="card"><b>열역학 제2법칙</b><span>자연 현상이 일어나는 방향</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 열의 이동 방향 -->
+<section class="slide" id="s-heat" data-title="열의 이동 방향" data-part="① 비가역 현상">
+  <p class="kicker">① 열의 이동 방향</p>
+  <h2>뜨거운 물에 담근 숟가락</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="뜨거운 물에 담근 금속 숟가락. 열이 물에서 숟가락 손잡이 쪽으로 이동한다. 반대 방향으로 저절로 이동하지는 않는다">
+      <defs><marker id="s4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <path d="M300 110 L330 285 L530 285 L560 110" fill="#e7f5ff" stroke="#495057" stroke-width="5"/>
+      <rect x="306" y="140" width="248" height="10" fill="#a5d8ff"/>
+      <g stroke="#adb5bd" stroke-width="4" fill="none"><path d="M370 95 q12 -20 0 -40"/><path d="M430 95 q12 -20 0 -40"/><path d="M490 95 q12 -20 0 -40"/></g>
+      <text x="425" y="205" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">뜨거운 물 80 °C</text>
+      <line x1="470" y1="250" x2="720" y2="30" stroke="#868e96" stroke-width="14" stroke-linecap="round"/>
+      <g stroke="#e03131" stroke-width="6" marker-end="url(#s4-ar)"><line x1="540" y1="150" x2="590" y2="106"/><line x1="610" y1="88" x2="660" y2="44"/></g>
+      <text x="740" y="48" font-size="22" font-weight="900" fill="#e03131">손잡이가 따뜻해진다</text>
+      <text x="625" y="150" font-size="24" font-weight="900" fill="#e03131">열</text>
+      <g data-step="2">
+        <text x="1000" y="150" font-size="26" font-weight="900" fill="#495057" text-anchor="middle">손잡이 → 물 쪽으로</text>
+        <text x="1000" y="190" font-size="26" font-weight="900" fill="#495057" text-anchor="middle">열이 저절로 이동?</text>
+        <text x="1000" y="250" font-size="48" font-weight="900" fill="#e03131" text-anchor="middle">✗</text>
+      </g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 온도 값은 예시</text>
+    </svg>
+  </div>
+  <p data-step="1">열은 저절로 <b class="blank" data-n="1" data-step="1">고온</b>에서 저온으로만 이동한다.</p>
+  <p data-step="2">저절로는 거꾸로 되돌아가지 않는 현상 = <b class="blank" data-n="2" data-step="2">비가역</b> 현상 (예: 열의 이동, 마찰로 생긴 열, 잉크의 퍼짐)</p>
+  <aside class="script">
+    <p>숟가락을 뜨거운 물에 넣어 두면 손잡이까지 따뜻해집니다.</p>
+    <p data-at="1">빈칸 1번, 고온. 열은 언제나 뜨거운 쪽에서 차가운 쪽으로 저절로 흐릅니다.</p>
+    <p data-at="2">빈칸 2번, 비가역. 거꾸로 일어나도 에너지 보존은 어기지 않는데, 자연에서는 저절로 일어나지 않아요. 영상을 거꾸로 틀면 바로 이상하다고 느끼는 장면들입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 확산 -->
+<section class="slide" id="s-diff" data-title="기체의 확산" data-part="① 비가역 현상">
+  <p class="kicker">① 기체의 확산</p>
+  <h2>칸막이를 열면 퍼질 뿐, 다시 모이지 않는다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 285" aria-label="칸막이를 연 직후 왼쪽에 모여 있던 기체 분자들이 시간이 지나며 퍼져 상자 전체에 고르게 섞인다">
+      <defs><marker id="s5-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <rect x="40" y="30" width="360" height="200" fill="#f8f9fa" stroke="#495057" stroke-width="5"/>
+      <line x1="220" y1="30" x2="220" y2="230" stroke="#868e96" stroke-width="4" stroke-dasharray="10 8"/>
+      <g fill="#1971c2"><circle cx="70" cy="60" r="10"/><circle cx="130" cy="80" r="10"/><circle cx="190" cy="60" r="10"/><circle cx="90" cy="130" r="10"/><circle cx="160" cy="140" r="10"/><circle cx="200" cy="190" r="10"/><circle cx="70" cy="200" r="10"/><circle cx="130" cy="200" r="10"/></g>
+      <text x="220" y="262" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">칸막이를 연 직후</text>
+      <g data-step="1">
+        <line x1="412" y1="130" x2="508" y2="130" stroke="#495057" stroke-width="5" marker-end="url(#s5-ar)"/>
+        <rect x="520" y="30" width="360" height="200" fill="#f8f9fa" stroke="#495057" stroke-width="5"/>
+        <g fill="#1971c2"><circle cx="560" cy="70" r="10"/><circle cx="640" cy="90" r="10"/><circle cx="730" cy="60" r="10"/><circle cx="590" cy="150" r="10"/><circle cx="680" cy="170" r="10"/><circle cx="780" cy="130" r="10"/><circle cx="560" cy="205" r="10"/><circle cx="650" cy="210" r="10"/></g>
+        <text x="700" y="262" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">시간이 지나면</text>
+      </g>
+      <g data-step="2">
+        <line x1="892" y1="130" x2="988" y2="130" stroke="#495057" stroke-width="5" marker-end="url(#s5-ar)"/>
+        <rect x="1000" y="30" width="360" height="200" fill="#f8f9fa" stroke="#495057" stroke-width="5"/>
+        <g fill="#1971c2"><circle cx="1040" cy="70" r="10"/><circle cx="1130" cy="150" r="10"/><circle cx="1220" cy="70" r="10"/><circle cx="1320" cy="110" r="10"/><circle cx="1060" cy="200" r="10"/><circle cx="1160" cy="80" r="10"/><circle cx="1260" cy="190" r="10"/><circle cx="1330" cy="205" r="10"/></g>
+        <text x="1180" y="262" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">고르게 퍼짐 (거꾸로는 ✗)</text>
+      </g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 분자 수는 모형 (실제로는 셀 수 없이 많다)</text>
+    </svg>
+  </div>
+  <p data-step="1">한쪽에 모여 있던 기체가 저절로 퍼져 고르게 섞이는 현상 = <b class="blank" data-n="3" data-step="1">확산</b></p>
+  <p data-step="2">분자가 일부러 빈 곳을 찾아가는 것이 아니라, 분자들의 <b class="blank" data-n="4" data-step="2">무작위</b> 운동 결과 고르게 섞인 상태가 된다.</p>
+  <aside class="script">
+    <p>칸막이 왼쪽에만 기체가 있습니다. 칸막이를 엽니다.</p>
+    <p data-at="1">빈칸 3번, 확산. 기체가 퍼져 나갑니다. 반대로 퍼진 기체가 다시 왼쪽에 모이는 일은 저절로 일어나지 않아요.</p>
+    <p data-at="2">빈칸 4번, 무작위. 분자들은 빈 곳을 ‘원해서’ 가는 것이 아닙니다. 제멋대로 움직이다 보니 고르게 섞이는 거예요. 왜 그런지 다음 장면에서 세어 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 경우의 수 -->
+<section class="slide" id="s-count" data-title="분자 4개 나누기" data-part="② 확률과 엔트로피">
+  <p class="kicker">② 확률로 보기</p>
+  <h2>분자 4개를 두 칸에 나누는 방법을 세어 보면</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="분자 4개를 왼쪽과 오른쪽 칸에 나누는 배열의 가짓수 막대그래프. 4대0은 1가지, 3대1은 4가지, 2대2는 6가지, 1대3은 4가지, 0대4는 1가지">
+      <g stroke="#495057" stroke-width="3"><line x1="300" y1="280" x2="1130" y2="280"/><line x1="300" y1="30" x2="300" y2="280"/></g>
+      <text x="290" y="44" font-size="20" font-weight="800" fill="#495057" text-anchor="end">배열</text><text x="290" y="68" font-size="20" font-weight="800" fill="#495057" text-anchor="end">가짓수</text>
+      <g fill="#a5d8ff"><rect x="340" y="245" width="120" height="35"/><rect x="500" y="140" width="120" height="140"/><rect x="820" y="140" width="120" height="140"/><rect x="980" y="245" width="120" height="35"/></g>
+      <rect x="660" y="70" width="120" height="210" fill="#ff8787"/>
+      <g font-size="26" font-weight="900" fill="#161b28" text-anchor="middle"><text x="400" y="235">1</text><text x="560" y="130">4</text><text x="720" y="60">6</text><text x="880" y="130">4</text><text x="1040" y="235">1</text></g>
+      <g font-size="22" font-weight="800" fill="#495057" text-anchor="middle"><text x="400" y="306">4 : 0</text><text x="560" y="306">3 : 1</text><text x="720" y="306">2 : 2</text><text x="880" y="306">1 : 3</text><text x="1040" y="306">0 : 4</text></g>
+      <text x="1140" y="306" font-size="20" font-weight="800" fill="#495057">(왼쪽 : 오른쪽)</text>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 분자에 A·B·C·D 이름을 붙여 센 값</text>
+    </svg>
+  </div>
+  <p data-step="1">분자 하나마다 왼쪽·오른쪽 2가지 → 전체 배열 2 × 2 × 2 × 2 = <b class="blank" data-n="5" data-step="1">16</b>가지</p>
+  <p data-step="2">고르게 나뉜 2 : 2 배열이 <b class="blank" data-n="6" data-step="2">6</b>가지로 가장 많고, 모두 왼쪽(4 : 0)은 1가지뿐 → 확률 1/16</p>
+  <aside class="script">
+    <p>분자 A, B, C, D 네 개가 왼쪽 칸이나 오른쪽 칸에 있을 수 있습니다.</p>
+    <p data-at="1">빈칸 5번, 16. 분자마다 두 가지 선택이니 2를 네 번 곱합니다.</p>
+    <p data-at="2">빈칸 6번, 6. AB, AC, AD, BC, BD, CD가 왼쪽에 있는 경우죠. 모두 왼쪽에 있는 경우는 단 1가지예요. 분자가 무작위로 움직이면 각 배열은 같은 확률로 나타나니, 고르게 나뉜 상태를 가장 자주 보게 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 7 분자 수가 많아지면 -->
+<section class="slide" id="s-many" data-title="분자 수가 많아지면" data-part="② 확률과 엔트로피">
+  <p class="kicker">② 분자 수가 많아지면</p>
+  <h2>모든 분자가 한쪽에 모일 확률</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>4개</b><span>1/16</span></div>
+    <div class="card" data-step="1"><b>10개</b><span>1/1024 (약 1/1000)</span></div>
+    <div class="card" data-step="1"><b>100개</b><span>약 1/10³⁰</span></div>
+    <div class="card yel" data-step="2"><b>실제 기체</b><span>약 10²³개 → 사실상 0</span></div>
+  </div>
+  <p class="mt2" data-step="3">자연의 변화는 일어날 <b class="blank" data-n="7" data-step="3">확률</b>이 큰 상태(배열의 가짓수가 많은 상태) 쪽으로 진행된다.</p>
+  <aside class="script">
+    <p>분자가 4개면 모두 왼쪽에 모일 확률은 16분의 1, 꽤 자주 일어납니다.</p>
+    <p data-at="1">10개면 약 천 번에 한 번, 100개면 10의 30제곱 번에 한 번입니다.</p>
+    <p data-at="2">실제 기체 한 줌에는 10의 23제곱 개쯤의 분자가 있어요. 우주의 나이 동안 기다려도 일어나지 않을 확률입니다.</p>
+    <p data-at="3">빈칸 7번, 확률. 불가능해서가 아니라 확률이 너무 작아서 거꾸로 일어나지 않는 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 엔트로피 -->
+<section class="slide" id="s-entropy" data-title="엔트로피" data-part="② 확률과 엔트로피">
+  <p class="kicker">② 엔트로피</p>
+  <h2>배열의 가짓수가 많을수록 엔트로피가 크다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="분자가 한쪽에 모인 상태는 배열 가짓수가 적어 엔트로피가 작고, 고르게 섞인 상태는 배열 가짓수가 많아 엔트로피가 크다">
+      <defs><marker id="s8-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <rect x="200" y="30" width="360" height="180" fill="#f8f9fa" stroke="#495057" stroke-width="5"/>
+      <line x1="380" y1="30" x2="380" y2="210" stroke="#ced4da" stroke-width="3" stroke-dasharray="8 8"/>
+      <g fill="#1971c2"><circle cx="240" cy="70" r="10"/><circle cx="310" cy="80" r="10"/><circle cx="350" cy="140" r="10"/><circle cx="250" cy="160" r="10"/><circle cx="320" cy="190" r="10"/><circle cx="270" cy="115" r="10"/></g>
+      <text x="380" y="245" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">한쪽에 모임 · 배열 적음</text>
+      <text x="380" y="273" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">엔트로피 작음</text>
+      <line x1="590" y1="120" x2="810" y2="120" stroke="#e03131" stroke-width="7" marker-end="url(#s8-ar)"/>
+      <text x="700" y="100" font-size="24" font-weight="900" fill="#e03131" text-anchor="middle">저절로</text>
+      <rect x="840" y="30" width="360" height="180" fill="#f8f9fa" stroke="#495057" stroke-width="5"/>
+      <line x1="1020" y1="30" x2="1020" y2="210" stroke="#ced4da" stroke-width="3" stroke-dasharray="8 8"/>
+      <g fill="#1971c2"><circle cx="880" cy="70" r="10"/><circle cx="960" cy="160" r="10"/><circle cx="1070" cy="80" r="10"/><circle cx="1150" cy="150" r="10"/><circle cx="990" cy="70" r="10"/><circle cx="1110" cy="190" r="10"/></g>
+      <text x="1020" y="245" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">고르게 섞임 · 배열 많음</text>
+      <text x="1020" y="273" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">엔트로피 큼</text>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">계가 가질 수 있는 미시적 배열의 가짓수와 관련된 양 = <b class="blank" data-n="8" data-step="1">엔트로피</b></p>
+  <p data-step="2">배열의 가짓수가 많은 상태 = 더 고르게 섞인 상태 = <b class="blank" data-n="9" data-step="2">무질서도</b>가 큰 상태</p>
+  <aside class="script">
+    <p>같은 분자들이지만 놓일 수 있는 방법의 수가 다릅니다.</p>
+    <p data-at="1">빈칸 8번, 엔트로피. 배열의 가짓수가 많을수록 엔트로피가 커요.</p>
+    <p data-at="2">빈칸 9번, 무질서도. 그래서 엔트로피를 무질서한 정도라고도 부릅니다. 정리된 방보다 어질러진 방이 되는 방법이 훨씬 많은 것과 비슷해요.</p>
+  </aside>
+</section>
+
+<!-- 9 열역학 제2법칙 -->
+<section class="slide" id="s-second" data-title="열역학 제2법칙" data-part="③ 열역학 제2법칙">
+  <p class="kicker">③ 열역학 제2법칙 · 첫 추리의 답</p>
+  <h2>자연 현상은 정해진 방향으로 일어난다</h2>
+  <div class="cols">
+    <div class="card blue">
+      <p data-step="1"><b class="blank" data-n="10" data-step="1">열역학 제2법칙</b></p>
+      <p class="eq" data-step="2">고립계의 엔트로피는 <b class="blank" data-n="11" data-step="2">증가</b>하는 방향으로 변한다</p>
+      <p class="small">제1법칙은 에너지의 양을, 제2법칙은 변화의 방향을 알려 준다.</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>첫 추리의 답 · ㉡</h3>
+      <p>커피가 식으면 열이 방 전체로 퍼져 엔트로피가 커진다. 그 열이 다시 커피로 모일 확률은 0에 가까울 만큼 작다.</p>
+      <p class="mt small">에너지 보존을 어기는 것이 아니라 확률이 너무 작아 일어나지 않는다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지금까지 본 비가역 현상을 하나의 법칙으로 묶습니다.</p>
+    <p data-at="1">빈칸 10번, 열역학 제2법칙.</p>
+    <p data-at="2">빈칸 11번, 증가. 외부와 에너지도 물질도 주고받지 않는 계에서 저절로 일어나는 변화는 언제나 엔트로피가 커지는 쪽입니다.</p>
+    <p data-at="3">첫 추리의 답은 ㉡. ㉢이라고 한 학생에게는 제1법칙은 지켜진다는 점을 다시 짚어 주세요.</p>
+  </aside>
+</section>
+
+<!-- 10 엔트로피가 줄어드는 경우 -->
+<section class="slide" id="s-local" data-title="엔트로피가 줄어드는 곳" data-part="③ 열역학 제2법칙">
+  <p class="kicker">③ 오개념 바로잡기</p>
+  <h2>엔트로피는 절대 줄어들 수 없을까?</h2>
+  <div class="cols">
+    <div class="card"><h3>냉장고</h3><p>안쪽 음식은 차가워져 엔트로피가 줄어든다. 하지만 전기 에너지를 쓰며 뒤쪽으로 더 많은 열을 내보내 주위의 엔트로피가 더 크게 늘어난다.</p></div>
+    <div class="card" data-step="1"><h3>물이 얼 때</h3><p>얼음이 되면 분자가 규칙적으로 배열되어 물의 엔트로피는 줄어든다. 이때 주위로 열을 내보내 주위의 엔트로피는 늘어난다.</p></div>
+  </div>
+  <p class="mt2" data-step="2">일부분의 엔트로피는 줄 수 있지만, 주위까지 포함한 <b class="blank" data-n="12" data-step="2">고립계</b> 전체의 엔트로피는 증가한다.</p>
+  <aside class="script">
+    <p>엔트로피는 어떤 경우에도 줄어들 수 없다고 생각하기 쉽습니다. 냉장고를 보면 안쪽은 오히려 질서 있게 차가워지죠.</p>
+    <p data-at="1">물이 얼 때도 마찬가지입니다. 대신 둘 다 주위로 열을 내보내요.</p>
+    <p data-at="2">빈칸 12번, 고립계. 제2법칙은 외부와 주고받는 것이 없는 계 전체에 대한 말입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 열기관과 제2법칙 -->
+<section class="slide" id="s-engine" data-title="열효율 100 %는 불가능" data-part="③ 열역학 제2법칙">
+  <p class="kicker">③ 열기관과 제2법칙</p>
+  <h2>열을 모두 일로 바꾸는 기관은 없다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="왼쪽: 실제 열기관은 고열원에서 Q1을 받아 일 W를 하고 저열원으로 Q2를 버린다. 오른쪽: 받은 열을 모두 일로 바꾸고 버리는 열이 없는 기관은 불가능하다">
+      <defs><marker id="s11-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker><marker id="s11-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2b8a3e"/></marker></defs>
+      <g>
+        <rect x="150" y="10" width="360" height="46" rx="10" fill="#ffe3e3" stroke="#e03131" stroke-width="3"/><text x="330" y="41" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">고열원</text>
+        <circle cx="330" cy="150" r="46" fill="#e7f5ff" stroke="#1971c2" stroke-width="4"/><text x="330" y="158" font-size="20" font-weight="900" fill="#1864ab" text-anchor="middle">열기관</text>
+        <rect x="150" y="244" width="360" height="46" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/><text x="330" y="275" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">저열원</text>
+        <g stroke="#e03131" stroke-width="6" marker-end="url(#s11-q)"><line x1="330" y1="58" x2="330" y2="100"/><line x1="330" y1="198" x2="330" y2="238"/></g>
+        <text x="348" y="88" font-size="22" font-weight="900" fill="#e03131">Q₁</text><text x="348" y="228" font-size="22" font-weight="900" fill="#e03131">Q₂</text>
+        <line x1="378" y1="150" x2="500" y2="150" stroke="#2b8a3e" stroke-width="6" marker-end="url(#s11-w)"/><text x="510" y="157" font-size="22" font-weight="900" fill="#2b8a3e">W</text>
+        <text x="600" y="157" font-size="24" font-weight="900" fill="#2b8a3e">가능 ✓</text>
+      </g>
+      <g data-step="1">
+        <rect x="830" y="10" width="360" height="46" rx="10" fill="#ffe3e3" stroke="#e03131" stroke-width="3"/><text x="1010" y="41" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">고열원</text>
+        <circle cx="1010" cy="150" r="46" fill="#f1f3f5" stroke="#868e96" stroke-width="4"/><text x="1010" y="158" font-size="20" font-weight="900" fill="#495057" text-anchor="middle">기관</text>
+        <line x1="1010" y1="58" x2="1010" y2="100" stroke="#e03131" stroke-width="6" marker-end="url(#s11-q)"/><text x="1028" y="88" font-size="22" font-weight="900" fill="#e03131">Q₁</text>
+        <line x1="1058" y1="150" x2="1180" y2="150" stroke="#2b8a3e" stroke-width="6" marker-end="url(#s11-w)"/><text x="1190" y="140" font-size="22" font-weight="900" fill="#2b8a3e">W = Q₁</text>
+        <text x="1010" y="250" font-size="22" font-weight="900" fill="#495057" text-anchor="middle">버리는 열 Q₂ = 0</text>
+        <g stroke="#e03131" stroke-width="10" stroke-linecap="round"><line x1="900" y1="80" x2="1120" y2="220"/><line x1="1120" y1="80" x2="900" y2="220"/></g>
+        <text x="1190" y="200" font-size="24" font-weight="900" fill="#e03131">불가능</text>
+      </g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 에너지 흐름 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">받은 열을 모두 일로 바꾸는 열기관은 없다 → 열효율 <b class="blank" data-n="13" data-step="1">100</b> %인 열기관은 만들 수 없다.</p>
+  <p data-step="2">이것도 열역학 제2법칙의 다른 표현이다. 일은 모두 열로 바뀔 수 있지만, 열은 모두 일로 바뀌지 않는다.</p>
+  <aside class="script">
+    <p>지난 시간 열기관은 고열원에서 열을 받아 일부만 일로 바꾸고 나머지를 버렸습니다.</p>
+    <p data-at="1">빈칸 13번, 100. 버리는 열이 0인 기관은 에너지 보존은 지키지만 만들 수 없습니다.</p>
+    <p data-at="2">마찰로 운동 에너지가 모두 열이 되는 것은 쉽게 일어나지만, 그 열이 저절로 다시 모두 운동 에너지가 되지는 않아요. 이것도 비가역 현상입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">열은 고온에서 저온으로만 저절로 이동하고, 기체는 저절로 퍼질 뿐 모이지 않는다(비가역 현상).</li>
+    <li data-k="2">분자 4개를 두 칸에 나누면 16가지 중 2 : 2가 6가지로 가장 많다. 변화는 확률이 큰 상태로 간다.</li>
+    <li data-k="3">엔트로피는 배열의 가짓수와 관련된 양이며, 고립계의 엔트로피는 증가한다(열역학 제2법칙).</li>
+    <li data-k="4">받은 열을 모두 일로 바꾸는 열기관(열효율 100 %)은 만들 수 없다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 저절로 일어나는 현상은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">향수 냄새가 방 안에 퍼진다</div>
+        <div class="opt wrong" data-step="1">퍼진 향수가 다시 병 속으로 모인다</div>
+        <div class="opt wrong" data-step="1">미지근한 물이 얼음과 뜨거운 물로 나뉜다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 분자 4개가 모두 왼쪽 칸에 있을 확률은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">1/16</div>
+        <div class="opt wrong" data-step="2">1/4</div>
+        <div class="opt wrong" data-step="2">1/2</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 향수가 퍼지는 것. 나머지 둘은 엔트로피가 줄어드는 쪽이라 저절로 일어나지 않습니다.</p>
+    <p data-at="2">2번은 1/16. 전체 16가지 배열 중 1가지입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 단원 돌아보기" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 단원 돌아보기</h2>
+  <div class="cols">
+    <div class="card"><h3>맥스웰의 도깨비</h3><p>칸막이 문 옆의 작은 도깨비가 빠른 분자만 오른쪽으로, 느린 분자만 왼쪽으로 보내면 저절로 온도 차가 생길까요? 이 생각 실험이 제2법칙을 깨지 못하는 까닭을 이야기해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>Ⅱ 열과 에너지 돌아보기</h3><p>단열과 열팽창 → 이상 기체 법칙 → 열역학 제1법칙(에너지의 양) → 열역학 제2법칙(변화의 방향). 네 소단원을 한 장의 개념도로 이어 보세요.</p></div>
+  </div>
+  <aside class="script">
+    <p>도깨비가 분자의 빠르기를 재고 기억하고 지우는 과정에서 엔트로피가 늘어나, 전체로 보면 제2법칙은 깨지지 않는다는 것이 오늘날의 설명입니다. 정보와 엔트로피가 이어진다는 정도로만 소개합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

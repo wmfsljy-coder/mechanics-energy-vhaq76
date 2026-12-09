@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 탈출 속도 (역학과 에너지 Ⅰ 04)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #n04-quiz .opt, #n04-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="n04-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="행성 표면에서 위로 솟아오르는 로켓">
+      <ellipse cx="800" cy="900" rx="1100" ry="520" fill="#1c3a5e" stroke="#4dabf7" stroke-width="4"/>
+      <path d="M800 380 C 820 300 900 200 1060 90" fill="none" stroke="#adb5bd" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+      <g transform="translate(1080 76) rotate(52)">
+        <rect x="-14" y="-40" width="28" height="70" rx="8" fill="#f1f3f5"/><path d="M-14 -40 L0 -66 L14 -40 Z" fill="#ff6b6b"/>
+        <path d="M-10 30 L0 62 L10 30 Z" fill="#ffa94d"/>
+      </g>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 크기와 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅰ 시공간과 운동 · 04</p>
+    <h1>탈출 속도</h1>
+    <p class="sub" data-step="1">중력을 벗어나려면 얼마나 빨라야 할까</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 중력이 구심력이 되어 위성이 지구를 도는 것을 보았습니다. 오늘은 아예 지구를 떠나는 조건을 에너지로 따집니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">그리고 그만큼의 속력을 로켓이 어떻게 얻는지도 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="n04-hook" data-title="첫 추리 — 돌아오지 않는 공" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>얼마나 빠르게 던져야 공이 다시 돌아오지 않을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>위로 던진 공은 올라가다 멈추고 다시 떨어진다.</p>
+      <p class="mt">더 빠르게 던지면 더 높이 올라간다.</p>
+      <p class="mt">공기 저항은 무시한다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>돌아오지 않게 하는 속력이 있을까? 무거운 탐사선은 가벼운 공보다 더 빨라야 할까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘아무리 빨라도 결국 떨어진다’, ‘무거울수록 더 빨라야 한다’는 답이 많이 나옵니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="n04-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>에너지로 보면 답이 나온다</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">중력 퍼텐셜 에너지</li>
+        <li data-k="②">탈출 속도</li>
+        <li data-k="③">로켓 추진과 운동량 보존</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다. 공기 저항과 행성의 자전은 무시합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>높은 곳까지 올라가는 동안 중력이 계속 약해지므로, 지표에서 쓰던 mgh로는 따질 수 없습니다. 새로운 위치 에너지가 필요합니다.</p>
+  </aside>
+</section>
+
+<!-- 4 중력 퍼텐셜 에너지 -->
+<section class="slide" id="n04-well" data-title="중력 퍼텐셜 에너지 우물" data-part="① 중력 퍼텐셜 에너지">
+  <p class="kicker">① 중력 퍼텐셜 에너지 · 우물 그래프</p>
+  <h2>E<sub>p</sub> = − GMm ÷ r</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="행성 중심에서 멀어질수록 0에 다가가는 음의 중력 퍼텐셜 에너지 곡선">
+        <defs><marker id="n04w-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker></defs>
+        <line x1="90" y1="60" x2="740" y2="60" stroke="#495057" stroke-width="3"/>
+        <line x1="90" y1="30" x2="90" y2="390" stroke="#495057" stroke-width="3"/>
+        <text x="80" y="66" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="end">0</text>
+        <text x="740" y="48" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="end">r (행성 중심에서 거리) →</text>
+        <text x="80" y="388" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="end">−</text>
+        <rect x="90" y="60" width="30" height="330" fill="#d0ebff"/>
+        <text x="105" y="384" font-size="15" font-weight="800" fill="#1864ab" text-anchor="middle">R</text>
+        <path id="n04-curve" d="" fill="none" stroke="#1971c2" stroke-width="5"/>
+        <circle cx="120" cy="340" r="11" fill="#ff8787"/>
+        <text x="140" y="358" font-size="18" font-weight="800" fill="#c92a2a">지표: −GMm/R</text>
+        <g data-step="1"><text x="730" y="150" font-size="18" font-weight="800" fill="#1864ab" text-anchor="end">무한히 멀면 0에 다가간다</text></g>
+        <g data-step="3"><line x1="140" y1="335" x2="140" y2="72" stroke="#e8590c" stroke-width="5" marker-end="url(#n04w-o)"/>
+          <text x="300" y="250" font-size="18" font-weight="800" fill="#d9480f">← 벗어나려면 이만큼의</text><text x="322" y="274" font-size="18" font-weight="800" fill="#d9480f">운동 에너지 필요</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">기준(0): <b class="blank" data-n="1" data-step="1">무한히 먼 곳</b></p>
+      <p class="mt" data-step="2">행성 가까이에서는 언제나 <b class="blank" data-n="2" data-step="2">음(−)</b>의 값 — 가까울수록 더 깊다</p>
+      <p class="mt" data-step="3">우물 밖으로 올라오려면 깊이만큼 에너지가 필요</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지표 근처에서는 mgh를 썼지만, 아주 멀리 가면 중력이 거리의 제곱에 반비례로 약해집니다. 그래서 위치 에너지는 −GMm/r 꼴이 됩니다.</p>
+    <p data-at="1">기준을 빈칸 1번, 무한히 먼 곳으로 잡습니다. 중력이 0이 되는 곳이죠.</p>
+    <p data-at="2">그러면 행성 근처에서는 빈칸 2번, 음의 값입니다. 행성은 깊은 우물 바닥에 있는 셈이에요.</p>
+    <p data-at="3">우물 밖, 곧 0까지 올라오려면 그 깊이만큼의 운동 에너지를 가지고 출발해야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 5 탈출 조건 -->
+<section class="slide soft" id="n04-cond" data-title="탈출 조건" data-part="② 탈출 속도">
+  <p class="kicker">② 탈출 속도 · 역학적 에너지 보존</p>
+  <h2>출발할 때의 에너지 = 아주 먼 곳의 에너지</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>지표: ½mv² + (−GMm/R)</p>
+      <p class="mt">무한히 먼 곳에 겨우 도착(속력 0): 0 + 0</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>탈출하려면 역학적 에너지의 합이</p>
+      <p class="big mt">½mv² − GMm/R ≥ <b class="blank" data-n="3" data-step="2">0</b></p>
+      <p class="mt" data-step="3">합이 0보다 작으면 → 어딘가에서 멈추고 되돌아온다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>공기 저항이 없으면 역학적 에너지가 보존됩니다. 출발할 때와 아주 먼 곳에 도착할 때를 비교합니다.</p>
+    <p data-at="1">겨우 탈출하는 경우, 무한히 먼 곳에서 속력이 0이고 위치 에너지도 0입니다.</p>
+    <p data-at="2">그러니 출발할 때의 합이 빈칸 3번, 0 이상이어야 합니다.</p>
+    <p data-at="3">합이 음수면 우물을 다 못 올라오고 되돌아옵니다. 지금까지 던진 공이 모두 그랬죠.</p>
+  </aside>
+</section>
+
+<!-- 6 탈출 속도 공식 -->
+<section class="slide" id="n04-formula" data-title="탈출 속도 공식" data-part="② 탈출 속도">
+  <p class="kicker">② 탈출 속도 · 최소 속력</p>
+  <h2>½mv² = GMm ÷ R → v<sub>탈출</sub> = √(2GM ÷ R)</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>양변의 m이 지워진다</p>
+      <p class="mt">→ 탈출 속도는 던지는 물체의 <b class="blank" data-n="4" data-step="1">질량</b>과 관계없다</p>
+      <p class="mt">1 kg 공도, 1000 kg 탐사선도 같은 속력</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>지구: M = 6.0 × 10²⁴ kg, R = 6.4 × 10⁶ m</p>
+      <p class="mt">v = √(2 × 6.67 × 10⁻¹¹ × 6.0 × 10²⁴ ÷ 6.4 × 10⁶)</p>
+      <p class="mt">≈ <b class="blank" data-n="5" data-step="2">11.2</b> km/s</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>등호가 성립할 때가 가장 작은 속력, 탈출 속도입니다.</p>
+    <p data-at="1">m이 양쪽에 있어 지워집니다. 빈칸 4번, 질량과 관계없어요. 첫 추리 두 번째 질문의 답입니다. 다만 무거운 탐사선은 그 속력을 내는 데 에너지가 더 들 뿐입니다.</p>
+    <p data-at="2">지구 값을 넣으면 빈칸 5번, 초속 약 11.2 km. 서울에서 부산까지 40초쯤에 가는 빠르기입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 원궤도 속력과 비교 -->
+<section class="slide soft" id="n04-orbit" data-title="궤도 속력과 탈출 속도" data-part="② 탈출 속도">
+  <p class="kicker">② 탈출 속도 · 지난 시간과 이어 보기</p>
+  <h2>지표 근처를 도는 속력과 떠나는 속력</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>원궤도 (지표 근처)</h3>
+      <p class="big mt">v = √(GM ÷ R)</p>
+      <p class="mt">지구 ≈ 7.9 km/s</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3>탈출</h3>
+      <p class="big mt">v = √(2GM ÷ R)</p>
+      <p class="mt">원궤도 속력의 <b class="blank" data-n="6" data-step="1">√2</b>배 ≈ 11.2 km/s</p>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="2">7.9 km/s 미만 → 떨어짐 · 7.9~11.2 km/s → 지구 둘레를 돎 · 11.2 km/s 이상 → 떠남</p>
+  <aside class="script">
+    <p>지난 시간 위성의 속력 √(GM/r)에서 r을 지구 반지름으로 두면 7.9 km/s입니다.</p>
+    <p data-at="1">식에 2가 하나 더 붙었을 뿐이니 빈칸 6번, √2배. 약 1.41배입니다.</p>
+    <p data-at="2">뉴턴의 대포를 이어 보면, 이 사이의 속력에서는 타원 궤도를 돌고 11.2 km/s를 넘으면 돌아오지 않습니다. 첫 추리 첫 질문의 답이에요.</p>
+  </aside>
+</section>
+
+<!-- 8 행성별 -->
+<section class="slide" id="n04-planets" data-title="행성별 탈출 속도" data-part="② 탈출 속도">
+  <p class="kicker">② 탈출 속도 · 천체마다 다르다</p>
+  <h2>어느 천체가 벗어나기 어려울까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 380" aria-label="달 2.4, 화성 5.0, 지구 11.2, 목성 59.5 km/s의 탈출 속도 막대">
+        <g font-size="21" font-weight="800" fill="#1c3a5e">
+          <text x="20" y="62">달</text><text x="20" y="152">화성</text><text x="20" y="242">지구</text><text x="20" y="332">목성</text>
+        </g>
+        <rect x="100" y="34" width="22" height="40" rx="5" fill="#adb5bd"/><text x="132" y="62" font-size="21" font-weight="800" fill="#495057">2.4 km/s</text>
+        <rect x="100" y="124" width="45" height="40" rx="5" fill="#ff8787"/><text x="155" y="152" font-size="21" font-weight="800" fill="#c92a2a">5.0 km/s</text>
+        <rect x="100" y="214" width="101" height="40" rx="5" fill="#4dabf7"/><text x="211" y="242" font-size="21" font-weight="800" fill="#1864ab">11.2 km/s</text>
+        <rect x="100" y="304" width="536" height="40" rx="5" fill="#ffa94d"/><text x="646" y="332" font-size="21" font-weight="800" fill="#d9480f">59.5 km/s</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>v<sub>탈출</sub> = √(2GM ÷ R)</p>
+      <p class="mt" data-step="1">천체의 질량 M이 <b class="blank" data-n="7" data-step="1">클수록</b> 크다</p>
+      <p class="mt" data-step="2">반지름 R이 <b class="blank" data-n="8" data-step="2">작을수록</b> 크다</p>
+      <p class="mt" data-step="3">달은 탈출 속도가 작아 기체를 붙잡지 못한다 → 대기가 거의 없다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>목성은 지구의 다섯 배가 넘습니다. 질량이 300배 넘게 크기 때문이에요.</p>
+    <p data-at="1">빈칸 7번, 질량이 클수록 큽니다.</p>
+    <p data-at="2">같은 질량이라도 빈칸 8번, 반지름이 작을수록 큽니다. 지표가 우물 바닥에 더 가깝기 때문이죠. 다음 시간 블랙홀 이야기의 실마리입니다.</p>
+    <p data-at="3">기체 분자 중 빠른 것들이 달을 벗어나 버려 대기가 거의 남지 않았습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 로켓과 운동량 -->
+<section class="slide soft" id="n04-rocket" data-title="로켓은 어떻게 빨라지나" data-part="③ 로켓 추진">
+  <p class="kicker">③ 로켓 추진 · 분사 전후의 운동량</p>
+  <h2>뒤로 뿜은 만큼 앞으로 간다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 360" aria-label="정지한 로켓이 연료 가스를 뒤로 뿜자 가스와 로켓이 반대 방향 운동량을 갖는 그림">
+        <defs>
+          <marker id="n04r-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="n04r-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+        </defs>
+        <text x="20" y="40" font-size="19" font-weight="800" fill="#495057">분사 전: 정지 → 운동량 합 0</text>
+        <g transform="translate(330 85)"><rect x="0" y="-20" width="120" height="40" rx="10" fill="#dee2e6" stroke="#868e96" stroke-width="2"/><path d="M120 -20 L160 0 L120 20 Z" fill="#ff8787"/></g>
+        <line x1="20" y1="150" x2="740" y2="150" stroke="#dee2e6" stroke-width="2" stroke-dasharray="6 6"/>
+        <g data-step="1">
+          <text x="20" y="190" font-size="19" font-weight="800" fill="#495057">분사 후</text>
+          <g transform="translate(400 250)"><rect x="0" y="-20" width="120" height="40" rx="10" fill="#dee2e6" stroke="#868e96" stroke-width="2"/><path d="M120 -20 L160 0 L120 20 Z" fill="#ff8787"/></g>
+          <g fill="#ffa94d"><circle cx="360" cy="250" r="10"/><circle cx="330" cy="240" r="8"/><circle cx="335" cy="262" r="7"/></g>
+          <line x1="320" y1="300" x2="120" y2="300" stroke="#e03131" stroke-width="6" marker-end="url(#n04r-r)"/>
+          <text x="220" y="335" font-size="18" font-weight="800" fill="#c92a2a" text-anchor="middle">가스 2 kg × 500 m/s</text>
+          <line x1="440" y1="300" x2="640" y2="300" stroke="#1971c2" stroke-width="6" marker-end="url(#n04r-b)"/>
+          <text x="540" y="335" font-size="18" font-weight="800" fill="#1864ab" text-anchor="middle">로켓 500 kg × v</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">외부 힘이 없으면 <b class="blank" data-n="9" data-step="1">운동량 보존</b>: 분사 후에도 합은 0</p>
+      <p class="mt" data-step="2">0 = 500 × v − 2 × 500</p>
+      <p class="mt" data-step="2">→ v = <b class="blank" data-n="10" data-step="2">2</b> m/s</p>
+      <p class="mt" data-step="3">계속 뿜으면 계속 빨라진다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>정지한 로켓의 운동량은 0입니다. 연료 가스를 뒤로 뿜는 경우를 봅니다.</p>
+    <p data-at="1">로켓과 가스를 한 덩어리로 보면 밖에서 미는 힘이 없으니 빈칸 9번, 운동량 보존. 분사 후에도 합은 0입니다.</p>
+    <p data-at="2">가스의 운동량이 뒤로 1000이면 로켓의 운동량은 앞으로 1000. 500 kg이니 빈칸 10번, 2 m/s.</p>
+    <p data-at="3">이 일을 1초에 수천 번 되풀이해서 11.2 km/s, 적어도 궤도 속력 7.9 km/s까지 올라갑니다.</p>
+  </aside>
+</section>
+
+<!-- 10 공기 오해 -->
+<section class="slide" id="n04-vacuum" data-title="로켓은 공기를 밀까" data-part="③ 로켓 추진">
+  <p class="kicker">③ 로켓 추진 · 흔한 오해</p>
+  <h2>로켓은 공기를 뒤로 밀어서 나아갈까?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>공기를 밀어야 한다면 → 공기가 없는 우주에서는 가속할 수 없어야 한다</p>
+      <p class="mt">그런데 실제 로켓은 우주에서 더 잘 가속한다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>로켓이 미는 것은 자기가 싣고 간 연료 가스</p>
+      <p class="mt">가스를 뒤로 밀면 가스가 로켓을 앞으로 민다 (작용 반작용)</p>
+      <p class="mt">→ <b class="blank" data-n="11" data-step="2">진공</b>에서도 가속한다</p>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="3">풍선을 불었다 놓으면 날아가는 것도 같은 원리</p>
+  <aside class="script">
+    <p>배는 물을, 비행기 프로펠러는 공기를 뒤로 밀어 나아갑니다. 그래서 로켓도 그렇다고 생각하기 쉽습니다.</p>
+    <p data-at="1">그렇다면 우주에서는 로켓이 쓸모없어야겠죠.</p>
+    <p data-at="2">로켓이 미는 것은 자기 연료입니다. 그래서 빈칸 11번, 진공에서도 가속합니다. 공기는 오히려 저항이 되어 방해합니다.</p>
+    <p data-at="3">입구를 놓은 풍선도 공기를 미는 것이 아니라 안의 공기를 뿜어서 날아갑니다.</p>
+  </aside>
+</section>
+
+<!-- 11 다단 로켓 -->
+<section class="slide soft" id="n04-stage" data-title="다단 로켓" data-part="③ 로켓 추진">
+  <p class="kicker">③ 로켓 추진 · 다단 로켓</p>
+  <h2>다 쓴 연료통은 버린다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 360" aria-label="3단 로켓이 연료를 다 쓴 1단을 분리하는 그림">
+        <g transform="translate(160 0)">
+          <path d="M60 20 L90 70 L30 70 Z" fill="#ff8787"/>
+          <rect x="30" y="70" width="60" height="60" fill="#f1f3f5" stroke="#495057" stroke-width="2"/><text x="60" y="108" font-size="18" font-weight="800" text-anchor="middle" fill="#1c3a5e">3단</text>
+          <rect x="30" y="130" width="60" height="90" fill="#e9ecef" stroke="#495057" stroke-width="2"/><text x="60" y="182" font-size="18" font-weight="800" text-anchor="middle" fill="#1c3a5e">2단</text>
+          <rect x="30" y="220" width="60" height="120" fill="#dee2e6" stroke="#495057" stroke-width="2"/><text x="60" y="287" font-size="18" font-weight="800" text-anchor="middle" fill="#1c3a5e">1단</text>
+          <text x="60" y="356" font-size="16" text-anchor="middle" fill="#5c677d">발사 때</text>
+        </g>
+        <g data-step="1"><g transform="translate(440 0)">
+          <path d="M60 0 L90 50 L30 50 Z" fill="#ff8787"/>
+          <rect x="30" y="50" width="60" height="60" fill="#f1f3f5" stroke="#495057" stroke-width="2"/><text x="60" y="88" font-size="18" font-weight="800" text-anchor="middle" fill="#1c3a5e">3단</text>
+          <rect x="30" y="110" width="60" height="90" fill="#e9ecef" stroke="#495057" stroke-width="2"/><text x="60" y="162" font-size="18" font-weight="800" text-anchor="middle" fill="#1c3a5e">2단</text>
+          <path d="M45 200 L60 236 L75 200 Z" fill="#ffa94d"/>
+          <g transform="rotate(14 60 290)"><rect x="30" y="250" width="60" height="90" fill="#dee2e6" stroke="#868e96" stroke-width="2" stroke-dasharray="6 4"/><text x="60" y="302" font-size="16" font-weight="800" text-anchor="middle" fill="#868e96">빈 1단</text></g>
+          <text x="140" y="140" font-size="18" font-weight="800" fill="#1864ab">가벼워져서</text><text x="140" y="164" font-size="18" font-weight="800" fill="#1864ab">더 잘 가속</text>
+        </g></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>연료를 다 쓴 단은 무거운 빈 통일 뿐</p>
+      <p class="mt" data-step="1">떼어 버리면 로켓의 <b class="blank" data-n="12" data-step="1">질량</b>이 줄어든다</p>
+      <p class="mt" data-step="2">같은 가스를 뿜어도 더 큰 속력 변화 (v = 가스 운동량 ÷ 로켓 질량)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>로켓 무게의 대부분은 연료와 연료통입니다.</p>
+    <p data-at="1">연료를 다 쓴 1단을 떼어 내면 빈칸 12번, 질량이 줄어듭니다.</p>
+    <p data-at="2">앞의 계산에서 v는 가스 운동량을 로켓 질량으로 나눈 값이었죠. 질량이 작을수록 같은 분사로 더 빨라집니다. 누리호도 3단 로켓입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="n04-check" data-title="확인 — 질량과 탈출 속도" data-part="정리">
+  <p class="kicker">확인 · 지구에서 쏘아 올리는 두 물체</p>
+  <h2>1 kg 공과 1000 kg 탐사선, 탈출 속도는?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 탐사선이 1000배 크다</div>
+    <div class="opt wrong" data-step="1">㉡ 탐사선이 더 크지만 1000배는 아니다</div>
+    <div class="opt right" data-step="1">㉢ 둘이 같다 (약 11.2 km/s)</div>
+  </div>
+  <p class="big center mt2" data-step="2">½mv² = GMm/R 에서 <span class="c-orange">m이 지워진다</span> — 필요한 에너지만 1000배</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉢. 탈출 속도는 지구의 M과 R만으로 정해집니다.</p>
+    <p data-at="2">속력은 같고, 그 속력을 내는 데 드는 에너지가 1000배일 뿐입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="n04-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>우물을 올라오는 데 필요한 속력</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">중력 퍼텐셜 에너지 −GMm/r: <b>무한히 먼 곳</b>이 0, 행성 근처는 <b>음</b>의 값</li>
+    <li data-k="2" data-step="2">½mv² − GMm/R ≥ 0 → <b>v = √(2GM/R)</b> · 물체 질량과 무관 · 지구 약 11.2 km/s (원궤도 속력의 √2배)</li>
+    <li data-k="3" data-step="3">천체의 질량이 클수록, 반지름이 작을수록 탈출 속도가 크다</li>
+    <li data-k="4" data-step="4">로켓: 연료 가스를 뒤로 뿜어 <b>운동량 보존</b>으로 가속 · 진공에서도 가속 · 다단 로켓은 질량을 줄인다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 돌아오지 않는 속력과 무거운 탐사선 문제를 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="n04-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 질량은 지구와 같고 반지름이 지구의 ¼인 천체의 탈출 속도는? (지구 11.2 km/s)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 5.6 km/s</div>
+        <div class="opt right" data-step="1">㉡ 22.4 km/s</div>
+        <div class="opt wrong" data-step="1">㉢ 44.8 km/s</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 정지한 우주선(분사 후 1000 kg)이 가스 5 kg을 뒤로 400 m/s로 뿜었다. 우주선의 속력은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 0.5 m/s</div>
+        <div class="opt right" data-step="2">㉡ 2 m/s</div>
+        <div class="opt wrong" data-step="2">㉢ 4 m/s</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. R이 ¼이면 2GM/R은 4배, 제곱근을 씌우면 2배. 22.4 km/s입니다. 제곱근을 빼먹으면 ㉢.</p>
+    <p data-at="2">2번은 ㉡. 5 × 400 = 2000, 2000 ÷ 1000 = 2 m/s.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="n04-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>실 위의 풍선 로켓</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>교실 양 끝에 실을 팽팽하게 매고 빨대를 끼운다. 분 풍선을 빨대에 테이프로 붙이고 입구를 놓아 보자. 풍선이 미는 것은 교실 공기일까, 풍선 안의 공기일까? 풍선을 두 개 겹쳐(2단) 붙이면 어떻게 될까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 05 일반 상대성 이론</h3><p>탈출 속도가 빛의 속력보다 커지면 빛조차 빠져나오지 못합니다. 중력을 시공간의 휘어짐으로 보는 아인슈타인의 생각으로 넘어갑니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>풍선 안의 공기를 뿜어 나아가는 것을 눈으로 확인하게 합니다. 실을 비스듬히 매면 중력을 이기며 올라가는 모습도 볼 수 있습니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 우물 그래프: Ep = −k/r. r = R(=1)일 때 화면 y 340, 0은 y 60. x = 120 + (r − 1) × 88 */
+    var d = ""; for (var i = 0; i <= 70; i++) { var r = 1 + i * 0.1, x = 120 + (r - 1) * 88, y = 60 + 280 / r; d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+    document.getElementById("n04-curve").setAttribute("d", d);
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

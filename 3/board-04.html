@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 음파의 간섭 (역학과 에너지 Ⅲ 04)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+  .dtab { width: 100%; border-collapse: collapse; font-size: 28px; margin-top: 8px; }
+  .dtab th, .dtab td { border: 2px solid #ced4da; padding: 14px 16px; text-align: center; }
+  .dtab th { background: #e7f0ff; font-weight: 900; }
+  .ucard p { font-size: 26px; line-height: 1.45; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="두 스피커에서 퍼져 나온 음파의 파면이 서로 겹친다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅲ 탄성파와 소리 · 04</p>
+    <h1>음파의 간섭</h1>
+    <p class="sub" data-step="1">두 소리가 만나면 커지기도, 사라지기도 한다</p>
+  </div>
+  <aside class="script">
+    <p>지금까지는 소리 하나를 다뤘습니다. 오늘은 두 소리가 한 자리에서 만날 때 무슨 일이 생기는지 봅니다.</p>
+    <p data-at="1">소리에 소리를 더했는데 오히려 조용해지는 자리가 있습니다. 소음 제거 이어폰이 바로 그 원리를 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="소리 + 소리 = ?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>소리를 더 틀었는데 조용해질 수 있을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>소음 제거 이어폰은 바깥 소음을 마이크로 듣고, 이어폰 안에서 <b>소리를 하나 더</b> 틀어 줍니다. 그런데 귀에는 소음이 거의 안 들립니다.</p>
+      <p class="big mt">소리를 더했는데 왜 조용해질까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 더 큰 소리로 소음을 덮는다</div>
+        <div class="opt">㉡ 더한 소리가 소음을 지운다</div>
+        <div class="opt">㉢ 이어폰이 소음을 막을 뿐이다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘소리 두 개면 더 크다’고 생각해 ㉠을 고르거나, 귀마개처럼 막는다고 보고 ㉢을 고르는 학생이 많습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 두 파동이 겹치는 모습부터 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>중첩</b><span>두 파동이 만나 변위가 더해짐</span></div>
+    <div class="card"><b>보강 간섭</b><span>같은 위상으로 만나 진폭이 커짐</span></div>
+    <div class="card"><b>상쇄 간섭</b><span>반대 위상으로 만나 진폭이 작아짐</span></div>
+    <div class="card"><b>경로차</b><span>두 음원에서 한 점까지 거리의 차</span></div>
+    <div class="card"><b>소음 제거</b><span>반대 위상의 소리로 상쇄</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 중첩 -->
+<section class="slide" id="s-sup" data-title="두 펄스가 만나면" data-part="① 중첩과 간섭">
+  <p class="kicker">① 중첩과 간섭 · 두 펄스가 마주 달려오면</p>
+  <h2>만나는 동안 변위가 더해지고, 지나면 제 모양으로</h2>
+  <svg id="spSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="(가) 두 펄스가 마주 다가온다 (나) 겹친 자리에서 변위가 더해져 높이가 두 배가 된다 (다) 지난 뒤에는 각자 원래 모양으로 진행한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">두 파동이 만나 변위가 더해지는 현상 → <b class="blank" data-n="1" data-step="1">중첩</b></p>
+    <p class="cap" data-step="2">중첩으로 만들어진 파동 → <b class="blank" data-n="2" data-step="2">합성파</b> · 지난 뒤에는 각자 원래 모양 그대로</p>
+  </div>
+  <aside class="script">
+    <p>줄의 양 끝에서 같은 모양의 펄스를 하나씩 보냈습니다. 서로 마주 보고 달려옵니다.</p>
+    <p data-at="1">빈칸 1번, 중첩. 같은 자리에 겹치면 그 자리의 변위는 두 변위의 합입니다. 높이 1짜리 둘이면 2가 됩니다.</p>
+    <p data-at="2">빈칸 2번, 합성파. 겹친 모습이 합성파입니다. 신기하게도 지나간 뒤에는 두 펄스가 아무 일 없었던 것처럼 원래 모양으로 갈 길을 갑니다. 파동은 서로 부딪쳐 튕겨 나가지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 보강과 상쇄 -->
+<section class="slide soft" id="s-two" data-title="보강 간섭과 상쇄 간섭" data-part="① 중첩과 간섭">
+  <p class="kicker">① 중첩과 간섭 · 계속 이어지는 두 파동이 겹치면</p>
+  <h2>마루끼리 만나면 커지고, 마루와 골이 만나면 사라진다</h2>
+  <svg id="twSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="(가) 위상이 같은 두 파동을 더하면 진폭이 두 배인 파동, (나) 위상이 반대인 두 파동을 더하면 평평한 선"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">위상이 같게 만남 → 진폭이 커짐(큰 소리) → <b class="blank" data-n="3" data-step="1">보강 간섭</b></p>
+    <p class="cap" data-step="2">위상이 반대(180° 차이)로 만남 → 진폭이 작아짐(작은 소리) → <b class="blank" data-n="4" data-step="2">상쇄 간섭</b></p>
+  </div>
+  <aside class="script">
+    <p>이번에는 펄스 하나가 아니라 계속 이어지는 같은 진동수의 두 파동이 한 자리에서 겹친다고 합시다.</p>
+    <p data-at="1">빈칸 3번, 보강 간섭. 마루와 마루, 골과 골이 함께 오면 더해서 진폭이 두 배가 됩니다. 소리라면 크게 들립니다.</p>
+    <p data-at="2">빈칸 4번, 상쇄 간섭. 한쪽 마루가 올 때 다른 쪽 골이 오면 더해서 0이 됩니다. 진폭이 같으면 소리가 거의 들리지 않습니다. 두 소리가 만난다고 항상 커지는 것이 아닙니다.</p>
+  </aside>
+</section>
+
+<!-- 6 두 스피커 -->
+<section class="slide" id="s-map" data-title="두 스피커 앞 지도" data-part="① 중첩과 간섭">
+  <p class="kicker">① 중첩과 간섭 · 같은 소리를 내는 두 스피커 앞</p>
+  <h2>자리에 따라 크게, 작게가 번갈아 나타난다</h2>
+  <svg id="mpSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="두 스피커에서 퍼지는 파면. 가운데 선과 그 양옆 선을 따라 보강 간섭, 그 사이 선을 따라 상쇄 간섭이 일어난다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">초록: 보강(마루+마루) · 빨강: 상쇄(마루+골)</p>
+    <p class="cap" data-step="2">위치에 따라 소리가 세지고 약해지는 현상 → 음파의 <b class="blank" data-n="5" data-step="2">간섭</b></p>
+  </div>
+  <aside class="script">
+    <p>두 스피커가 같은 진동수, 같은 위상의 소리를 냅니다. 실선 원은 파면의 마루입니다.</p>
+    <p data-at="1">원과 원이 만나는 점을 이은 초록 선 위에서는 늘 마루끼리, 골끼리 만나 보강됩니다. 그 사이 빨간 선 위에서는 마루와 골이 만나 상쇄됩니다.</p>
+    <p data-at="2">빈칸 5번, 간섭. 스피커 앞을 옆으로 천천히 걸으면 크게, 작게, 크게가 번갈아 들립니다. 두 파동이 겹쳐 자리마다 세기가 달라지는 이 현상이 간섭입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 경로차 -->
+<section class="slide soft" id="s-path" data-title="경로차" data-part="② 경로차와 조건">
+  <p class="kicker">② 경로차와 조건 · 무엇이 자리를 가를까</p>
+  <h2>두 스피커까지의 거리 차이가 답이다</h2>
+  <svg id="ptSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="스피커 S1, S2에서 점 P까지의 거리 S1P와 S2P. 두 거리의 차가 경로차. 가운데 점 O는 두 거리가 같다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">두 음원에서 한 점까지 거리의 차 |S<sub>1</sub>P − S<sub>2</sub>P| → <b class="blank" data-n="6" data-step="1">경로차</b></p>
+    <p class="cap" data-step="2">가운데 O: 경로차 0 → 같은 위상 → 보강</p>
+  </div>
+  <aside class="script">
+    <p>두 스피커가 같은 순간 마루를 내보냅니다. 점 P까지 오는 길이가 다르면 늦게 도착하는 쪽이 생깁니다.</p>
+    <p data-at="1">빈칸 6번, 경로차. 두 거리의 차입니다. 먼 쪽 소리는 그 차이만큼 더 가야 하니 위상이 그만큼 밀려 도착합니다.</p>
+    <p data-at="2">가운데 O는 두 거리가 같아 마루와 마루가 동시에 도착합니다. 그래서 가운데 줄은 언제나 보강입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 조건 -->
+<section class="slide" id="s-rule" data-title="보강·상쇄 조건" data-part="② 경로차와 조건">
+  <p class="kicker">② 경로차와 조건 · 반파장으로 재면</p>
+  <h2>경로차가 반파장의 짝수 배면 보강, 홀수 배면 상쇄</h2>
+  <svg id="ruSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="경로차를 0, λ/2, λ, 3λ/2, 2λ, 5λ/2로 늘어놓으면 반파장의 짝수 배는 보강, 홀수 배는 상쇄"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">경로차 = (λ/2) × <b class="blank" data-n="7" data-step="1">짝수</b> (0, 2, 4…) → 보강 간섭</p>
+    <p class="cap" data-step="2">경로차 = (λ/2) × <b class="blank" data-n="8" data-step="2">홀수</b> (1, 3, 5…) → 상쇄 간섭</p>
+  </div>
+  <aside class="script">
+    <p>경로차를 반파장 단위로 재어 봅니다. 반파장만큼 늦으면 마루 자리에 골이 오고, 한 파장만큼 늦으면 다시 마루 자리에 마루가 옵니다.</p>
+    <p data-at="1">빈칸 7번, 짝수. 0, λ, 2λ처럼 반파장의 짝수 배, 곧 파장의 정수 배이면 같은 위상으로 만나 보강입니다.</p>
+    <p data-at="2">빈칸 8번, 홀수. λ/2, 3λ/2처럼 반파장의 홀수 배이면 위상이 180° 어긋나 상쇄입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 숫자로 -->
+<section class="slide soft" id="s-calc" data-title="숫자로 확인" data-part="② 경로차와 조건">
+  <p class="kicker">② 경로차와 조건 · 숫자로 확인</p>
+  <h2>680 Hz 소리를 내는 두 스피커 앞의 두 점</h2>
+  <p class="cap" data-step="1">소리의 속력 340 m/s → λ = 340 ÷ 680 = 0.5 m, 반파장 0.25 m</p>
+  <table class="dtab" style="margin-top:22px">
+    <tr><th>점</th><th>S<sub>1</sub>까지</th><th>S<sub>2</sub>까지</th><th>경로차</th><th>반파장의 몇 배</th><th>간섭</th></tr>
+    <tr data-step="2"><td>P</td><td>3.0 m</td><td>3.5 m</td><td>0.5 m</td><td>0.5 ÷ 0.25 = <b class="blank" data-n="9" data-step="2">2</b> (짝수)</td><td>보강</td></tr>
+    <tr data-step="3"><td>Q</td><td>3.0 m</td><td>3.25 m</td><td>0.25 m</td><td>0.25 ÷ 0.25 = 1 (홀수)</td><td><b class="blank" data-n="10" data-step="3">상쇄</b></td></tr>
+  </table>
+  <aside class="script">
+    <p>두 스피커가 같은 위상으로 680 Hz 소리를 냅니다. 지난 시간처럼 파장은 0.5 m, 반파장은 0.25 m입니다.</p>
+    <p data-at="1">반파장을 먼저 구해 두면 판단이 빠릅니다.</p>
+    <p data-at="2">빈칸 9번, 2. P는 경로차 0.5 m가 반파장의 2배, 짝수이므로 보강입니다. 크게 들립니다.</p>
+    <p data-at="3">빈칸 10번, 상쇄. Q는 경로차 0.25 m가 반파장의 1배, 홀수이므로 상쇄입니다. 25 cm만 옆으로 가도 소리가 크게 달라질 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 소음 제거 -->
+<section class="slide" id="s-anc" data-title="소음 제거 이어폰" data-part="③ 간섭의 활용">
+  <p class="kicker">③ 간섭의 활용 · 소음 제거 헤드폰</p>
+  <h2>소음을 듣고, 뒤집은 소리를 더한다</h2>
+  <svg id="anSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="헤드폰의 마이크가 소음을 감지하고, 회로가 반대 위상의 소리를 만들어 더하면 합이 0에 가까워진다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">덮개 안팎의 <b class="blank" data-n="11" data-step="1">마이크</b>가 소음을 감지</p>
+    <p class="cap" data-step="2">소음과 <b class="blank" data-n="12" data-step="2">반대 위상</b>의 소리를 더해 상쇄 → 음악만 남는다</p>
+  </div>
+  <aside class="script">
+    <p>헤드폰 바깥에서 소음이 들어옵니다.</p>
+    <p data-at="1">빈칸 11번, 마이크. 작은 마이크가 소음의 파형을 실시간으로 받아 적습니다.</p>
+    <p data-at="2">빈칸 12번, 반대 위상. 회로가 그 파형을 위아래로 뒤집은 소리를 만들어 스피커로 함께 틉니다. 소음의 마루에 골이 더해지니 상쇄 간섭이 일어나 소음이 사라지고 음악만 남습니다. 도입의 답은 ㉡이었어요. 일정하게 반복되는 낮은 소리일수록 잘 지워집니다.</p>
+  </aside>
+</section>
+
+<!-- 11 여러 활용 -->
+<section class="slide soft" id="s-use" data-title="에너지와 여러 활용" data-part="③ 간섭의 활용">
+  <p class="kicker">③ 간섭의 활용 · 줄이기도, 키우기도</p>
+  <h2>간섭으로 소리를 줄이기도 하고 모으기도 한다</h2>
+  <div class="cols c3" style="gap:28px">
+    <div class="card ucard" data-step="1"><h3>사라진 에너지는?</h3><p>상쇄 자리에서 줄어든 에너지는 보강 자리로 옮겨 간다 → 전체 에너지는 <b class="blank" data-n="13" data-step="1">보존</b>된다</p></div>
+    <div class="card ucard" data-step="2"><h3>자동차·공연장</h3><p>소음기: 배기가스가 지나는 두 통로의 길이 차를 반파장의 홀수 배로 → 배기 소음 상쇄 · 공연장: 객석에 소리가 약해지는 자리가 없게 설계</p></div>
+    <div class="card ucard" data-step="3"><h3>체외 충격파 쇄석기</h3><p>여러 갈래의 충격파를 몸속 결석 한 점에 모아 <b class="blank" data-n="14" data-step="3">보강</b> 간섭으로 세기를 키워 결석을 깬다</p></div>
+  </div>
+  <aside class="script">
+    <p>간섭은 소리를 줄이는 데에도, 키우는 데에도 씁니다.</p>
+    <p data-at="1">빈칸 13번, 보존. 상쇄된 자리에서 에너지가 없어진 것이 아닙니다. 두 스피커 앞을 다 합하면 보강 자리가 더 세져서 전체 에너지는 그대로입니다. 소음 제거 헤드폰도 귀 안의 한 자리에서 소음을 상쇄시키는 것입니다.</p>
+    <p data-at="2">자동차 소음기 안에서는 배기음을 두 길로 나눠 다시 합칩니다. 길이 차가 반파장의 홀수 배이면 그 진동수의 소음이 상쇄됩니다. 공연장 설계에서도 반사음이 겹쳐 소리가 약해지는 자리를 피합니다.</p>
+    <p data-at="3">빈칸 14번, 보강. 병원의 결석 치료 장치는 충격파를 한 점에 모아 같은 위상으로 겹치게 해서 몸을 가르지 않고 결석만 부숩니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 상쇄된 에너지" data-part="③ 간섭의 활용">
+  <p class="kicker">확인</p>
+  <h2>상쇄 간섭으로 조용한 자리에서 음파의 에너지는?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 두 소리가 서로 지워 에너지가 사라졌다</div>
+      <div class="opt right" data-step="1">㉡ 보강 자리로 옮겨 가 전체 에너지는 보존된다</div>
+      <div class="opt wrong" data-step="1">㉢ 두 스피커로 되돌아가 다시 쓰인다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. 간섭은 에너지를 없애지 않고 자리별로 다시 나눌 뿐입니다. 조용한 자리 옆에는 반드시 더 큰 소리가 나는 자리가 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>같은 위상이면 보강, 반대 위상이면 상쇄</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>중첩</b>: 두 파동이 만나면 변위가 더해지고, 지난 뒤에는 원래 모양 그대로</li>
+    <li data-k="2" data-step="2"><b>보강 간섭</b>(같은 위상, 큰 소리) · <b>상쇄 간섭</b>(반대 위상, 작은 소리) · 에너지는 보존</li>
+    <li data-k="3" data-step="3"><b>경로차</b>가 반파장의 짝수 배 → 보강, 홀수 배 → 상쇄</li>
+    <li data-k="4" data-step="4"><b>소음 제거</b>: 마이크로 소음을 듣고 반대 위상의 소리로 상쇄 · 소음기, 쇄석기</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 같은 위상으로 파장 0.5 m인 소리를 내는 두 스피커에서 경로차가 0.75 m인 점에서는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 보강 간섭</div>
+        <div class="opt right" data-step="1">㉡ 상쇄 간섭</div>
+        <div class="opt wrong" data-step="1">㉢ 간섭이 없다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 소음 제거 헤드폰이 소음을 줄이는 데 이용하는 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 보강 간섭</div>
+        <div class="opt right" data-step="2">㉡ 상쇄 간섭</div>
+        <div class="opt wrong" data-step="2">㉢ 소리의 반사</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 반파장 0.25 m의 3배, 홀수 배이므로 상쇄입니다. 파장 0.5 m와 비교해 ‘정수 배가 아니니 상쇄’라고 해도 됩니다.</p>
+    <p data-at="2">2번은 ㉡. 반대 위상의 소리를 더해 상쇄시킵니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>두 스피커 앞을 걸어 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>크게, 작게 자리 찾기</h3><p>두 스피커를 약 1 m 떨어뜨려 놓고 소리 발생기 앱으로 같은 진동수의 소리를 내세요. 가운데에서 1 m쯤 떨어져 한쪽 귀를 막고 옆으로 천천히 걸으며 소리가 작아지는 자리를 표시해 보세요. 생각해 볼 질문: 진동수를 높이면 그 간격은?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 05 정상파</h3><p>줄의 양 끝에서 반사된 파동이 서로 간섭하면 제자리에 멈춰 선 듯한 파동이 생깁니다. 기타 줄과 관악기가 내는 소리의 비밀입니다.</p></div>
+  </div>
+  <aside class="script"><p>진동수를 높이면 파장이 짧아지므로 작게 들리는 자리 사이 간격이 좁아집니다. 교실 벽의 반사음이 섞여 완전히 조용해지지는 않는다는 점도 미리 알려 줍니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function P(d, col, w, extra) { return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 4) + "' fill='none'" + (extra || "") + "/>"; }
+  function sine(x0, len, y, A, lam, ph) { var d = ""; for (var x = 0; x <= len; x += 4) d += (x ? " L" : "M") + (x0 + x) + " " + (y - A * Math.sin(2 * Math.PI * x / lam + (ph || 0))).toFixed(1); return d; }
+  function pulse(c, y, amp, sg, x1, x2) { var d = ""; for (var x = x1; x <= x2; x += 4) d += (x === x1 ? "M" : " L") + x + " " + (y - amp * Math.exp(-Math.pow((x - c) / sg, 2))).toFixed(1); return d; }
+  function spk(x, y, rot) { return "<g transform='translate(" + x + " " + y + ") rotate(" + (rot || 0) + ")'><rect x='-18' y='-26' width='22' height='52' rx='4' fill='#495057'/><path d='M4 -16 L30 -34 V34 L4 16 Z' fill='#868e96'/></g>"; }
+
+  /* 표지: 두 음원의 반원 파면 */
+  (function () {
+    var h = "";
+    [650, 950].forEach(function (cx, k) { for (var r = 60; r <= 300; r += 60) h += P("M" + (cx - r) + " 330 A" + r + " " + r + " 0 0 1 " + (cx + r) + " 330", k ? "#ffd43b" : "#74c0fc", 3); h += "<circle cx='" + cx + "' cy='330' r='10' fill='#fff'/>"; });
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 펄스의 중첩 */
+  (function () {
+    var h = "<defs>" + mk("sp-b", "#1c7ed6") + mk("sp-o", "#e8590c") + "</defs>";
+    function base(y) { return L(180, y, 1360, y, "#adb5bd", 3); }
+    h += T(40, 106, "(가) 만나기 전", 21, "#343a40") + base(110) + P(pulse(450, 110, 60, 45, 330, 570), "#1c7ed6", 5) + P(pulse(1090, 110, 60, 45, 970, 1210), "#e8590c", 5);
+    h += L(520, 40, 620, 40, "#1c7ed6", 4, " marker-end='url(#sp-b)'") + L(1020, 40, 920, 40, "#e8590c", 4, " marker-end='url(#sp-o)'");
+    h += "<g data-step='1'>" + T(40, 256, "(나) 겹칠 때", 21, "#343a40") + base(260) + P(pulse(770, 260, 60, 45, 650, 890), "#868e96", 3, " stroke-dasharray='8 6'") + P(pulse(770, 260, 120, 45, 640, 900), "#7048e8", 6) + T(860, 160, "합성파: 높이 2배", 21, "#7048e8") + "</g>";
+    h += "<g data-step='2'>" + T(40, 376, "(다) 지난 뒤", 21, "#343a40") + base(380) + P(pulse(1090, 380, 60, 45, 970, 1210), "#1c7ed6", 5) + P(pulse(450, 380, 60, 45, 330, 570), "#e8590c", 5);
+    h += L(1160, 350, 1260, 350, "#1c7ed6", 4, " marker-end='url(#sp-b)'") + L(380, 350, 280, 350, "#e8590c", 4, " marker-end='url(#sp-o)'") + "</g>";
+    $("spSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 같은 위상 · 반대 위상 */
+  (function () {
+    var h = "", lam = 180, A = 30, len = 540;
+    function col(x0, ph, tag, step) {
+      var g = "<g data-step='" + step + "'>" + T(x0 + len / 2, 26, tag, 21, "#343a40", "middle");
+      g += P(sine(x0, len, 75, A, lam, 0), "#1c7ed6", 4) + T(x0 - 20, 84, "+", 30, "#495057", "end");
+      g += P(sine(x0, len, 160, A, lam, ph), "#e8590c", 4);
+      g += T(x0 - 20, 270, "=", 30, "#495057", "end");
+      g += P(ph ? "M" + x0 + " 260 H" + (x0 + len) : sine(x0, len, 260, 2 * A, lam, 0), "#7048e8", 6);
+      g += T(x0 + len / 2, 345, ph ? "진폭 0 → 소리가 사라짐" : "진폭 2배 → 큰 소리", 21, "#7048e8", "middle") + "</g>";
+      return g;
+    }
+    h += L(700, 20, 700, 350, "#dee2e6", 2);
+    h += col(100, 0, "(가) 위상이 같을 때", 1) + col(800, Math.PI, "(나) 위상이 반대일 때", 2);
+    $("twSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 두 스피커 앞 간섭 지도 */
+  (function () {
+    var s1 = 560, s2 = 840, sy = 40, lam = 100, h = "", r, x, y;
+    for (r = lam; r <= 460; r += lam) { h += P("M" + (s1 - r) + " " + sy + " A" + r + " " + r + " 0 0 0 " + (s1 + r) + " " + sy, "#74c0fc", 2.5); h += P("M" + (s2 - r) + " " + sy + " A" + r + " " + r + " 0 0 0 " + (s2 + r) + " " + sy, "#ffa8a8", 2.5); }
+    function line(D) {
+      var d = "", pts = [];
+      for (y = 70; y <= 400; y += 10) {
+        var lo = 700, hi = 2600;
+        for (var i = 0; i < 40; i++) { var m = (lo + hi) / 2, f = Math.hypot(m - s1, y - sy) - Math.hypot(m - s2, y - sy) - D; if (f > 0) hi = m; else lo = m; }
+        pts.push([(lo + hi) / 2, y]);
+      }
+      var a = "", b = "";
+      pts.forEach(function (p, k) { a += (k ? " L" : "M") + p[0].toFixed(1) + " " + p[1]; b += (k ? " L" : "M") + (1400 - p[0]).toFixed(1) + " " + p[1]; });
+      return D === 0 ? [a] : [a, b];
+    }
+    var g1 = "<g data-step='1'>", g2 = "<g data-step='1'>";
+    [0, 100].forEach(function (D) { line(D).forEach(function (d) { g1 += P(d, "#2f9e44", 5); }); });
+    [50, 150].forEach(function (D) { line(D).forEach(function (d) { g2 += P(d, "#e03131", 4, " stroke-dasharray='12 8'"); }); });
+    h += g1 + "</g>" + g2 + "</g>";
+    h += spk(s1, sy - 4, 90) + spk(s2, sy - 4, 90) + T(s1 - 50, 34, "S₁", 22, "#1864ab", "end") + T(s2 + 50, 34, "S₂", 22, "#c92a2a");
+    h += "<g data-step='1'>" + T(712, 412, "보강", 19, "#2f9e44") + "</g>";
+    $("mpSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 경로차 */
+  (function () {
+    var h = "", S1 = [140, 70], S2 = [140, 290], Pp = [1000, 110], O = [1250, 180];
+    h += spk(S1[0], S1[1], 0) + spk(S2[0], S2[1], 0) + T(S1[0] - 30, S1[1] + 8, "S₁", 22, "#1864ab", "end") + T(S2[0] - 30, S2[1] + 8, "S₂", 22, "#c92a2a", "end");
+    h += L(140, 180, 1300, 180, "#ced4da", 2, " stroke-dasharray='8 8'");
+    h += "<circle cx='" + Pp[0] + "' cy='" + Pp[1] + "' r='10' fill='#7048e8'/>" + T(Pp[0] + 18, Pp[1] - 10, "P", 24, "#7048e8");
+    h += L(S1[0] + 34, S1[1], Pp[0], Pp[1], "#1c7ed6", 4) + L(S2[0] + 34, S2[1], Pp[0], Pp[1], "#e03131", 4);
+    h += T(560, 76, "S₁P", 22, "#1c7ed6", "middle") + T(300, 236, "S₂P (더 멀다)", 22, "#e03131", "end");
+    h += "<g data-step='1'>" + T(1040, 60, "경로차 = S₂P − S₁P", 22, "#7048e8") + "</g>";
+    h += "<g data-step='2'><circle cx='" + O[0] + "' cy='" + O[1] + "' r='10' fill='#2f9e44'/>" + T(O[0], O[1] + 40, "O: 경로차 0", 21, "#2f9e44", "middle") + L(S1[0] + 34, S1[1], O[0], O[1], "#2f9e44", 2, " stroke-dasharray='6 6'") + L(S2[0] + 34, S2[1], O[0], O[1], "#2f9e44", 2, " stroke-dasharray='6 6'") + "</g>";
+    $("ptSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 경로차 수직선 */
+  (function () {
+    var h = "<defs>" + mk("ru-a", "#495057") + "</defs>", x0 = 140, s = 220, lab = ["0", "λ/2", "λ", "3λ/2", "2λ", "5λ/2"];
+    h += L(x0 - 20, 130, x0 + 5 * s + 80, 130, "#495057", 3, " marker-end='url(#ru-a)'") + T(x0 + 5 * s + 90, 138, "경로차", 21, "#495057");
+    lab.forEach(function (t, i) {
+      var x = x0 + i * s, ev = i % 2 === 0;
+      h += L(x, 118, x, 142, "#495057", 3) + T(x, 100, t, 24, "#343a40", "middle") + T(x, 180, "반파장 × " + i, 20, "#868e96", "middle");
+      h += "<g data-step='" + (ev ? 1 : 2) + "'><circle cx='" + x + "' cy='130' r='14' fill='" + (ev ? "#2f9e44" : "#e03131") + "'/>" + T(x, 230, ev ? "보강" : "상쇄", 24, ev ? "#2f9e44" : "#e03131", "middle") + T(x, 262, ev ? "큰 소리" : "작은 소리", 20, ev ? "#2f9e44" : "#e03131", "middle") + "</g>";
+    });
+    $("ruSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 소음 제거 헤드폰 */
+  (function () {
+    var h = "", x0 = 520, len = 760, lam = 190, A = 34;
+    h += P("M90 220 V140 A110 110 0 0 1 310 140 V220", "#495057", 10);
+    h += "<rect x='62' y='190' width='60' height='100' rx='16' fill='#868e96'/><rect x='278' y='190' width='60' height='100' rx='16' fill='#868e96'/>";
+    h += "<g data-step='1'><circle cx='350' cy='212' r='12' fill='#e8590c'/>" + T(372, 206, "마이크", 20, "#e8590c") + T(372, 236, "→ 회로", 20, "#e8590c") + "</g>";
+    h += T(x0 - 30, 64, "소음", 21, "#495057", "end") + P(sine(x0, len, 55, A, lam, 0), "#868e96", 4);
+    h += "<g data-step='2'>" + T(x0 - 30, 164, "+ 반대 위상", 21, "#1c7ed6", "end") + P(sine(x0, len, 155, A, lam, Math.PI), "#1c7ed6", 4);
+    h += T(x0 - 30, 274, "= 합", 21, "#7048e8", "end") + P("M" + x0 + " 265 H" + (x0 + len), "#7048e8", 6) + T(x0 + len / 2, 312, "소음이 상쇄되어 거의 0", 21, "#7048e8", "middle") + "</g>";
+    $("anSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

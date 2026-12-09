@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 열역학 제1법칙과 열기관 (역학과 에너지 Ⅱ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .eq { font-size: 50px; font-weight: 900; text-align: center; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="고열원에서 열을 받아 일을 하고 저열원으로 열을 버리는 열기관">
+      <defs><marker id="s1-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker></defs>
+      <g transform="translate(0,120)">
+        <rect x="600" y="220" width="400" height="50" rx="10" fill="#c92a2a"/>
+        <circle cx="800" cy="360" r="50" fill="none" stroke="#adb5bd" stroke-width="6"/>
+        <rect x="600" y="450" width="400" height="50" rx="10" fill="#1971c2"/>
+        <g stroke="#ffd43b" stroke-width="6" marker-end="url(#s1-ar)"><line x1="800" y1="272" x2="800" y2="304"/><line x1="800" y1="412" x2="800" y2="444"/><line x1="852" y1="360" x2="960" y2="360"/></g>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 에너지 흐름 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">역학과 에너지 · Ⅱ 열과 에너지 · 03</p>
+  <h1>열역학 제1법칙과 열기관</h1>
+  <p class="sub">받은 열은 어디로 가는가 — 내부 에너지, 일, 그리고 엔진</p>
+  <aside class="script">
+    <p>오늘은 열과 온도를 구분하고, 기체가 하는 일, 열역학 제1법칙, 여러 가지 열역학 과정, 그리고 열기관과 열효율을 배웁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="뜨거워지는 펌프" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>불로 데우지 않았는데 펌프가 뜨거워진다?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>자전거 타이어에 펌프로 바람을 빠르게 여러 번 넣으면 펌프 아래쪽이 뜨끈해진다.</p>
+      <p class="mt">펌프에 열을 가한 적이 없는데 왜 뜨거워질까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 손의 체온이 펌프로 전해져서</div>
+        <div class="opt">㉡ 공기를 누르는 일이 공기의 내부 에너지를 늘려서</div>
+        <div class="opt">㉢ 공기 분자가 눌려서 커지기 때문에</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>펌프질을 해 본 학생에게 경험을 묻고 하나를 고르게 합니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다. 오늘 중간에 답이 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>내부 에너지</b><span>물체 속 분자들이 가진 에너지의 합</span></div>
+    <div class="card"><b>열역학 제1법칙</b><span>Q = ΔU + W, 에너지 보존</span></div>
+    <div class="card"><b>열기관</b><span>열을 받아 일을 하는 장치</span></div>
+    <div class="card"><b>열효율</b><span>받은 열 중 일로 바뀐 비율</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 내부 에너지와 열 -->
+<section class="slide" id="s-heat" data-title="내부 에너지와 열" data-part="① 내부 에너지와 일">
+  <p class="kicker">① 내부 에너지와 열</p>
+  <h2>온도는 상태, 열은 이동하는 에너지</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="뜨거운 물체에서 차가운 물체로 열이 이동한다. 온도가 같아지면 이동이 멈춘다">
+      <defs><marker id="s4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <rect x="220" y="60" width="300" height="170" rx="16" fill="#ffe3e3" stroke="#e03131" stroke-width="5"/>
+      <text x="370" y="135" font-size="28" font-weight="900" fill="#c92a2a" text-anchor="middle">뜨거운 물체</text>
+      <text x="370" y="180" font-size="24" font-weight="800" fill="#c92a2a" text-anchor="middle">80 °C · 분자 운동 활발</text>
+      <rect x="880" y="60" width="300" height="170" rx="16" fill="#e7f5ff" stroke="#1971c2" stroke-width="5"/>
+      <text x="1030" y="135" font-size="28" font-weight="900" fill="#1864ab" text-anchor="middle">차가운 물체</text>
+      <text x="1030" y="180" font-size="24" font-weight="800" fill="#1864ab" text-anchor="middle">20 °C · 분자 운동 느림</text>
+      <g data-step="2"><line x1="540" y1="145" x2="855" y2="145" stroke="#e03131" stroke-width="8" marker-end="url(#s4-ar)"/>
+        <text x="700" y="125" font-size="26" font-weight="900" fill="#e03131" text-anchor="middle">열 Q</text>
+        <text x="700" y="185" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">온도가 같아지면 멈춤</text></g>
+      <text x="1400" y="290" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 온도 값은 예시</text>
+    </svg>
+  </div>
+  <p data-step="1">물체를 이루는 분자들의 운동 에너지와 퍼텐셜 에너지의 합 = <b class="blank" data-n="1" data-step="1">내부 에너지</b> (이상 기체는 절대 온도에 비례)</p>
+  <p data-step="2">온도 차이 때문에 이동하는 에너지 = <b class="blank" data-n="2" data-step="2">열</b> → 열과 온도는 같은 것이 아니다.</p>
+  <aside class="script">
+    <p>온도는 물체의 차고 뜨거운 정도, 즉 상태를 나타내는 값입니다.</p>
+    <p data-at="1">빈칸 1번, 내부 에너지. 분자들이 가진 에너지를 모두 더한 것이에요. 이상 기체는 분자 사이 힘이 없어서 분자 운동 에너지만 있고, 절대 온도에 비례합니다.</p>
+    <p data-at="2">빈칸 2번, 열. 열은 물체가 ‘가지고 있는’ 것이 아니라 온도 차 때문에 ‘옮겨 가는’ 에너지입니다. 열과 온도를 같은 것으로 쓰지 않게 해 주세요.</p>
+  </aside>
+</section>
+
+<!-- 5 기체가 하는 일 -->
+<section class="slide" id="s-work" data-title="기체가 하는 일" data-part="① 내부 에너지와 일">
+  <p class="kicker">① 기체가 하는 일</p>
+  <h2>기체가 피스톤을 밀어 올리면 일을 한 것</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="실린더 속 기체가 압력 P로 단면적 A인 피스톤을 Δx만큼 밀어 올린다. 압력-부피 그래프에서 V1부터 V2까지 그래프 아래 넓이가 기체가 한 일">
+      <defs><marker id="s5-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2b8a3e"/></marker><marker id="s5-dx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <g stroke="#495057" stroke-width="5" fill="none"><line x1="150" y1="40" x2="150" y2="310"/><line x1="390" y1="40" x2="390" y2="310"/><line x1="150" y1="310" x2="390" y2="310"/></g>
+      <rect x="153" y="200" width="234" height="16" fill="none" stroke="#868e96" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect x="153" y="120" width="234" height="16" fill="#868e96"/>
+      <g fill="#1971c2"><circle cx="190" cy="170" r="9"/><circle cx="300" cy="160" r="9"/><circle cx="240" cy="240" r="9"/><circle cx="350" cy="230" r="9"/><circle cx="200" cy="285" r="9"/><circle cx="320" cy="285" r="9"/></g>
+      <line x1="270" y1="116" x2="270" y2="58" stroke="#2b8a3e" stroke-width="6" marker-end="url(#s5-ar)"/>
+      <text x="285" y="80" font-size="22" font-weight="900" fill="#2b8a3e">F = PA</text>
+      <line x1="120" y1="206" x2="120" y2="132" stroke="#495057" stroke-width="3" marker-end="url(#s5-dx)"/>
+      <text x="108" y="175" font-size="22" font-weight="900" fill="#495057" text-anchor="end">Δx</text>
+      <text x="400" y="133" font-size="18" font-weight="800" fill="#495057">피스톤 단면적 A</text>
+      <g data-step="2">
+        <rect x="900" y="140" width="300" height="160" fill="#ffe066" opacity="0.6"/>
+        <g stroke="#495057" stroke-width="3"><line x1="800" y1="300" x2="1350" y2="300"/><line x1="800" y1="20" x2="800" y2="300"/></g>
+        <line x1="900" y1="140" x2="1200" y2="140" stroke="#e03131" stroke-width="6"/>
+        <g fill="#e03131"><circle cx="900" cy="140" r="7"/><circle cx="1200" cy="140" r="7"/></g>
+        <text x="1050" y="232" font-size="28" font-weight="900" fill="#161b28" text-anchor="middle">W = PΔV</text>
+        <text x="1350" y="326" font-size="20" font-weight="800" fill="#495057" text-anchor="end">부피 V</text><text x="812" y="28" font-size="20" font-weight="800" fill="#495057">압력 P</text>
+        <g font-size="20" fill="#495057" text-anchor="middle"><text x="900" y="324">V₁</text><text x="1200" y="324">V₂</text></g>
+      </g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 압력이 일정한 경우</text>
+    </svg>
+  </div>
+  <p data-step="1">기체가 한 일 W = FΔx = PAΔx = <b class="blank" data-n="3" data-step="1">PΔV</b> (팽창하면 W &gt; 0, 압축되면 W &lt; 0)</p>
+  <p data-step="2">압력-부피 그래프에서 그래프 아래의 <b class="blank" data-n="4" data-step="2">넓이</b> = 기체가 한 일</p>
+  <aside class="script">
+    <p>기체가 피스톤을 Δx만큼 밀어 올립니다. 기체가 미는 힘은 압력 곱하기 단면적이에요.</p>
+    <p data-at="1">빈칸 3번, PΔV. 단면적 곱하기 이동 거리가 부피 변화이니 일은 압력 곱하기 부피 변화입니다. 부피가 줄면 일이 음수, 즉 기체가 일을 받은 것이에요.</p>
+    <p data-at="2">빈칸 4번, 넓이. 압력이 변하는 경우에도 그래프 아래 넓이가 일입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 열역학 제1법칙 -->
+<section class="slide" id="s-first" data-title="열역학 제1법칙" data-part="② 열역학 제1법칙">
+  <p class="kicker">② 열역학 제1법칙</p>
+  <h2>받은 열 = 내부 에너지 증가 + 외부에 한 일</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="실린더 속 기체가 열 Q를 받아 일부는 내부 에너지 증가 ΔU가 되고 나머지는 피스톤을 밀어 외부에 일 W를 한다. 예: Q 100 J, W 40 J이면 ΔU 60 J">
+      <defs><marker id="s6-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker><marker id="s6-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2b8a3e"/></marker></defs>
+      <g stroke="#495057" stroke-width="5" fill="none"><line x1="580" y1="80" x2="580" y2="290"/><line x1="820" y1="80" x2="820" y2="290"/><line x1="580" y1="290" x2="820" y2="290"/></g>
+      <rect x="583" y="110" width="234" height="16" fill="#868e96"/>
+      <g fill="#1971c2"><circle cx="610" cy="150" r="9"/><circle cx="790" cy="155" r="9"/><circle cx="615" cy="265" r="9"/><circle cx="790" cy="262" r="9"/></g>
+      <text x="700" y="195" font-size="34" font-weight="900" fill="#7048e8" text-anchor="middle">ΔU</text>
+      <text x="700" y="232" font-size="20" font-weight="800" fill="#7048e8" text-anchor="middle">내부 에너지 증가</text>
+      <line x1="400" y1="220" x2="570" y2="220" stroke="#e03131" stroke-width="8" marker-end="url(#s6-q)"/>
+      <text x="480" y="200" font-size="24" font-weight="900" fill="#e03131" text-anchor="middle">열 Q (받음)</text>
+      <line x1="700" y1="106" x2="700" y2="36" stroke="#2b8a3e" stroke-width="8" marker-end="url(#s6-w)"/>
+      <text x="716" y="58" font-size="24" font-weight="900" fill="#2b8a3e">일 W (외부에)</text>
+      <g data-step="2" font-size="26" font-weight="800" fill="#161b28">
+        <text x="960" y="130">예) 열 Q = 100 J을 받고</text>
+        <text x="960" y="175">외부에 W = 40 J의 일을 하면</text>
+        <text x="960" y="220" fill="#c92a2a" font-weight="900">ΔU = 100 − 40 = 60 J 증가</text>
+      </g>
+      <text x="1400" y="322" font-size="18" fill="#5f6b80" text-anchor="end">⚠ W는 기체가 외부에 한 일 (팽창하면 +)</text>
+    </svg>
+  </div>
+  <p data-step="1">열역학 제1법칙: <b class="blank" data-n="5" data-step="1">Q = ΔU + W</b> &nbsp; (Q 받은 열, ΔU 내부 에너지 변화, W 기체가 한 일)</p>
+  <p data-step="2">열과 일이 오가도 에너지의 총량은 변하지 않는다 = 열이 관련된 <b class="blank" data-n="6" data-step="2">에너지 보존</b> 법칙</p>
+  <aside class="script">
+    <p>실린더 속 기체에 열을 주면 그 에너지는 두 곳으로 나뉩니다.</p>
+    <p data-at="1">빈칸 5번, Q = ΔU + W. 일부는 기체를 데워 내부 에너지를 늘리고, 나머지는 피스톤을 밀어 일을 합니다.</p>
+    <p data-at="2">빈칸 6번, 에너지 보존. 100 J을 받아 40 J 일을 했으면 내부 에너지는 60 J 늘어요. 에너지가 사라지거나 생기지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 여러 가지 과정 -->
+<section class="slide" id="s-proc" data-title="여러 가지 열역학 과정" data-part="② 열역학 제1법칙">
+  <p class="kicker">② 여러 가지 과정</p>
+  <h2>무엇을 일정하게 두느냐에 따라 식이 간단해진다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="압력-부피 그래프에서 점 A로부터 등적 과정은 수직선, 등압 과정은 수평선, 등온 과정은 완만한 곡선, 단열 과정은 더 가파른 곡선">
+      <defs><marker id="s7-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+      <g stroke="#495057" stroke-width="3"><line x1="300" y1="300" x2="1000" y2="300"/><line x1="300" y1="20" x2="300" y2="300"/></g>
+      <text x="1000" y="325" font-size="20" font-weight="800" fill="#495057" text-anchor="end">부피 V</text><text x="312" y="28" font-size="20" font-weight="800" fill="#495057">압력 P</text>
+      <line x1="500" y1="170" x2="500" y2="58" stroke="#1971c2" stroke-width="6" marker-end="url(#s7-ar)"/>
+      <text x="512" y="70" font-size="22" font-weight="900" fill="#1971c2">등적 (부피 일정)</text>
+      <line x1="500" y1="170" x2="840" y2="170" stroke="#e03131" stroke-width="6" marker-end="url(#s7-ar)"/>
+      <text x="852" y="177" font-size="22" font-weight="900" fill="#e03131">등압 (압력 일정)</text>
+      <polyline points="500,170 550,196 600,213 700,235 800,248" fill="none" stroke="#2b8a3e" stroke-width="6" marker-end="url(#s7-ar)"/>
+      <text x="812" y="240" font-size="22" font-weight="900" fill="#2b8a3e">등온 (온도 일정)</text>
+      <polyline points="500,170 550,210 600,234 700,259 800,272" fill="none" stroke="#f08c00" stroke-width="6" marker-end="url(#s7-ar)"/>
+      <text x="812" y="288" font-size="22" font-weight="900" fill="#c2410c">단열 (열 출입 없음)</text>
+      <circle cx="500" cy="170" r="9" fill="#161b28"/><text x="485" y="160" font-size="24" font-weight="900" fill="#161b28" text-anchor="end">A</text>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 기체의 양 일정 · 곡선 모양은 모형</text>
+    </svg>
+  </div>
+  <p data-step="1"><b class="blank" data-n="7" data-step="1">등적</b> 과정: 부피 일정 → W = 0 → Q = ΔU (받은 열이 모두 내부 에너지로)</p>
+  <p data-step="2">등압 과정: Q = ΔU + PΔV &nbsp;·&nbsp; <b class="blank" data-n="8" data-step="2">등온</b> 과정: 온도 일정 → ΔU = 0 → Q = W</p>
+  <aside class="script">
+    <p>같은 점 A에서 출발해도 무엇을 일정하게 두느냐에 따라 그래프가 달라집니다.</p>
+    <p data-at="1">빈칸 7번, 등적. 부피가 변하지 않으니 일이 0이고, 받은 열은 모두 온도를 올리는 데 쓰입니다.</p>
+    <p data-at="2">빈칸 8번, 등온. 온도가 일정하면 이상 기체의 내부 에너지가 그대로이니 받은 열만큼 일을 합니다. 단열 과정은 다음 장면에서 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 8 단열 과정 -->
+<section class="slide" id="s-adia" data-title="단열 과정" data-part="② 열역학 제1법칙">
+  <p class="kicker">② 단열 과정 · 첫 추리의 답</p>
+  <h2>열이 들어오지 않아도 온도는 변한다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="자전거 펌프의 손잡이를 빠르게 누르면 공기가 단열 압축되어 펌프 아래가 뜨거워진다. 위로 올라가는 공기 덩어리는 단열 팽창하여 차가워진다">
+      <defs><marker id="s8-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+      <rect x="250" y="60" width="120" height="210" fill="#fff4e6" stroke="#495057" stroke-width="5"/>
+      <line x1="310" y1="10" x2="310" y2="120" stroke="#868e96" stroke-width="12"/><rect x="250" y="4" width="120" height="14" rx="6" fill="#495057"/>
+      <rect x="253" y="120" width="114" height="14" fill="#868e96"/>
+      <rect x="253" y="200" width="114" height="68" fill="#ffc9c9"/>
+      <g fill="#e03131"><circle cx="280" cy="225" r="8"/><circle cx="320" cy="245" r="8"/><circle cx="345" cy="215" r="8"/><circle cx="295" cy="255" r="8"/></g>
+      <line x1="200" y1="30" x2="200" y2="110" stroke="#161b28" stroke-width="5" marker-end="url(#s8-ar)"/>
+      <text x="188" y="80" font-size="22" font-weight="900" fill="#161b28" text-anchor="end">빠르게 누름</text>
+      <text x="390" y="245" font-size="24" font-weight="900" fill="#c92a2a">뜨거워짐</text>
+      <text x="310" y="295" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">단열 압축</text>
+      <g data-step="2">
+        <circle cx="900" cy="240" r="28" fill="#ffe3e3" stroke="#e03131" stroke-width="3"/>
+        <circle cx="980" cy="150" r="40" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/>
+        <circle cx="1070" cy="70" r="52" fill="#e7f5ff" stroke="#1971c2" stroke-width="3"/>
+        <line x1="925" y1="215" x2="950" y2="185" stroke="#161b28" stroke-width="3" marker-end="url(#s8-ar)"/>
+        <line x1="1010" y1="122" x2="1030" y2="105" stroke="#161b28" stroke-width="3" marker-end="url(#s8-ar)"/>
+        <text x="1140" y="80" font-size="22" font-weight="900" fill="#1864ab">차가워짐</text>
+        <text x="950" y="290" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">상승하는 공기: 단열 팽창</text>
+      </g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">열의 출입이 없는 과정 = <b class="blank" data-n="9" data-step="1">단열</b> 과정: Q = 0 → ΔU = −W</p>
+  <p data-step="2">단열 압축: 외부에서 일을 받아 내부 에너지 증가 → 온도 <b class="blank" data-n="10" data-step="2">상승</b> &nbsp;·&nbsp; 단열 팽창: 외부에 일을 하며 온도 하강</p>
+  <p data-step="3"><b>첫 추리의 답 · ㉡</b> 펌프 속 공기가 빠르게 압축되며 받은 일이 내부 에너지가 되었다.</p>
+  <aside class="script">
+    <p>단열이라고 하면 온도가 변하지 않는다고 생각하기 쉽습니다. 그렇지 않아요.</p>
+    <p data-at="1">빈칸 9번, 단열. 열이 드나들지 않으니 Q가 0이고, 내부 에너지 변화는 일로만 결정됩니다.</p>
+    <p data-at="2">빈칸 10번, 상승. 눌러서 압축하면 W가 음수라 ΔU가 양수, 온도가 오릅니다. 반대로 위로 올라가는 공기는 팽창하며 식어 구름이 생기죠. 지난 01 시간과 이어집니다.</p>
+    <p data-at="3">첫 추리의 답은 ㉡. 마찰도 조금 있지만 주된 까닭은 압축할 때 받은 일입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 열기관 -->
+<section class="slide" id="s-engine" data-title="순환 과정과 열기관" data-part="③ 열기관과 열효율">
+  <p class="kicker">③ 열기관</p>
+  <h2>열을 받아 일을 하고, 남은 열을 버린다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="왼쪽: 처음 상태로 되돌아오는 순환 과정. 오른쪽: 고열원에서 열 Q1을 받아 일 W를 하고 저열원으로 열 Q2를 버리는 열기관">
+      <defs><marker id="s9-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker><marker id="s9-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker><marker id="s9-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2b8a3e"/></marker></defs>
+      <g data-step="1">
+        <path d="M120 90 L300 90 Q320 190 300 230 L120 230 Q100 160 120 90 Z" fill="#fff9db" stroke="#161b28" stroke-width="4"/>
+        <g stroke="#161b28" stroke-width="4" marker-end="url(#s9-ar)"><line x1="190" y1="90" x2="230" y2="90"/><line x1="230" y1="230" x2="190" y2="230"/></g>
+        <text x="210" y="60" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">순환 과정</text>
+        <text x="210" y="168" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">넓이 = 한 일</text>
+        <text x="210" y="275" font-size="22" font-weight="900" fill="#7048e8" text-anchor="middle">한 바퀴 → ΔU = 0</text>
+      </g>
+      <g data-step="2">
+        <rect x="500" y="10" width="500" height="50" rx="10" fill="#ffe3e3" stroke="#e03131" stroke-width="3"/>
+        <text x="750" y="44" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">고열원 (높은 온도)</text>
+        <circle cx="750" cy="165" r="50" fill="#e7f5ff" stroke="#1971c2" stroke-width="4"/>
+        <text x="750" y="173" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">열기관</text>
+        <rect x="500" y="270" width="500" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+        <text x="750" y="304" font-size="24" font-weight="900" fill="#1864ab" text-anchor="middle">저열원 (낮은 온도)</text>
+        <g stroke="#e03131" stroke-width="7" marker-end="url(#s9-q)"><line x1="750" y1="62" x2="750" y2="110"/><line x1="750" y1="218" x2="750" y2="264"/></g>
+        <text x="770" y="96" font-size="24" font-weight="900" fill="#e03131">Q₁</text><text x="770" y="250" font-size="24" font-weight="900" fill="#e03131">Q₂</text>
+        <line x1="802" y1="165" x2="980" y2="165" stroke="#2b8a3e" stroke-width="7" marker-end="url(#s9-w)"/>
+        <text x="992" y="173" font-size="24" font-weight="900" fill="#2b8a3e">일 W = Q₁ − Q₂</text>
+      </g>
+      <text x="1400" y="322" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 에너지 흐름 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">기체가 처음 상태로 되돌아오는 과정을 반복 = 순환 과정 → 한 바퀴 돌면 ΔU = 0</p>
+  <p data-step="2">고열원에서 열 Q₁을 받아 일 W를 하고 저열원으로 열 Q₂를 버리는 장치 = <b class="blank" data-n="11" data-step="2">열기관</b></p>
+  <aside class="script">
+    <p>엔진은 한 번 팽창하고 끝나는 것이 아니라 같은 동작을 계속 되풀이해야 합니다.</p>
+    <p data-at="1">처음 상태로 되돌아오니 온도도 처음과 같고, 한 바퀴 동안 내부 에너지 변화는 0입니다. 그래프로 둘러싸인 넓이가 한 바퀴 동안 한 일이에요.</p>
+    <p data-at="2">빈칸 11번, 열기관. ΔU가 0이니 제1법칙에 따라 받은 열 Q₁에서 버린 열 Q₂를 뺀 만큼이 일이 됩니다. 자동차 엔진, 화력 발전소의 터빈이 모두 열기관이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 열효율 -->
+<section class="slide" id="s-eff" data-title="열효율" data-part="③ 열기관과 열효율">
+  <p class="kicker">③ 열효율</p>
+  <h2>받은 열 중 얼마가 일이 되었나</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 250" aria-label="받은 열 Q1 500 J 막대가 일 W 150 J과 버린 열 Q2 350 J로 나뉜다">
+      <rect x="200" y="20" width="1000" height="70" rx="8" fill="#ffc9c9"/>
+      <text x="700" y="66" font-size="28" font-weight="900" fill="#c92a2a" text-anchor="middle">받은 열 Q₁ = 500 J</text>
+      <g data-step="1">
+        <g stroke="#868e96" stroke-width="2" stroke-dasharray="6 6"><line x1="200" y1="90" x2="200" y2="150"/><line x1="500" y1="90" x2="500" y2="150"/><line x1="1200" y1="90" x2="1200" y2="150"/></g>
+        <rect x="200" y="150" width="296" height="70" rx="8" fill="#b2f2bb"/>
+        <text x="348" y="196" font-size="26" font-weight="900" fill="#2b8a3e" text-anchor="middle">일 W = 150 J</text>
+        <rect x="504" y="150" width="696" height="70" rx="8" fill="#d0ebff"/>
+        <text x="852" y="196" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">버린 열 Q₂ = 350 J</text>
+      </g>
+      <text x="1400" y="245" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 막대 길이는 에너지에 비례</text>
+    </svg>
+  </div>
+  <p data-step="1">열효율 e = <b class="blank" data-n="12" data-step="1">W / Q₁</b> = 1 − Q₂ / Q₁</p>
+  <p data-step="2">예) e = 150 J / 500 J = 0.3 = <b class="blank" data-n="13" data-step="2">30</b> % &nbsp;·&nbsp; 버리는 열 Q₂가 0이 될 수 없어 열효율은 100 %가 될 수 없다.</p>
+  <aside class="script">
+    <p>고열원에서 500 J을 받아 저열원으로 350 J을 버린 열기관입니다.</p>
+    <p data-at="1">빈칸 12번, W / Q₁. 일은 500 − 350 = 150 J이에요. 받은 열에 대한 일의 비율이 열효율입니다.</p>
+    <p data-at="2">빈칸 13번, 30. 왜 Q₂를 0으로 만들 수 없는지는 다음 시간 열역학 제2법칙에서 다룹니다.</p>
+  </aside>
+</section>
+
+<!-- 11 열기관과 사회 -->
+<section class="slide soft" id="s-society" data-title="열기관과 사회" data-part="③ 열기관과 열효율">
+  <p class="kicker">③ 열기관이 바꾼 세상</p>
+  <h2>산업을 일으킨 힘, 그리고 그 그림자</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><h3>증기 기관</h3><p>물을 끓인 수증기로 피스톤을 움직인다. 18세기 후반 와트가 개량해 공장·기차·배를 움직이며 산업 혁명을 이끌었다.</p></div>
+    <div class="card" data-step="1"><h3>내연 기관</h3><p>실린더 안에서 연료를 직접 태워 피스톤을 민다. 가솔린·디젤 기관이 자동차와 비행기를 움직인다.</p></div>
+    <div class="card yel" data-step="2"><h3>그림자</h3><p>화석 연료를 태우며 이산화 탄소와 대기 오염 물질을 내보낸다. 열효율을 높이고 버리는 열을 줄이는 기술이 중요하다.</p></div>
+  </div>
+  <aside class="script">
+    <p>증기 기관은 연료를 바깥에서 태우는 외연 기관입니다.</p>
+    <p data-at="1">내연 기관은 실린더 안에서 연료를 태워요. 흡입, 압축, 폭발, 배기를 되풀이하는 순환 과정입니다.</p>
+    <p data-at="2">열기관 덕분에 산업이 발전했지만 화석 연료 사용으로 기후 변화와 대기 오염 문제가 생겼습니다. 효율 향상과 다른 에너지원이 함께 필요합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">열은 온도 차 때문에 이동하는 에너지이고, 기체가 팽창하며 하는 일은 W = PΔV(그래프 아래 넓이)이다.</li>
+    <li data-k="2">열역학 제1법칙: Q = ΔU + W. 등적은 W = 0, 등온은 ΔU = 0, 단열은 Q = 0.</li>
+    <li data-k="3">단열 압축하면 온도가 오르고, 단열 팽창하면 온도가 내려간다.</li>
+    <li data-k="4">열기관은 순환 과정으로 W = Q₁ − Q₂의 일을 하며, 열효율 e = W/Q₁ = 1 − Q₂/Q₁이다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 기체가 열 300 J을 받고 외부에 100 J의 일을 했다. 내부 에너지 변화는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">200 J 증가</div>
+        <div class="opt wrong" data-step="1">400 J 증가</div>
+        <div class="opt wrong" data-step="1">변하지 않는다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 고열원에서 1000 J을 받아 저열원으로 700 J을 버리는 열기관의 열효율은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">30 %</div>
+        <div class="opt wrong" data-step="2">70 %</div>
+        <div class="opt wrong" data-step="2">100 %</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 200 J 증가. ΔU = Q − W = 300 − 100입니다.</p>
+    <p data-at="2">2번은 30 %. 일은 1000 − 700 = 300 J, 300 ÷ 1000 = 0.3이에요. 70 %는 버린 열의 비율입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>스프레이 캔은 왜 차가워질까?</h3><p>스프레이를 오래 뿌리면 캔이 차가워집니다. 오늘 배운 단열 팽창과 열역학 제1법칙으로 설명해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 열역학 제2법칙</h3><p>열은 왜 저절로 뜨거운 곳에서 차가운 곳으로만 갈까요? 열효율이 100 %인 열기관은 왜 만들 수 없을까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>캔 속 기체가 빠르게 빠져나오며 팽창해 외부에 일을 하고, 열을 받을 틈이 없으니 내부 에너지가 줄어 온도가 내려갑니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

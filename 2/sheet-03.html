@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 열역학 제1법칙과 열기관 (역학과 에너지 Ⅱ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">역학과 에너지 · Ⅱ 열과 에너지 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 열역학 제1법칙과 열기관</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 내부 에너지와 일</h2>
+  <ul>
+    <li>물체를 이루는 분자들의 운동 에너지와 퍼텐셜 에너지의 합 = <b class="blank" data-n="1">내부 에너지</b> (이상 기체는 절대 온도에 비례)</li>
+    <li>온도 차이 때문에 이동하는 에너지 = <b class="blank" data-n="2">열</b> → 열과 온도는 같은 것이 아니다.</li>
+    <li>기체가 한 일 W = FΔx = PAΔx = <b class="blank" data-n="3">PΔV</b> (팽창하면 W &gt; 0, 압축되면 W &lt; 0)</li>
+    <li>압력-부피 그래프에서 그래프 아래의 <b class="blank" data-n="4">넓이</b> = 기체가 한 일</li>
+  </ul>
+
+  <h2>② 열역학 제1법칙</h2>
+  <ul>
+    <li>열역학 제1법칙: <b class="blank" data-n="5">Q = ΔU + W</b> (Q 받은 열, ΔU 내부 에너지 변화, W 기체가 한 일)</li>
+    <li>열과 일이 오가도 에너지의 총량은 변하지 않는다 = 열이 관련된 <b class="blank" data-n="6">에너지 보존</b> 법칙</li>
+    <li><b class="blank" data-n="7">등적</b> 과정: 부피 일정 → W = 0 → Q = ΔU</li>
+    <li>등압 과정: Q = ΔU + PΔV · <b class="blank" data-n="8">등온</b> 과정: 온도 일정 → ΔU = 0 → Q = W</li>
+    <li>열의 출입이 없는 과정 = <b class="blank" data-n="9">단열</b> 과정: Q = 0 → ΔU = −W</li>
+    <li>단열 압축 → 내부 에너지 증가 → 온도 <b class="blank" data-n="10">상승</b> (자전거 펌프) · 단열 팽창 → 온도 하강 (구름)</li>
+  </ul>
+  <table>
+    <tr><th>과정</th><th>일정한 것</th><th>제1법칙</th></tr>
+    <tr><td>등적</td><td>부피</td><td>Q = ΔU</td></tr>
+    <tr><td>등압</td><td>압력</td><td>Q = ΔU + PΔV</td></tr>
+    <tr><td>등온</td><td>온도</td><td>Q = W</td></tr>
+    <tr><td>단열</td><td>열 출입 없음</td><td>ΔU = −W</td></tr>
+  </table>
+
+  <h2>③ 열기관과 열효율</h2>
+  <ul>
+    <li>순환 과정: 처음 상태로 되돌아옴 → 한 바퀴 돌면 ΔU = 0</li>
+    <li>고열원에서 Q₁을 받아 일 W를 하고 저열원으로 Q₂를 버리는 장치 = <b class="blank" data-n="11">열기관</b> (W = Q₁ − Q₂)</li>
+    <li>열효율 e = <b class="blank" data-n="12">W / Q₁</b> = 1 − Q₂ / Q₁</li>
+    <li>Q₁ = 500 J, Q₂ = 350 J → W = 150 J, e = <b class="blank" data-n="13">30</b> % (Q₂는 0이 될 수 없어 100 %는 불가능)</li>
+    <li>증기 기관·내연 기관은 산업 발전을 이끌었지만 화석 연료 사용으로 환경 문제도 가져왔다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 기체가 열 300 J을 받고 외부에 100 J의 일을 했다. 내부 에너지 변화는? &nbsp; 200 J 증가 · 400 J 증가 · 변하지 않는다 <span class="ans">→ 200 J 증가</span></p>
+    <p>2. 고열원에서 1000 J을 받아 저열원으로 700 J을 버리는 열기관의 열효율은? &nbsp; 30 % · 70 % · 100 % <span class="ans">→ 30 %</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>자전거 펌프를 빠르게 누르면 펌프가 뜨거워지는 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 열역학 제1법칙과 열기관</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
