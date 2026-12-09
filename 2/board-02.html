@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 이상 기체 법칙 (역학과 에너지 Ⅱ 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .eq { font-size: 50px; font-weight: 900; text-align: center; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="피스톤 속 기체 분자들과 압력-부피 반비례 곡선">
+      <g transform="translate(0,120)">
+        <rect x="480" y="260" width="200" height="240" fill="none" stroke="#adb5bd" stroke-width="6"/>
+        <rect x="486" y="300" width="188" height="18" fill="#868e96"/><rect x="570" y="230" width="20" height="70" fill="#868e96"/>
+        <g fill="#74c0fc"><circle cx="520" cy="360" r="9"/><circle cx="600" cy="390" r="9"/><circle cx="640" cy="350" r="9"/><circle cx="540" cy="450" r="9"/><circle cx="620" cy="470" r="9"/><circle cx="580" cy="430" r="9"/></g>
+        <line x1="900" y1="500" x2="1200" y2="500" stroke="#adb5bd" stroke-width="4"/><line x1="900" y1="260" x2="900" y2="500" stroke="#adb5bd" stroke-width="4"/>
+        <path d="M930 270 Q960 420 1190 470" fill="none" stroke="#ffd43b" stroke-width="6"/>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 분자 크기와 수는 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">역학과 에너지 · Ⅱ 열과 에너지 · 02</p>
+  <h1>이상 기체 법칙</h1>
+  <p class="sub">눌러도, 데워도 — 기체의 압력·부피·온도가 함께 움직이는 규칙</p>
+  <aside class="script">
+    <p>오늘은 기체의 압력이 무엇인지 분자 운동으로 이해하고, 보일 법칙과 샤를 법칙, 절대 온도, 이상 기체 상태 방정식을 배웁니다. 마지막으로 상태 변화 때 온도가 일정한 까닭도 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="온도를 두 배로" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>27 °C를 54 °C로, 온도가 두 배면 부피도 두 배?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>압력이 일정한 상태에서 27 °C일 때 부피가 300 mL인 기체가 있다.</p>
+      <p class="mt">이 기체를 54 °C로 데우면 부피는 얼마가 될까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 온도가 2배이니 600 mL</div>
+        <div class="opt">㉡ 조금만 늘어 약 330 mL</div>
+        <div class="opt">㉢ 기체 분자 수가 같으니 300 mL 그대로</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>27에서 54는 숫자로는 2배죠. 하나를 고르게 합니다. ㉠이 많이 나올 거예요.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>압력</b><span>단위 면적에 작용하는 힘</span></div>
+    <div class="card"><b>보일 법칙</b><span>온도 일정: 압력과 부피는 반비례</span></div>
+    <div class="card"><b>샤를 법칙</b><span>압력 일정: 부피는 절대 온도에 비례</span></div>
+    <div class="card"><b>절대 온도</b><span>섭씨온도 + 273, 단위 K</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 기체의 압력 -->
+<section class="slide" id="s-press" data-title="기체의 압력" data-part="① 압력과 보일 법칙">
+  <p class="kicker">① 기체의 압력</p>
+  <h2>수많은 분자가 벽을 두드린다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="상자 속 기체 분자들이 제멋대로 움직이며 벽에 부딪혀 벽을 바깥쪽으로 민다">
+      <defs><marker id="s4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker><marker id="s4-fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <rect x="400" y="30" width="460" height="250" fill="#f8f9fa" stroke="#495057" stroke-width="6"/>
+      <g fill="#1971c2"><circle cx="470" cy="90" r="11"/><circle cx="600" cy="70" r="11"/><circle cx="760" cy="110" r="11"/><circle cx="520" cy="190" r="11"/><circle cx="660" cy="170" r="11"/><circle cx="800" cy="220" r="11"/><circle cx="460" cy="250" r="11"/><circle cx="700" cy="250" r="11"/><circle cx="835" cy="70" r="11"/></g>
+      <g stroke="#1971c2" stroke-width="3" marker-end="url(#s4-ar)"><line x1="470" y1="90" x2="430" y2="60"/><line x1="600" y1="70" x2="640" y2="45"/><line x1="760" y1="110" x2="820" y2="140"/><line x1="520" y1="190" x2="480" y2="225"/><line x1="660" y1="170" x2="700" y2="130"/><line x1="800" y1="220" x2="845" y2="240"/><line x1="460" y1="250" x2="420" y2="262"/><line x1="700" y1="250" x2="660" y2="268"/></g>
+      <g data-step="1" stroke="#e03131" stroke-width="6" marker-end="url(#s4-fr)"><line x1="866" y1="70" x2="930" y2="70"/><line x1="866" y1="240" x2="930" y2="240"/><line x1="394" y1="262" x2="330" y2="262"/><line x1="394" y1="60" x2="330" y2="60"/></g>
+      <text data-step="1" x="960" y="160" font-size="26" font-weight="900" fill="#e03131">벽을 미는 힘</text>
+      <text x="1400" y="292" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 분자 크기·수·속도는 모형 (실제로는 셀 수 없이 많다)</text>
+    </svg>
+  </div>
+  <p data-step="1">기체 분자들이 용기 벽에 <b class="blank" data-n="1" data-step="1">충돌</b>하며 벽에 힘을 가한다.</p>
+  <p data-step="2">단위 면적에 작용하는 힘 = <b class="blank" data-n="2" data-step="2">압력</b> &nbsp; (P = F / A, 단위 Pa = N/m²)</p>
+  <aside class="script">
+    <p>상자 속 기체 분자들은 모든 방향으로 빠르게 움직입니다.</p>
+    <p data-at="1">빈칸 1번, 충돌. 분자 하나하나가 벽에 부딪혀 벽을 밀어요.</p>
+    <p data-at="2">빈칸 2번, 압력. 같은 넓이에 더 자주, 더 세게 부딪힐수록 압력이 커집니다. 이 그림 하나로 오늘의 법칙을 모두 설명할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 5 보일 법칙 -->
+<section class="slide" id="s-boyle" data-title="보일 법칙" data-part="① 압력과 보일 법칙">
+  <p class="kicker">① 보일 법칙</p>
+  <h2>온도가 일정할 때, 부피를 반으로 줄이면</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 340" aria-label="같은 수의 분자가 든 피스톤. 부피를 절반으로 줄이면 압력이 2배. 오른쪽 그래프: 압력과 부피의 반비례 곡선, 곱 PV는 4로 일정">
+      <rect x="80" y="80" width="180" height="220" fill="none" stroke="#495057" stroke-width="5"/><rect x="83" y="110" width="174" height="14" fill="#868e96"/><rect x="160" y="40" width="20" height="70" fill="#868e96"/>
+      <g fill="#1971c2"><circle cx="115" cy="160" r="9"/><circle cx="200" cy="150" r="9"/><circle cx="150" cy="200" r="9"/><circle cx="230" cy="210" r="9"/><circle cx="110" cy="260" r="9"/><circle cx="180" cy="250" r="9"/><circle cx="235" cy="280" r="9"/><circle cx="140" cy="285" r="9"/></g>
+      <text x="170" y="328" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">부피 V · 압력 P</text>
+      <g data-step="1">
+        <rect x="360" y="80" width="180" height="220" fill="none" stroke="#495057" stroke-width="5"/><rect x="363" y="196" width="174" height="14" fill="#868e96"/><rect x="440" y="40" width="20" height="156" fill="#868e96"/>
+        <g fill="#1971c2"><circle cx="385" cy="230" r="9"/><circle cx="420" cy="245" r="9"/><circle cx="460" cy="228" r="9"/><circle cx="505" cy="240" r="9"/><circle cx="395" cy="280" r="9"/><circle cx="440" cy="270" r="9"/><circle cx="480" cy="285" r="9"/><circle cx="520" cy="275" r="9"/></g>
+        <text x="450" y="328" font-size="24" font-weight="900" fill="#e03131" text-anchor="middle">V/2 · 2P</text>
+      </g>
+      <g data-step="2">
+        <g stroke="#495057" stroke-width="3"><line x1="780" y1="300" x2="1360" y2="300"/><line x1="780" y1="20" x2="780" y2="300"/></g>
+        <text x="1360" y="330" font-size="20" font-weight="800" fill="#495057" text-anchor="end">부피 (L)</text><text x="792" y="22" font-size="20" font-weight="800" fill="#495057">압력 (기압)</text>
+        <g font-size="18" fill="#495057" text-anchor="middle"><text x="910" y="322">1</text><text x="1040" y="322">2</text><text x="1170" y="322">3</text><text x="1300" y="322">4</text></g>
+        <g font-size="18" fill="#495057" text-anchor="end"><text x="770" y="246">1</text><text x="770" y="186">2</text><text x="770" y="126">3</text><text x="770" y="66">4</text></g>
+        <polyline points="897,33 910,60 936,100 975,140 1040,180 1105,204 1170,220 1235,231 1300,240 1326,243" fill="none" stroke="#e03131" stroke-width="5"/>
+        <g fill="#e03131"><circle cx="910" cy="60" r="8"/><circle cx="1040" cy="180" r="8"/><circle cx="1300" cy="240" r="8"/></g>
+        <g font-size="18" font-weight="800" fill="#161b28"><text x="925" y="55">1 L × 4기압</text><text x="1055" y="170">2 L × 2기압</text><text x="1240" y="275">4 L × 1기압</text></g>
+      </g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 피스톤은 모형 · 그래프 값은 예시</text>
+    </svg>
+  </div>
+  <p data-step="1">부피가 절반이 되면 벽에 부딪히는 횟수가 늘어 압력이 2배 → 압력과 부피는 <b class="blank" data-n="3" data-step="1">반비례</b> = <b class="blank" data-n="4" data-step="1">보일 법칙</b></p>
+  <p data-step="2">PV = <b class="blank" data-n="5" data-step="2">일정</b> (온도와 분자 수가 일정할 때) — 압력 2배 → 부피 ½배</p>
+  <aside class="script">
+    <p>온도는 그대로 두고 피스톤을 눌러 부피를 절반으로 줄입니다. 분자 수는 그대로예요.</p>
+    <p data-at="1">빈칸 3번 반비례, 4번 보일 법칙. 좁아진 공간에서 같은 분자들이 벽에 두 배 자주 부딪혀 압력이 2배가 됩니다.</p>
+    <p data-at="2">빈칸 5번, 일정. 그래프의 세 점 모두 압력 × 부피가 4로 같아요. 주사기 끝을 막고 누르면 점점 힘들어지는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 샤를 법칙 -->
+<section class="slide" id="s-charles" data-title="샤를 법칙" data-part="② 샤를 법칙과 절대 온도">
+  <p class="kicker">② 샤를 법칙</p>
+  <h2>압력이 일정할 때, 데우면 부피가 늘어난다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="같은 추가 올려진 두 피스톤. 온도가 높은 쪽은 분자가 더 빠르게 움직여 피스톤이 더 높이 올라가 부피가 크다. 분자 크기는 같다">
+      <g>
+        <rect x="300" y="60" width="200" height="230" fill="none" stroke="#495057" stroke-width="5"/><rect x="303" y="170" width="194" height="14" fill="#868e96"/><rect x="360" y="140" width="80" height="30" fill="#495057"/>
+        <g fill="#1971c2"><circle cx="340" cy="215" r="10"/><circle cx="410" cy="205" r="10"/><circle cx="470" cy="225" r="10"/><circle cx="360" cy="265" r="10"/><circle cx="440" cy="260" r="10"/></g>
+        <g stroke="#1971c2" stroke-width="3"><line x1="340" y1="215" x2="325" y2="205"/><line x1="410" y1="205" x2="425" y2="198"/><line x1="470" y1="225" x2="482" y2="235"/></g>
+        <text x="400" y="315" font-size="24" font-weight="900" fill="#1864ab" text-anchor="middle">낮은 온도</text>
+      </g>
+      <g data-step="1">
+        <rect x="860" y="60" width="200" height="230" fill="none" stroke="#495057" stroke-width="5"/><rect x="863" y="100" width="194" height="14" fill="#868e96"/><rect x="920" y="70" width="80" height="30" fill="#495057"/>
+        <g fill="#e03131"><circle cx="900" cy="150" r="10"/><circle cx="990" cy="140" r="10"/><circle cx="1030" cy="200" r="10"/><circle cx="910" cy="245" r="10"/><circle cx="1000" cy="260" r="10"/></g>
+        <g stroke="#e03131" stroke-width="3"><line x1="900" y1="150" x2="872" y2="132"/><line x1="990" y1="140" x2="1020" y2="124"/><line x1="1030" y1="200" x2="1048" y2="228"/><line x1="910" y1="245" x2="880" y2="262"/><line x1="1000" y1="260" x2="1036" y2="270"/></g>
+        <text x="960" y="315" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">높은 온도</text>
+        <text x="680" y="185" font-size="36" font-weight="900" fill="#e03131" text-anchor="middle">→ 가열</text>
+      </g>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 같은 추 = 같은 압력 · 분자 꼬리 길이는 빠르기</text>
+    </svg>
+  </div>
+  <p data-step="1">온도가 오르면 분자가 더 빠르게 움직여 세게 부딪히고, 피스톤이 밀려 올라가 부피가 늘어난다(분자가 커지는 것이 아니다).</p>
+  <p data-step="2"><b class="blank" data-n="6" data-step="2">샤를 법칙</b>: 압력이 일정할 때 기체의 부피는 <b class="blank" data-n="7" data-step="2">절대 온도</b>에 비례한다.</p>
+  <aside class="script">
+    <p>같은 추를 올렸으니 두 피스톤의 압력은 같습니다. 이번에는 온도를 바꿔요.</p>
+    <p data-at="1">빨간 분자의 꼬리가 더 길죠? 더 빠르게 움직인다는 뜻입니다. 분자가 커지는 것이 아니에요.</p>
+    <p data-at="2">빈칸 6번 샤를 법칙, 7번 절대 온도. 섭씨온도가 아니라 절대 온도에 비례한다는 점이 중요합니다. 다음 장면에서 그 까닭을 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 절대 온도 -->
+<section class="slide" id="s-abs" data-title="절대 온도" data-part="② 샤를 법칙과 절대 온도">
+  <p class="kicker">② 절대 온도</p>
+  <h2>그래프를 거꾸로 이으면 −273 °C에서 만난다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 345" aria-label="부피-섭씨온도 그래프. 측정한 직선을 낮은 온도 쪽으로 연장하면 영하 273도에서 부피가 0이 된다. 아래에 켈빈 눈금: 영하 273도는 0 K, 0도는 273 K">
+      <g stroke="#495057" stroke-width="3"><line x1="100" y1="280" x2="1060" y2="280"/><line x1="700" y1="20" x2="700" y2="280"/></g>
+      <text x="1060" y="305" font-size="20" font-weight="800" fill="#495057" text-anchor="end">온도 (°C)</text><text x="690" y="34" font-size="20" font-weight="800" fill="#495057" text-anchor="end">부피</text>
+      <g font-size="20" fill="#495057" text-anchor="middle"><text x="700" y="305">0</text><text x="900" y="305">100</text><text x="500" y="305">−100</text></g>
+      <line x1="500" y1="185" x2="1000" y2="48" stroke="#e03131" stroke-width="6"/>
+      <text x="1010" y="45" font-size="20" font-weight="800" fill="#e03131">측정값</text>
+      <g data-step="1"><line x1="154" y1="280" x2="500" y2="185" stroke="#e03131" stroke-width="4" stroke-dasharray="12 8"/><circle cx="154" cy="280" r="9" fill="#e03131"/>
+        <text x="154" y="305" font-size="22" font-weight="900" fill="#e03131" text-anchor="middle">−273</text></g>
+      <g data-step="2" font-size="20" font-weight="800" fill="#1971c2" text-anchor="middle"><text x="40" y="335" text-anchor="start">절대 온도</text><text x="154" y="335">0 K</text><text x="700" y="335">273 K</text><text x="900" y="335">373 K</text></g>
+      <text x="1400" y="340" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 실제 기체는 그 전에 액체가 되므로 점선은 연장선</text>
+    </svg>
+  </div>
+  <p data-step="1">부피가 0이 되는 온도 = <b class="blank" data-n="8" data-step="1">−273</b> °C → 더 낮은 온도는 없다(절대 영도, 0 K).</p>
+  <p data-step="2">절대 온도 T(K) = 섭씨온도 t(°C) + <b class="blank" data-n="9" data-step="2">273</b> &nbsp; 예: 27 °C = 300 K</p>
+  <aside class="script">
+    <p>여러 온도에서 부피를 재면 직선이 됩니다. 그런데 이 직선은 0 °C에서 부피가 0이 아니죠.</p>
+    <p data-at="1">빈칸 8번, −273. 직선을 낮은 쪽으로 이으면 −273 °C에서 부피가 0이 됩니다. 이보다 낮은 온도는 없어요.</p>
+    <p data-at="2">빈칸 9번, 273. 이 점을 0으로 잡은 것이 절대 온도, 단위는 켈빈(K)입니다. 정확히는 273.15지만 고등학교에서는 273을 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 8 섭씨로 비례식 X -->
+<section class="slide" id="s-trap" data-title="섭씨로 계산하면" data-part="② 샤를 법칙과 절대 온도">
+  <p class="kicker">② 첫 추리의 답</p>
+  <h2>비례식은 반드시 절대 온도로</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>섭씨로 계산하면 ✗</h3>
+      <p>27 °C → 54 °C (2배) → 600 mL ?</p>
+      <p class="small mt">섭씨 0 °C는 ‘온도가 없는 점’이 아니어서 섭씨온도의 비는 의미가 없다.</p>
+    </div>
+    <div class="card yel">
+      <h3>절대 온도로 계산하면 ✓</h3>
+      <p data-step="1">27 °C = 300 K, 54 °C = <b class="blank" data-n="10" data-step="1">327</b> K</p>
+      <p class="mt" data-step="2">V = 300 mL × 327 / 300 = 327 mL ≈ 330 mL</p>
+      <p class="mt" data-step="3"><b>첫 추리의 답 · ㉡</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다. ㉠의 계산이 왜 틀렸을까요?</p>
+    <p data-at="1">빈칸 10번, 327. 54에 273을 더합니다.</p>
+    <p data-at="2">절대 온도는 300 K에서 327 K로 1.09배 늘었을 뿐이에요. 그래서 부피도 1.09배, 327 mL입니다.</p>
+    <p data-at="3">첫 추리의 답은 ㉡입니다. 기체 법칙 계산에서는 항상 K로 바꾸고 시작하게 하세요.</p>
+  </aside>
+</section>
+
+<!-- 9 이상 기체 상태 방정식 -->
+<section class="slide" id="s-pvnrt" data-title="이상 기체 상태 방정식" data-part="③ 이상 기체와 상태 변화">
+  <p class="kicker">③ 하나로 묶기</p>
+  <h2>압력·부피·온도·분자 수를 한 식으로</h2>
+  <div class="cols">
+    <div class="card blue">
+      <p class="eq" data-step="1"><b class="blank" data-n="11" data-step="1">PV = nRT</b></p>
+      <p class="small">P 압력 · V 부피 · n 기체의 양(몰) · T 절대 온도 · R 기체 상수</p>
+      <p class="mt" data-step="2">T 일정 → PV 일정 (보일) &nbsp;·&nbsp; P 일정 → V ∝ T (샤를)</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>이 식을 정확히 따르는 기체</h3>
+      <p>분자 자체의 크기와 분자 사이의 힘을 무시한 기체 = <b class="blank" data-n="12" data-step="3">이상 기체</b></p>
+      <p class="mt small">실제 기체도 압력이 낮고 온도가 높을 때는 이 식에 잘 맞는다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 법칙을 하나로 묶은 식입니다.</p>
+    <p data-at="1">빈칸 11번, PV = nRT. 온도는 반드시 절대 온도를 넣어요.</p>
+    <p data-at="2">온도를 고정하면 보일 법칙, 압력을 고정하면 샤를 법칙이 나옵니다. 기체의 양 n이 2배면 같은 온도·압력에서 부피도 2배예요.</p>
+    <p data-at="3">빈칸 12번, 이상 기체. 분자를 크기 없는 점으로, 서로 끌어당기지 않는다고 본 기체입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 상태 변화 -->
+<section class="slide" id="s-phase" data-title="상태 변화와 온도" data-part="③ 이상 기체와 상태 변화">
+  <p class="kicker">③ 상태 변화</p>
+  <h2>계속 가열하는데 온도가 멈추는 구간</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 345" aria-label="얼음을 계속 가열할 때 온도-시간 그래프. 0도에서 녹는 동안, 100도에서 끓는 동안 온도가 일정하다">
+      <g stroke="#495057" stroke-width="3"><line x1="200" y1="300" x2="1260" y2="300"/><line x1="200" y1="10" x2="200" y2="300"/></g>
+      <text x="1268" y="306" font-size="20" font-weight="800" fill="#495057">가열 시간</text><text x="190" y="24" font-size="20" font-weight="800" fill="#495057" text-anchor="end">온도</text>
+      <g font-size="20" fill="#495057" text-anchor="end"><text x="190" y="256">0 °C</text><text x="190" y="56">100 °C</text></g>
+      <g stroke="#ced4da" stroke-width="2" stroke-dasharray="6 6"><line x1="200" y1="250" x2="330" y2="250"/><line x1="200" y1="50" x2="760" y2="50"/></g>
+      <polyline points="210,290 330,250 500,250 760,50 1100,50 1200,10" fill="none" stroke="#1971c2" stroke-width="6"/>
+      <g data-step="1"><line x1="330" y1="250" x2="500" y2="250" stroke="#f08c00" stroke-width="12"/><line x1="760" y1="50" x2="1100" y2="50" stroke="#f08c00" stroke-width="12"/>
+        <text x="415" y="225" font-size="22" font-weight="900" fill="#c2410c" text-anchor="middle">녹는 중 (고체+액체)</text><text x="930" y="90" font-size="22" font-weight="900" fill="#c2410c" text-anchor="middle">끓는 중 (액체+기체)</text></g>
+      <g font-size="20" font-weight="800" fill="#495057"><text x="240" y="325">얼음</text><text x="610" y="230">물</text><text x="1215" y="62">수증기</text></g>
+      <text x="1400" y="342" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 1기압 · 구간 길이는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">물질의 상태가 변하는 동안에는 열을 계속 받아도 온도가 <b class="blank" data-n="13" data-step="1">일정</b>하게 유지된다.</p>
+  <p data-step="2">이때 받은 열은 온도를 올리는 데가 아니라 분자 사이의 결합을 끊어 상태를 바꾸는 데 쓰인다(숨은열).</p>
+  <aside class="script">
+    <p>−20 °C 얼음을 같은 불로 계속 가열하며 온도를 잽니다.</p>
+    <p data-at="1">빈칸 13번, 일정. 녹는 동안 0 °C, 끓는 동안 100 °C에서 멈춰요. 불은 계속 켜져 있는데도요.</p>
+    <p data-at="2">그 열은 분자들을 떼어 놓는 데 쓰입니다. 이렇게 상태 변화에 쓰이는 열을 숨은열이라고 해요. 다음 시간 열역학 제1법칙으로 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>옳은 문장에 손을 드세요</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 기체를 데우면 분자가 커져서 부피가 늘어난다</div>
+        <div class="opt">2. 온도가 일정할 때 압력을 2배로 하면 부피는 ½배가 된다</div>
+        <div class="opt">3. 샤를 법칙 계산에는 섭씨온도를 그대로 써도 된다</div>
+        <div class="opt">4. 물이 끓는 동안에는 가열해도 온도가 일정하다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답: 2, 4</h3>
+      <p>1 → 분자가 빨라져 세게 부딪히는 것이다.</p>
+      <p>3 → 반드시 절대 온도(K)로 계산한다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장을 차례로 읽고 옳다고 생각하면 손을 들게 합니다.</p>
+    <p data-at="1">2와 4가 옳습니다. 1과 3은 오늘 짚은 오개념이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">기체의 압력은 분자가 벽에 충돌하며 생기고, 온도가 일정하면 PV가 일정하다(보일 법칙).</li>
+    <li data-k="2">압력이 일정하면 부피는 절대 온도에 비례한다(샤를 법칙). T(K) = t(°C) + 273.</li>
+    <li data-k="3">이상 기체는 PV = nRT를 만족한다. 계산에는 항상 절대 온도를 쓴다.</li>
+    <li data-k="4">상태가 변하는 동안에는 열을 받아도 온도가 일정하다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 온도가 일정할 때 기체의 압력을 3배로 하면 부피는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">⅓배</div>
+        <div class="opt wrong" data-step="1">3배</div>
+        <div class="opt wrong" data-step="1">변하지 않는다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 압력이 일정할 때 27 °C의 기체를 327 °C로 데우면 부피는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">2배</div>
+        <div class="opt wrong" data-step="2">약 12배</div>
+        <div class="opt wrong" data-step="2">변하지 않는다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 ⅓배. 압력과 부피는 반비례합니다.</p>
+    <p data-at="2">2번은 2배. 300 K에서 600 K가 되었으니 2배예요. 327 ÷ 27로 약 12배라고 하면 섭씨 함정에 빠진 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>생활 속 기체 법칙 찾기</h3><p>높은 산에서 과자 봉지가 부푸는 것, 여름에 타이어 공기압이 높아지는 것, 찌그러진 탁구공을 뜨거운 물에 넣으면 펴지는 것은 각각 어느 법칙으로 설명할까요?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 열역학 제1법칙과 열기관</h3><p>기체에 가한 열은 어디로 갈까요? 내부 에너지와 일, 그리고 자동차 엔진의 원리를 알아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>과자 봉지는 바깥 압력이 낮아져 부피가 커지는 보일 법칙, 타이어는 부피가 거의 일정할 때 온도가 오르면 압력이 커지는 것, 탁구공은 샤를 법칙으로 설명할 수 있어요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

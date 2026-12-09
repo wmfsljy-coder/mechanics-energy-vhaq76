@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 단열과 열팽창 (역학과 에너지 Ⅱ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="단열재가 들어간 벽 단면과 이음매가 있는 다리">
+      <g transform="translate(0,120)">
+        <rect x="420" y="260" width="40" height="230" fill="#868e96"/><rect x="460" y="260" width="60" height="230" fill="#ffe066"/><rect x="520" y="260" width="30" height="230" fill="#c2410c"/>
+        <g fill="#fff" opacity=".7"><circle cx="478" cy="290" r="6"/><circle cx="500" cy="330" r="6"/><circle cx="476" cy="380" r="6"/><circle cx="503" cy="430" r="6"/><circle cx="480" cy="470" r="6"/></g>
+        <rect x="800" y="380" width="200" height="24" fill="#adb5bd"/><rect x="1012" y="380" width="200" height="24" fill="#adb5bd"/>
+        <rect x="880" y="404" width="30" height="90" fill="#868e96"/><rect x="1100" y="404" width="30" height="90" fill="#868e96"/>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 모양은 단순하게 그렸다</text>
+    </svg>
+  </div>
+  <p class="kicker">역학과 에너지 · Ⅱ 열과 에너지 · 01</p>
+  <h1>단열과 열팽창</h1>
+  <p class="sub">열이 새어 나가는 길을 막고, 늘어나는 물체에 틈을 주다</p>
+  <aside class="script">
+    <p>오늘은 열이 이동하는 세 가지 방법과 그것을 막는 단열, 그리고 온도가 오르면 물체가 늘어나는 열팽창을 배우고, 건축과 생활 속 기술에 어떻게 쓰이는지 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="패딩은 무엇을 막을까" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>겨울에 두꺼운 패딩을 입으면 따뜻한 까닭은?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>영하의 날씨에 패딩을 입고 밖에 나갔다.</p>
+      <p class="mt">패딩 속에는 깃털과 그 사이의 공기가 가득 차 있다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 패딩이 스스로 열을 만들어 준다</div>
+        <div class="opt">㉡ 바깥의 차가움이 몸으로 들어오는 것을 막는다</div>
+        <div class="opt">㉢ 몸의 열이 바깥으로 빠져나가는 것을 줄인다</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>㉡과 ㉢이 비슷해 보이지만 무엇이 흐른다고 보는지가 다릅니다. 하나에 손을 들게 합니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>전도 · 대류 · 복사</b><span>열이 이동하는 세 가지 방법</span></div>
+    <div class="card"><b>단열</b><span>열의 이동을 줄이는 것</span></div>
+    <div class="card"><b>열팽창</b><span>온도가 오르면 부피가 늘어나는 현상</span></div>
+    <div class="card"><b>바이메탈</b><span>팽창 정도가 다른 두 금속을 붙인 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 열의 이동 -->
+<section class="slide" id="s-move" data-title="열이 이동하는 세 가지 방법" data-part="① 열의 이동과 단열">
+  <p class="kicker">① 열의 이동</p>
+  <h2>열은 세 가지 길로 이동한다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="왼쪽: 한쪽 끝을 가열한 금속 막대를 따라 열이 전해지는 전도. 가운데: 아래를 가열한 물이 돌며 섞이는 대류. 오른쪽: 난로에서 떨어진 손으로 전자기파가 전해지는 복사">
+      <defs><marker id="s4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker><marker id="s4-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+      <g data-step="1">
+        <rect x="40" y="150" width="330" height="26" rx="6" fill="#adb5bd"/>
+        <path d="M70 240 Q55 210 75 190 Q80 210 92 200 Q105 220 90 240 Z" fill="#ff922b"/>
+        <g fill="#495057"><circle cx="100" cy="163" r="7"/><circle cx="150" cy="163" r="7"/><circle cx="200" cy="163" r="7"/><circle cx="250" cy="163" r="7"/><circle cx="300" cy="163" r="7"/><circle cx="345" cy="163" r="7"/></g>
+        <line x1="110" y1="125" x2="340" y2="125" stroke="#e03131" stroke-width="5" marker-end="url(#s4-ar)"/>
+        <text x="205" y="290" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">금속 막대</text>
+      </g>
+      <g data-step="2">
+        <path d="M560 70 L560 250 L800 250 L800 70" fill="#d0ebff" stroke="#495057" stroke-width="4"/>
+        <path d="M650 280 Q635 255 655 262 Q660 245 672 258 Q690 265 670 280 Z" fill="#ff922b"/>
+        <line x1="680" y1="235" x2="680" y2="100" stroke="#e03131" stroke-width="5" marker-end="url(#s4-ar)"/><path d="M680 92 Q730 78 765 105 M680 92 Q630 78 595 105" fill="none" stroke="#e03131" stroke-width="5"/>
+        <line x1="765" y1="110" x2="765" y2="232" stroke="#1971c2" stroke-width="5" marker-end="url(#s4-bl)"/><line x1="595" y1="110" x2="595" y2="232" stroke="#1971c2" stroke-width="5" marker-end="url(#s4-bl)"/><path d="M600 240 Q640 248 668 238 M760 240 Q720 248 692 238" fill="none" stroke="#1971c2" stroke-width="4"/>
+        <text x="680" y="310" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">물</text>
+      </g>
+      <g data-step="3">
+        <rect x="960" y="100" width="70" height="140" rx="10" fill="#e03131"/>
+        <g fill="none" stroke="#f08c00" stroke-width="4"><path d="M1045 130 q15 -10 30 0 t30 0 t30 0 t30 0"/><path d="M1045 170 q15 -10 30 0 t30 0 t30 0 t30 0"/><path d="M1045 210 q15 -10 30 0 t30 0 t30 0 t30 0"/></g>
+        <ellipse cx="1240" cy="170" rx="34" ry="46" fill="#f1c8a5"/>
+        <text x="1110" y="290" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">난로와 손 (떨어져 있음)</text>
+      </g>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 입자와 화살표는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">맞닿은 입자들이 차례로 운동을 전해 열이 이동 = <b class="blank" data-n="1" data-step="1">전도</b> (주로 고체)</p>
+  <p data-step="2">데워진 액체·기체가 직접 이동하며 열을 옮김 = <b class="blank" data-n="2" data-step="2">대류</b></p>
+  <p data-step="3">물질(매질) 없이 전자기파로 열이 이동 = <b class="blank" data-n="3" data-step="3">복사</b> (햇빛, 난로의 열)</p>
+  <aside class="script">
+    <p>열이 이동하는 길은 세 가지입니다. 하나씩 열어 봅니다.</p>
+    <p data-at="1">빈칸 1번, 전도. 막대 한쪽 끝을 가열하면 입자들이 옆 입자에게 운동을 전해 반대쪽 끝도 뜨거워져요.</p>
+    <p data-at="2">빈칸 2번, 대류. 데워진 물은 위로 오르고 차가운 물은 아래로 내려오며 돌아요.</p>
+    <p data-at="3">빈칸 3번, 복사. 난로에 손을 대지 않아도 따뜻하죠. 햇빛이 진공인 우주를 건너오는 것도 복사입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 열의 방향 -->
+<section class="slide" id="s-dir" data-title="무엇이 흐를까" data-part="① 열의 이동과 단열">
+  <p class="kicker">① 첫 추리의 답</p>
+  <h2>흐르는 것은 열뿐이다 — ‘차가움’은 흐르지 않는다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 265" aria-label="몸(36도)에서 바깥 공기(영하 5도)로 열이 이동하는 화살표. 공기에서 몸으로 차가움이 들어오는 화살표에는 X 표시">
+      <defs><marker id="s5-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker><marker id="s5-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#adb5bd"/></marker></defs>
+      <rect x="260" y="40" width="240" height="180" rx="30" fill="#ffc9c9"/><text x="380" y="125" font-size="30" font-weight="900" fill="#c92a2a" text-anchor="middle">몸</text><text x="380" y="165" font-size="26" font-weight="800" fill="#c92a2a" text-anchor="middle">36 °C</text>
+      <rect x="900" y="40" width="240" height="180" rx="30" fill="#d0ebff"/><text x="1020" y="125" font-size="30" font-weight="900" fill="#1864ab" text-anchor="middle">바깥 공기</text><text x="1020" y="165" font-size="26" font-weight="800" fill="#1864ab" text-anchor="middle">−5 °C</text>
+      <g data-step="1"><line x1="520" y1="95" x2="880" y2="95" stroke="#e03131" stroke-width="10" marker-end="url(#s5-ar)"/><text x="700" y="75" font-size="26" font-weight="900" fill="#e03131" text-anchor="middle">열</text></g>
+      <g data-step="2"><line x1="880" y1="175" x2="520" y2="175" stroke="#adb5bd" stroke-width="8" marker-end="url(#s5-bl)"/><text x="700" y="248" font-size="24" font-weight="800" fill="#868e96" text-anchor="middle">‘차가움’</text>
+        <g stroke="#e03131" stroke-width="8"><line x1="670" y1="145" x2="730" y2="205"/><line x1="730" y1="145" x2="670" y2="205"/></g></g>
+    </svg>
+  </div>
+  <p data-step="1">열은 온도가 <b class="blank" data-n="4" data-step="1">높은</b> 곳에서 낮은 곳으로 이동한다.</p>
+  <p data-step="2">추위를 느끼는 것은 ‘차가움’이 들어와서가 아니라 몸의 열이 빠져나가기 때문이다 → <b>첫 추리의 답 ㉢</b></p>
+  <aside class="script">
+    <p>몸과 바깥 공기 사이에서 무엇이 어느 쪽으로 흐를까요?</p>
+    <p data-at="1">빈칸 4번, 높은. 열은 언제나 온도가 높은 몸에서 낮은 공기로 흐릅니다.</p>
+    <p data-at="2">‘차가움’이라는 것이 따로 흘러 들어오지는 않아요. 패딩은 몸의 열이 빠져나가는 것을 줄여 줍니다. 첫 추리의 답은 ㉢이에요.</p>
+  </aside>
+</section>
+
+<!-- 6 단열과 건축 -->
+<section class="slide" id="s-insul" data-title="단열과 건축" data-part="① 열의 이동과 단열">
+  <p class="kicker">① 단열</p>
+  <h2>공기를 가두면 열이 잘 빠져나가지 못한다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="벽 단면: 실내 쪽 콘크리트, 가운데 작은 공기 방울이 든 단열재, 바깥 벽돌. 단열재가 없으면 굵은 열 화살표, 있으면 가는 화살표가 빠져나간다">
+      <defs><marker id="s6-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <text x="120" y="160" font-size="26" font-weight="900" fill="#c92a2a" text-anchor="middle">실내 20 °C</text>
+      <text x="1280" y="160" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">실외 −5 °C</text>
+      <rect x="420" y="30" width="110" height="250" fill="#868e96"/><text x="475" y="300" font-size="20" font-weight="800" fill="#161b28" text-anchor="middle">콘크리트</text>
+      <g data-step="1"><rect x="530" y="30" width="200" height="250" fill="#ffe066"/>
+        <g fill="#fff" stroke="#f59f00" stroke-width="2"><circle cx="560" cy="60" r="11"/><circle cx="610" cy="90" r="11"/><circle cx="670" cy="60" r="11"/><circle cx="705" cy="110" r="11"/><circle cx="565" cy="140" r="11"/><circle cx="630" cy="160" r="11"/><circle cx="690" cy="190" r="11"/><circle cx="570" cy="220" r="11"/><circle cx="640" cy="250" r="11"/><circle cx="705" cy="255" r="11"/></g>
+        <text x="630" y="300" font-size="20" font-weight="800" fill="#161b28" text-anchor="middle">단열재 (공기 방울)</text></g>
+      <rect x="730" y="30" width="90" height="250" fill="#c2410c"/><text x="775" y="300" font-size="20" font-weight="800" fill="#161b28" text-anchor="middle">벽돌</text>
+      <line x1="220" y1="80" x2="1130" y2="80" stroke="#e03131" stroke-width="16" marker-end="url(#s6-ar)" opacity=".35"/>
+      <text x="960" y="62" font-size="20" font-weight="800" fill="#e03131" opacity=".7">단열재 없을 때</text>
+      <line data-step="1" x1="220" y1="210" x2="1130" y2="210" stroke="#e03131" stroke-width="5" marker-end="url(#s6-ar)"/>
+      <text data-step="1" x="960" y="240" font-size="20" font-weight="800" fill="#e03131">단열재 있을 때</text>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 화살표 굵기는 열 이동 정도의 비교</text>
+    </svg>
+  </div>
+  <p data-step="1">열의 이동을 줄이는 것 = <b class="blank" data-n="5" data-step="1">단열</b> — 단열재는 열을 잘 전하지 않는 <b class="blank" data-n="6" data-step="1">공기</b>를 작은 칸에 가두어 전도와 대류를 줄인다.</p>
+  <p data-step="2">건축: 벽 속 단열재, 두 유리 사이에 공기(또는 아르곤)층을 둔 이중창, 틈을 막는 문풍지 → 난방·냉방 에너지를 아낀다.</p>
+  <aside class="script">
+    <p>겨울에 집의 벽을 잘라 본 그림입니다. 흐린 굵은 화살표는 단열재가 없을 때예요.</p>
+    <p data-at="1">빈칸 5번 단열, 6번 공기. 공기는 열을 잘 전하지 않지만 자유롭게 움직이면 대류가 생겨요. 그래서 작은 방울 속에 가두는 것이 핵심입니다. 패딩의 깃털도 같은 원리예요.</p>
+    <p data-at="2">여름에는 반대로 바깥의 열이 들어오는 것을 줄여 냉방 에너지도 아낍니다.</p>
+  </aside>
+</section>
+
+<!-- 7 보온병 -->
+<section class="slide" id="s-flask" data-title="보온병" data-part="① 열의 이동과 단열">
+  <p class="kicker">① 세 길을 모두 막다</p>
+  <h2>보온병은 전도·대류·복사를 어떻게 막을까</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="art">
+        <svg viewBox="0 0 520 330" aria-label="보온병 단면: 이중 벽 사이 진공층, 안쪽 벽의 반짝이는 반사면, 마개">
+          <rect x="140" y="20" width="160" height="40" rx="8" fill="#495057"/>
+          <path d="M110 60 L110 300 Q110 320 130 320 L310 320 Q330 320 330 300 L330 60" fill="none" stroke="#868e96" stroke-width="10"/>
+          <path d="M140 60 L140 285 Q140 295 150 295 L290 295 Q300 295 300 285 L300 60" fill="#d0ebff" stroke="#adb5bd" stroke-width="8"/>
+          <path d="M146 64 L146 282 M294 64 L294 282" stroke="#f8f9fa" stroke-width="3"/>
+          <text x="370" y="40" font-size="20" font-weight="800" fill="#161b28">마개</text>
+          <text x="370" y="150" font-size="20" font-weight="800" fill="#161b28">진공층</text><line x1="365" y1="145" x2="322" y2="145" stroke="#161b28" stroke-width="2"/>
+          <text x="370" y="220" font-size="20" font-weight="800" fill="#161b28">반사면</text><line x1="365" y1="215" x2="300" y2="215" stroke="#161b28" stroke-width="2"/>
+          <text x="220" y="190" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">뜨거운 물</text>
+        </svg>
+      </div>
+    </div>
+    <div class="card yel">
+      <p data-step="1">두 벽 사이를 <b class="blank" data-n="7" data-step="1">진공</b>으로 만들어 입자가 없으니 전도·대류가 거의 일어나지 않는다.</p>
+      <p class="mt" data-step="2">벽을 은빛으로 칠해 전자기파를 <b class="blank" data-n="8" data-step="2">반사</b>하므로 복사로 빠져나가는 열도 줄인다.</p>
+      <p class="mt" data-step="3">마개는 위로 올라가는 대류와 증발을 막는다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>보온병은 세 가지 길을 모두 막는 장치입니다.</p>
+    <p data-at="1">빈칸 7번, 진공. 입자가 없으면 전도와 대류가 일어날 수 없어요.</p>
+    <p data-at="2">빈칸 8번, 반사. 복사는 진공도 건너가니까 거울 같은 면으로 되돌려 보냅니다.</p>
+    <p data-at="3">찬 음료도 같은 원리로 오래 차갑게 유지됩니다. 바깥 열이 들어오는 것을 막는 거예요.</p>
+  </aside>
+</section>
+
+<!-- 8 열팽창 -->
+<section class="slide" id="s-expand" data-title="열팽창" data-part="② 열팽창">
+  <p class="kicker">② 열팽창</p>
+  <h2>온도가 오르면 입자 사이가 벌어진다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="낮은 온도에서는 입자들이 촘촘하게, 높은 온도에서는 더 활발히 움직이며 입자 사이 거리가 멀어져 부피가 커진다. 입자 크기는 같다">
+      <rect x="250" y="70" width="240" height="180" fill="none" stroke="#1971c2" stroke-width="4"/>
+      <g fill="#1971c2"><circle cx="290" cy="110" r="14"/><circle cx="340" cy="110" r="14"/><circle cx="390" cy="110" r="14"/><circle cx="440" cy="110" r="14"/><circle cx="290" cy="160" r="14"/><circle cx="340" cy="160" r="14"/><circle cx="390" cy="160" r="14"/><circle cx="440" cy="160" r="14"/><circle cx="290" cy="210" r="14"/><circle cx="340" cy="210" r="14"/><circle cx="390" cy="210" r="14"/><circle cx="440" cy="210" r="14"/></g>
+      <text x="370" y="285" font-size="24" font-weight="900" fill="#1864ab" text-anchor="middle">낮은 온도</text>
+      <g data-step="1">
+        <rect x="830" y="40" width="330" height="230" fill="none" stroke="#e03131" stroke-width="4" stroke-dasharray="10 6"/>
+        <g fill="#e03131"><circle cx="880" cy="90" r="14"/><circle cx="950" cy="90" r="14"/><circle cx="1040" cy="90" r="14"/><circle cx="1110" cy="90" r="14"/><circle cx="880" cy="160" r="14"/><circle cx="960" cy="160" r="14"/><circle cx="1035" cy="160" r="14"/><circle cx="1110" cy="160" r="14"/><circle cx="880" cy="225" r="14"/><circle cx="955" cy="225" r="14"/><circle cx="1040" cy="225" r="14"/><circle cx="1110" cy="225" r="14"/></g>
+        <g stroke="#e03131" stroke-width="2"><path d="M860 75 l-8 -6 M900 80 l8 -6 M1130 150 l8 -4 M860 240 l-8 6 M1130 240 l8 6"/></g>
+        <text x="995" y="295" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">높은 온도</text>
+        <text x="660" y="165" font-size="40" font-weight="900" fill="#e03131" text-anchor="middle">→ 가열</text>
+      </g>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 팽창 정도를 크게 과장한 모형 · 입자 크기는 변하지 않는다</text>
+    </svg>
+  </div>
+  <p data-step="1">온도가 오르면 입자 운동이 활발해져 입자 사이 거리가 멀어지고 부피가 늘어난다 = <b class="blank" data-n="9" data-step="1">열팽창</b></p>
+  <p data-step="2">입자 자체가 커지는 것이 아니다. 온도가 내려가면 다시 줄어든다(수축).</p>
+  <aside class="script">
+    <p>같은 물체를 입자로 확대해 봅니다.</p>
+    <p data-at="1">빈칸 9번, 열팽창. 가열하면 입자들이 더 활발히 움직여 서로 더 떨어집니다. 실제로는 아주 조금이지만 그림은 크게 과장했어요.</p>
+    <p data-at="2">입자가 커진다고 답하는 학생이 많으니 꼭 짚어 주세요. 대부분의 물질이 이렇지만, 0~4 °C 사이의 물처럼 예외도 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 다리 이음매 -->
+<section class="slide" id="s-joint" data-title="다리 이음매" data-part="② 열팽창">
+  <p class="kicker">② 설계에 담긴 열팽창</p>
+  <h2>다리와 철로에 틈을 두는 까닭</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="여름에는 다리 상판이 늘어나 이음매 틈이 좁고, 겨울에는 상판이 줄어들어 틈이 넓다">
+      <g>
+        <rect x="80" y="110" width="260" height="34" fill="#ffa8a8"/><rect x="352" y="110" width="260" height="34" fill="#ffa8a8"/>
+        <rect x="320" y="144" width="54" height="100" fill="#868e96"/>
+        <text x="346" y="95" font-size="22" font-weight="900" fill="#e03131" text-anchor="middle">틈 좁음</text>
+        <text x="346" y="40" font-size="28" font-weight="900" fill="#c92a2a" text-anchor="middle">여름 (상판 늘어남)</text>
+      </g>
+      <g data-step="1">
+        <rect x="790" y="110" width="236" height="34" fill="#a5d8ff"/><rect x="1080" y="110" width="236" height="34" fill="#a5d8ff"/>
+        <rect x="1026" y="144" width="54" height="100" fill="#868e96"/>
+        <text x="1053" y="95" font-size="22" font-weight="900" fill="#1971c2" text-anchor="middle">틈 넓음</text>
+        <text x="1053" y="40" font-size="28" font-weight="900" fill="#1864ab" text-anchor="middle">겨울 (상판 줄어듦)</text>
+      </g>
+      <text x="1400" y="275" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 틈의 크기 차이는 크게 과장했다</text>
+    </svg>
+  </div>
+  <p data-step="1">다리 상판 사이에 둔 틈 = <b class="blank" data-n="10" data-step="1">이음매</b>(신축 이음) — 여름에는 좁아지고 겨울에는 넓어진다.</p>
+  <p data-step="2">틈이 없으면 여름에 늘어난 상판이 서로 밀어 휘거나 깨진다. 철로의 틈, 전깃줄을 느슨하게 거는 것도 같은 까닭이다.</p>
+  <aside class="script">
+    <p>다리를 건널 때 ‘덜컹’ 하는 이음매를 본 적 있죠?</p>
+    <p data-at="1">빈칸 10번, 이음매. 여름에는 상판이 늘어나 틈이 좁고, 겨울에는 줄어들어 넓어요.</p>
+    <p data-at="2">틈이 없으면 늘어날 곳이 없어 큰 힘이 생깁니다. 여름 철로가 휘는 사고가 그 예예요.</p>
+  </aside>
+</section>
+
+<!-- 10 바이메탈 -->
+<section class="slide" id="s-bimetal" data-title="바이메탈" data-part="② 열팽창">
+  <p class="kicker">② 물질마다 다르게 늘어난다</p>
+  <h2>두 금속을 붙여 데우면 휜다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="놋쇠(위)와 철(아래)을 붙인 띠. 실온에서는 곧고, 가열하면 많이 늘어나는 놋쇠가 바깥쪽이 되어 철 쪽(아래)으로 휜다">
+      <rect x="60" y="100" width="40" height="120" fill="#495057"/>
+      <rect x="100" y="120" width="420" height="18" fill="#f59f00"/><rect x="100" y="138" width="420" height="18" fill="#868e96"/>
+      <text x="310" y="110" font-size="22" font-weight="800" fill="#c2410c" text-anchor="middle">놋쇠 (많이 팽창)</text>
+      <text x="310" y="185" font-size="22" font-weight="800" fill="#495057" text-anchor="middle">철 (적게 팽창)</text>
+      <text x="310" y="250" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">실온: 곧다</text>
+      <g data-step="2">
+        <rect x="740" y="100" width="40" height="120" fill="#495057"/>
+        <path d="M780 129 Q1000 120 1170 230" fill="none" stroke="#f59f00" stroke-width="18"/>
+        <path d="M780 147 Q995 138 1155 245" fill="none" stroke="#868e96" stroke-width="18"/>
+        <path d="M900 280 Q885 255 905 262 Q910 245 922 258 Q940 265 920 280 Z" fill="#ff922b"/>
+        <text x="1000" y="80" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">가열: 철 쪽으로 휜다</text>
+      </g>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 휘는 정도는 과장했다</text>
+    </svg>
+  </div>
+  <p data-step="1">같은 온도 변화에도 늘어나는 정도는 <b class="blank" data-n="11" data-step="1">물질</b>마다 다르다.</p>
+  <p data-step="2">팽창 정도가 다른 두 금속을 붙인 것 = <b class="blank" data-n="12" data-step="2">바이메탈</b> → 가열하면 <b class="blank" data-n="13" data-step="3">적게</b> 팽창하는 금속 쪽으로 휜다.</p>
+  <p class="small" data-step="3">쓰임: 다리미·전기 주전자의 자동 온도 스위치, 화재 경보기, 온도계</p>
+  <aside class="script">
+    <p>모든 물질이 똑같이 늘어난다고 생각하는 학생이 많아요.</p>
+    <p data-at="1">빈칸 11번, 물질. 같은 온도만큼 데워도 금속마다, 유리와 금속도 늘어나는 정도가 달라요. 치아 충전재는 치아와 비슷하게 늘어나는 재료를 씁니다.</p>
+    <p data-at="2">빈칸 12번, 바이메탈. 놋쇠가 철보다 더 늘어나니, 길어진 놋쇠가 바깥쪽이 되며 휩니다.</p>
+    <p data-at="3">빈칸 13번, 적게. 온도가 오르면 휘어 접점이 떨어지고 전류가 끊기는 자동 스위치가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>옳은 문장에 손을 드세요</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 단열재는 바깥의 ‘차가움’이 들어오는 것을 막는다</div>
+        <div class="opt">2. 복사는 물질이 없는 진공에서도 열을 전한다</div>
+        <div class="opt">3. 모든 물질은 같은 온도 변화에 같은 비율로 팽창한다</div>
+        <div class="opt">4. 열팽창은 입자 사이 거리가 멀어져 일어난다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답: 2, 4</h3>
+      <p>1 → 흐르는 것은 열이고, 단열재는 열의 이동을 줄인다.</p>
+      <p>3 → 팽창 정도는 물질마다 다르다(바이메탈).</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장을 차례로 읽고 옳다고 생각하면 손을 들게 합니다.</p>
+    <p data-at="1">2와 4가 옳습니다. 1과 3은 오늘 짚은 오개념이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">열은 높은 온도에서 낮은 온도로 전도·대류·복사를 통해 이동한다.</li>
+    <li data-k="2">단열은 공기층·진공층·반사면으로 열의 이동을 줄인다(단열재, 이중창, 보온병).</li>
+    <li data-k="3">온도가 오르면 입자 사이 거리가 멀어져 부피가 늘어난다(열팽창) → 다리 이음매, 철로 틈.</li>
+    <li data-k="4">팽창 정도는 물질마다 달라, 바이메탈은 적게 팽창하는 쪽으로 휘어 자동 스위치가 된다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 겨울철 다리 이음매의 틈은 여름과 비교해 어떨까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">더 좁다</div>
+        <div class="opt right" data-step="1">더 넓다</div>
+        <div class="opt wrong" data-step="1">같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 이중창이 단열에 좋은 까닭은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 유리가 두 장이라 차가움을 두 번 막아서</div>
+        <div class="opt right" data-step="2">㉡ 유리 사이 공기층이 열의 전도를 줄여서</div>
+        <div class="opt wrong" data-step="2">㉢ 유리가 열을 만들어 내서</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 더 넓다. 겨울에는 상판이 수축합니다.</p>
+    <p data-at="2">2번은 ㉡. 공기는 열을 잘 전하지 않아요. ㉠의 ‘차가움을 막는다’는 오늘 고친 생각입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>우리 학교 단열 점검</h3><p>교실 창문, 벽, 문틈에서 열이 새어 나갈 만한 곳을 찾아 전도·대류·복사 가운데 어느 길인지 적고, 줄일 방법을 하나씩 제안해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 이상 기체 법칙</h3><p>여름에 자동차 타이어의 공기압이 높아지는 까닭은 무엇일까요? 기체의 온도·압력·부피 사이의 관계를 알아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>모둠별로 교실을 돌며 찾게 합니다. 창틀의 틈(대류), 얇은 유리(전도), 햇빛이 드는 창(복사)이 흔히 나옵니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

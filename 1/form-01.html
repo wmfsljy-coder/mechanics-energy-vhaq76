@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>형성평가 · 물체의 운동 (역학과 에너지 Ⅰ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<script>
+/* 형성평가 — 역학과 에너지 Ⅰ 01 물체의 운동. 값은 칠판 강의 화면(board-01.html)에 맞춘다(g = 10 m/s²). ref = 칠판 장면 번호 */
+window.FORMATIVE = {
+  subject: "역학과 에너지", unit: "Ⅰ 시공간과 운동", part: "01 물체의 운동",
+  std: ["12역학01-01"], board: "board-01.html", sheet: "sheet-01.html", time: "10분",
+  items: [
+    { lv: "기본", type: "mc", ref: 4,
+      q: "다음 중 벡터가 아닌 것은?",
+      opts: ["힘", "속도", "가속도", "질량"],
+      a: 3, why: "힘, 속도, 가속도는 크기와 방향을 함께 가진 벡터입니다. 질량은 크기만 있는 스칼라입니다." },
+    { lv: "기본", type: "short", ref: 5, unit: "N",
+      q: "한 물체에 동쪽으로 6 N, 북쪽으로 8 N의 힘이 작용합니다. 합력의 크기는 몇 N일까요?",
+      a: ["10"], why: "두 힘이 직각이므로 평행사변형(직사각형)의 대각선: √(6² + 8²) = √100 = 10 N입니다." },
+    { lv: "기본", type: "mc", ref: 8,
+      q: "경사각 θ인 마찰 없는 빗면 위 물체(질량 m)를 빗면 아래로 가속시키는 힘은?",
+      opts: ["중력 전체 mg", "mg sinθ", "mg cosθ", "수직항력"],
+      a: 1, why: "중력을 빗면에 나란한 성분 mg sinθ와 수직인 성분 mg cosθ로 나누면, mg cosθ는 수직항력과 비기고 mg sinθ가 물체를 빗면 아래로 가속시킵니다." },
+    { lv: "발전", type: "short", ref: 9, unit: "N",
+      q: "질량 4 kg인 물체를 마찰 없는 30° 빗면에 놓았습니다. 물체에 작용하는 알짜힘의 크기는 몇 N일까요? (g = 10 m/s², sin30° = 0.5)",
+      a: ["20"], why: "알짜힘 = mg sin30° = 4 × 10 × 0.5 = 20 N입니다(가속도는 5 m/s²)." },
+    { lv: "발전", type: "mc", ref: 6,
+      q: "크기가 5 N과 12 N인 두 힘의 합력 크기가 될 수 있는 것은? (사이 각도는 마음대로)",
+      opts: ["3 N", "6 N", "13 N", "20 N"],
+      a: 2, why: "합력은 12 − 5 = 7 N 이상 12 + 5 = 17 N 이하입니다. 13 N은 두 힘이 직각일 때 √(25 + 144) = 13 N으로 가능합니다." },
+    { lv: "발전", type: "mc", ref: 12,
+      q: "정지해 있던 3 kg 수레를 오른쪽으로 15 N으로 끄는데 마찰력 6 N이 반대로 작용합니다. 2 s 뒤 수레의 속력은?",
+      opts: ["3 m/s", "6 m/s", "10 m/s", "12 m/s"],
+      a: 1, why: "알짜힘 15 − 6 = 9 N, a = 9 ÷ 3 = 3 m/s², v = at = 3 × 2 = 6 m/s입니다." },
+    { lv: "심화", type: "essay", ref: 9,
+      q: "마찰 없는 같은 빗면에서 1 kg 상자와 5 kg 상자가 같은 가속도로 미끄러지는 까닭을 ‘빗면에 나란한 성분’, ‘알짜힘’, ‘질량’이라는 말을 넣어 설명하세요.",
+      model: "빗면 위 물체에서 알짜힘은 중력의 빗면에 나란한 성분 mg sinθ이다. 가속도는 알짜힘을 질량으로 나눈 값이므로 a = mg sinθ ÷ m = g sinθ가 되어 질량이 지워진다. 5 kg 상자는 알짜힘이 5배이지만 질량도 5배라서 가속도는 같다.",
+      rubric: ["알짜힘이 중력의 빗면에 나란한 성분 mg sinθ라고 썼다", "a = F ÷ m에서 질량이 지워져 a = g sinθ임을 보였다", "무거운 상자는 힘도 질량도 같은 비율로 커서 가속도가 같다고 결론지었다"] }
+  ]
+};
+</script>
+<script src="../assets/formative.js"></script>
+</body>
+</html>

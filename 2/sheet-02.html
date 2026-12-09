@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 이상 기체 법칙 (역학과 에너지 Ⅱ 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">역학과 에너지 · Ⅱ 열과 에너지 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 이상 기체 법칙</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 압력과 보일 법칙</h2>
+  <ul>
+    <li>기체 분자들이 용기 벽에 <b class="blank" data-n="1">충돌</b>하며 벽에 힘을 가한다.</li>
+    <li>단위 면적에 작용하는 힘 = <b class="blank" data-n="2">압력</b> (P = F / A, 단위 Pa = N/m²)</li>
+    <li>온도가 일정할 때 부피가 절반이 되면 압력은 2배 → 압력과 부피는 <b class="blank" data-n="3">반비례</b> = <b class="blank" data-n="4">보일 법칙</b></li>
+    <li>PV = <b class="blank" data-n="5">일정</b> (온도와 분자 수가 일정할 때)</li>
+  </ul>
+  <table>
+    <tr><th>부피 (L)</th><td>1</td><td>2</td><td>4</td></tr>
+    <tr><th>압력 (기압)</th><td>4</td><td>2</td><td>1</td></tr>
+    <tr><th>압력 × 부피</th><td>4</td><td>4</td><td>4</td></tr>
+  </table>
+
+  <h2>② 샤를 법칙과 절대 온도</h2>
+  <ul>
+    <li>온도가 오르면 분자가 더 빠르게 움직여 세게 부딪히고 부피가 늘어난다(분자가 커지는 것이 아니다).</li>
+    <li><b class="blank" data-n="6">샤를 법칙</b>: 압력이 일정할 때 기체의 부피는 <b class="blank" data-n="7">절대 온도</b>에 비례한다.</li>
+    <li>부피-온도 직선을 연장하면 부피가 0이 되는 온도 = <b class="blank" data-n="8">−273</b> °C (절대 영도, 0 K)</li>
+    <li>T(K) = t(°C) + <b class="blank" data-n="9">273</b> &nbsp; 예: 27 °C = 300 K</li>
+    <li>첫 추리: 27 °C(300 K), 300 mL → 54 °C = <b class="blank" data-n="10">327</b> K → 300 × 327/300 = 327 mL (섭씨로 2배라 하면 틀린다)</li>
+  </ul>
+
+  <h2>③ 이상 기체와 상태 변화</h2>
+  <ul>
+    <li>이상 기체 상태 방정식: <b class="blank" data-n="11">PV = nRT</b> (n 몰수, R 기체 상수, T 절대 온도)</li>
+    <li>분자 자체의 크기와 분자 사이의 힘을 무시한 기체 = <b class="blank" data-n="12">이상 기체</b></li>
+    <li>물질의 상태가 변하는 동안에는 열을 계속 받아도 온도가 <b class="blank" data-n="13">일정</b>하다(받은 열은 상태 변화에 쓰인다).</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 온도가 일정할 때 기체의 압력을 3배로 하면 부피는? &nbsp; ⅓배 · 3배 · 변하지 않는다 <span class="ans">→ ⅓배</span></p>
+    <p>2. 압력이 일정할 때 27 °C의 기체를 327 °C로 데우면 부피는? &nbsp; 2배 · 약 12배 · 변하지 않는다 <span class="ans">→ 2배</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>기체 법칙 계산에서 섭씨온도 대신 절대 온도를 써야 하는 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이상 기체 법칙</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

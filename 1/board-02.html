@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 포물선 운동과 원운동 (역학과 에너지 Ⅰ 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #n02-force .cols { grid-template-columns: repeat(3, 1fr); }
+  #n02-quiz .opt, #n02-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="n02-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="비스듬히 던진 공이 그리는 포물선과 원을 도는 공">
+      <path id="n02-cov" d="" fill="none" stroke="#adb5bd" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
+      <circle cx="1300" cy="230" r="150" fill="none" stroke="#868e96" stroke-width="4" stroke-dasharray="10 10"/>
+      <circle cx="1300" cy="80" r="20" fill="#74c0fc"/><circle cx="1300" cy="230" r="8" fill="#adb5bd"/>
+      <line x1="1300" y1="230" x2="1300" y2="100" stroke="#adb5bd" stroke-width="3"/>
+      <circle cx="225" cy="440" r="20" fill="#ff6b6b"/>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 크기와 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅰ 시공간과 운동 · 02</p>
+    <h1>포물선 운동과 원운동</h1>
+    <p class="sub" data-step="1">힘의 방향이 운동의 방향을 바꾼다</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 힘을 성분으로 나누었습니다. 오늘은 운동을 성분으로 나눕니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">던진 공은 휘어지고, 줄에 매단 공은 원을 그립니다. 둘 다 힘의 방향이 속도의 방향과 다르기 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="n02-hook" data-title="첫 추리 — 놓은 공과 던진 공" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>놓은 공과 던진 공, 누가 먼저 바닥에 닿을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>같은 높이 5 m에서 동시에</p>
+      <p class="mt">공 A는 가만히 놓고, 공 B는 수평으로 세게 던진다.</p>
+      <p class="mt">공기 저항은 무시한다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>A가 먼저? B가 먼저? 동시에? 까닭은?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>B는 옆으로 멀리 날아가니 더 오래 걸린다고 생각하는 학생이 많습니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="n02-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>운동을 나누어 보면 단순해진다</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">수평으로 던진 물체</li>
+        <li data-k="②">비스듬히 던진 물체와 에너지</li>
+        <li data-k="③">등속 원운동과 구심력</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다. 계산은 g = 10 m/s², 공기 저항은 무시합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리입니다. 수평으로 던진 공, 비스듬히 던진 공, 그리고 원을 도는 물체입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 수평 투사 궤적 -->
+<section class="slide" id="n02-horiz" data-title="수평으로 던진 공의 궤적" data-part="① 수평으로 던진 물체">
+  <p class="kicker">① 수평으로 던진 물체 · 0.2 s마다 찍은 위치</p>
+  <h2>옆으로는 일정하게, 아래로는 점점 빠르게</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="높이 5 m에서 놓은 공과 5 m/s로 수평으로 던진 공의 0.2초 간격 위치">
+        <defs>
+          <marker id="n02h-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="n02h-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+        </defs>
+        <rect x="0" y="60" width="100" height="320" fill="#dee2e6"/>
+        <line x1="0" y1="380" x2="760" y2="380" stroke="#495057" stroke-width="4"/>
+        <g stroke="#ced4da" stroke-width="1.5" stroke-dasharray="5 6"><line x1="130" y1="72" x2="470" y2="72"/><line x1="130" y1="108" x2="470" y2="108"/><line x1="130" y1="168" x2="470" y2="168"/><line x1="130" y1="252" x2="470" y2="252"/></g>
+        <g fill="#adb5bd"><circle cx="130" cy="60" r="11"/><circle cx="130" cy="72" r="11"/><circle cx="130" cy="108" r="11"/><circle cx="130" cy="168" r="11"/><circle cx="130" cy="252" r="11"/><circle cx="130" cy="360" r="11"/></g>
+        <text x="130" y="38" font-size="18" font-weight="800" fill="#495057" text-anchor="middle">A 놓기</text>
+        <g fill="#ff8787"><circle cx="170" cy="60" r="11"/><circle cx="230" cy="72" r="11"/><circle cx="290" cy="108" r="11"/><circle cx="350" cy="168" r="11"/><circle cx="410" cy="252" r="11"/><circle cx="470" cy="360" r="11"/></g>
+        <text x="200" y="38" font-size="18" font-weight="800" fill="#c92a2a">B 수평 5 m/s</text>
+        <g data-step="1"><line x1="350" y1="168" x2="430" y2="168" stroke="#1971c2" stroke-width="5" marker-end="url(#n02h-b)"/><line x1="230" y1="72" x2="310" y2="72" stroke="#1971c2" stroke-width="5" marker-end="url(#n02h-b)"/>
+          <text x="560" y="160" font-size="19" font-weight="800" fill="#1864ab">수평 속도 그대로</text></g>
+        <g data-step="2"><line x1="230" y1="72" x2="230" y2="102" stroke="#e03131" stroke-width="5" marker-end="url(#n02h-r)"/><line x1="350" y1="168" x2="350" y2="262" stroke="#e03131" stroke-width="5" marker-end="url(#n02h-r)"/>
+          <text x="560" y="240" font-size="19" font-weight="800" fill="#c92a2a">연직 속도 증가</text></g>
+        <g font-size="16" fill="#5c677d" text-anchor="middle"><text x="170" y="398">0</text><text x="290" y="398">2 m</text><text x="470" y="398">5 m</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">수평 방향: 힘이 없다 → <b class="blank" data-n="1" data-step="1">등속도</b> 운동 (0.2 s마다 1 m씩)</p>
+      <p class="mt" data-step="2">연직 방향: 중력만 → 가속도 g인 <b class="blank" data-n="2" data-step="2">등가속도</b> 운동</p>
+      <p class="mt" data-step="3">두 운동을 합치면 포물선</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>회색은 놓은 공 A, 빨강은 던진 공 B, 0.2 s마다 찍은 위치입니다. 같은 시각의 점을 점선으로 이었습니다.</p>
+    <p data-at="1">B의 점은 옆으로 같은 간격입니다. 수평으로는 힘이 없으니 빈칸 1번, 등속도 운동.</p>
+    <p data-at="2">아래로는 간격이 점점 커집니다. 중력 때문에 빈칸 2번, 등가속도 운동. 그런데 A와 높이가 똑같죠.</p>
+    <p data-at="3">두 운동을 합친 길이 포물선입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 첫 추리 답 -->
+<section class="slide soft" id="n02-time" data-title="첫 추리의 답 — 낙하 시간" data-part="① 수평으로 던진 물체">
+  <p class="kicker">① 수평으로 던진 물체 · 첫 추리의 답</p>
+  <h2>A와 B는 동시에 떨어진다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>낙하 시간은 연직 운동만으로 정해진다</p>
+      <p class="mt">h = ½gt² → 5 = ½ × 10 × t²</p>
+      <p class="mt">t = <b class="blank" data-n="3" data-step="1">1</b> s (던진 속력과 관계없다)</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>그동안 수평으로 간 거리</p>
+      <p class="mt">x = vt = 5 m/s × 1 s = <b class="blank" data-n="4" data-step="2">5</b> m</p>
+      <p class="mt" data-step="3">10 m/s로 던지면 10 m — 시간은 그대로 1 s</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>수평 운동은 연직 운동에 끼어들지 않습니다.</p>
+    <p data-at="1">5 m 낙하는 빈칸 3번, 1 s. A도 B도 같습니다. 첫 추리의 답, 동시입니다.</p>
+    <p data-at="2">B는 그 1 s 동안 옆으로 빈칸 4번, 5 m 갑니다.</p>
+    <p data-at="3">세게 던지면 멀리 가지만 떨어지는 시간은 그대로입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 비스듬히 던진 공 -->
+<section class="slide" id="n02-oblique" data-title="비스듬히 던진 공의 최고점" data-part="② 비스듬히 던진 물체">
+  <p class="kicker">② 비스듬히 던진 물체 · 최고점의 속도</p>
+  <h2>최고점에서 공은 멈출까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="수평 8 m/s, 연직 6 m/s로 던진 공의 포물선과 최고점의 속도">
+        <defs>
+          <marker id="n02o-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="n02o-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+        </defs>
+        <line x1="20" y1="340" x2="740" y2="340" stroke="#495057" stroke-width="4"/>
+        <path id="n02-par" d="" fill="none" stroke="#adb5bd" stroke-width="5" stroke-dasharray="10 8"/>
+        <circle cx="90" cy="340" r="11" fill="#ff8787"/>
+        <line x1="90" y1="340" x2="170" y2="340" stroke="#1971c2" stroke-width="5" marker-end="url(#n02o-b)"/>
+        <line x1="90" y1="340" x2="90" y2="280" stroke="#e03131" stroke-width="5" marker-end="url(#n02o-r)"/>
+        <text x="100" y="375" font-size="18" font-weight="800" fill="#1864ab">8 m/s</text><text x="80" y="300" font-size="18" font-weight="800" fill="#c92a2a" text-anchor="end">6 m/s</text>
+        <g data-step="1"><circle cx="378" cy="160" r="11" fill="#ff8787"/>
+          <line x1="378" y1="160" x2="458" y2="160" stroke="#1971c2" stroke-width="5" marker-end="url(#n02o-b)"/>
+          <text x="378" y="135" font-size="19" font-weight="800" fill="#1c3a5e" text-anchor="middle">최고점 (0.6 s, 1.8 m)</text></g>
+        <text x="740" y="395" font-size="15" fill="#5c677d" text-anchor="end">⚠ 높이 방향을 늘려 그렸습니다</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>수평 8 m/s, 연직 6 m/s로 던진다 (처음 속력 10 m/s)</p>
+      <p class="mt" data-step="1">최고점: 연직 속도 = <b class="blank" data-n="5" data-step="1">0</b></p>
+      <p class="mt" data-step="2">수평 속도 = <b class="blank" data-n="6" data-step="2">8</b> m/s 그대로 → 속도는 0이 아니다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이번에는 비스듬히 던집니다. 처음 속도를 수평 8, 연직 6으로 나누었습니다.</p>
+    <p data-at="1">연직 속도는 1 s에 10 m/s씩 줄어 0.6 s에 빈칸 5번, 0이 됩니다. 그때가 최고점, 높이 1.8 m.</p>
+    <p data-at="2">하지만 수평 속도는 빈칸 6번, 8 m/s 그대로입니다. 최고점에서 공이 멈춘다는 생각은 오해예요. 멈춘다면 그 자리에서 똑바로 떨어지겠죠.</p>
+  </aside>
+</section>
+
+<!-- 7 에너지 막대 -->
+<section class="slide soft" id="n02-energy" data-title="포물선 운동의 에너지" data-part="② 비스듬히 던진 물체">
+  <p class="kicker">② 비스듬히 던진 물체 · 에너지 막대 (질량 1 kg)</p>
+  <h2>높이별로 운동 에너지와 위치 에너지를 나누면</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="던질 때, 최고점, 떨어질 때 운동 에너지와 위치 에너지 막대">
+      <line x1="150" y1="280" x2="1250" y2="280" stroke="#1c3a5e" stroke-width="3"/>
+      <g font-size="22" font-weight="800" text-anchor="middle">
+        <rect x="260" y="80" width="140" height="200" fill="#4dabf7"/><text x="330" y="190" fill="#fff">50 J</text><text x="330" y="315" fill="#1c3a5e">던질 때</text>
+        <g data-step="1"><rect x="630" y="152" width="140" height="128" fill="#4dabf7"/><text x="700" y="225" fill="#fff">32 J</text>
+          <rect x="630" y="80" width="140" height="72" fill="#ffa94d"/><text x="700" y="125" fill="#fff">18 J</text><text x="700" y="315" fill="#1c3a5e">최고점</text></g>
+        <g data-step="2"><rect x="1000" y="80" width="140" height="200" fill="#4dabf7"/><text x="1070" y="190" fill="#fff">50 J</text><text x="1070" y="315" fill="#1c3a5e">땅에 닿을 때</text></g>
+      </g>
+      <line x1="230" y1="80" x2="1170" y2="80" stroke="#1c3a5e" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="150" y="60" font-size="20" font-weight="800" fill="#1864ab">파랑 = 운동 에너지</text><text x="420" y="60" font-size="20" font-weight="800" fill="#d9480f">주황 = 위치 에너지</text>
+    </svg>
+  </div>
+  <p class="big center" data-step="3">½ × 1 × 8² + 1 × 10 × 1.8 = 32 + 18 = 50 J → 공기 저항이 없으면 역학적 에너지 <b class="blank" data-n="7" data-step="3">보존</b></p>
+  <aside class="script">
+    <p>1 kg 공을 10 m/s로 던지면 운동 에너지 50 J.</p>
+    <p data-at="1">최고점에서는 수평 속도 8 m/s만 남아 운동 에너지 32 J, 높이 1.8 m의 위치 에너지 18 J. 운동 에너지가 0이 아니라는 것도 최고점 속도가 0이 아니라는 증거입니다.</p>
+    <p data-at="2">땅에 다시 닿으면 50 J.</p>
+    <p data-at="3">합은 언제나 50 J, 빈칸 7번, 역학적 에너지 보존입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 원운동 -->
+<section class="slide" id="n02-circle" data-title="힘이 속도에 수직이면" data-part="③ 등속 원운동과 구심력">
+  <p class="kicker">③ 등속 원운동과 구심력 · 줄에 매단 공</p>
+  <h2>힘이 속도와 늘 수직이면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="원운동하는 물체의 두 위치에서 속도는 접선 방향, 힘은 중심 방향">
+        <defs>
+          <marker id="n02c-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="n02c-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+        </defs>
+        <circle cx="330" cy="210" r="150" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="8 8"/>
+        <circle cx="330" cy="210" r="7" fill="#495057"/>
+        <circle cx="330" cy="60" r="16" fill="#74c0fc"/><circle cx="480" cy="210" r="16" fill="#74c0fc"/>
+        <line x1="346" y1="60" x2="460" y2="60" stroke="#1971c2" stroke-width="6" marker-end="url(#n02c-b)"/>
+        <line x1="480" y1="226" x2="480" y2="340" stroke="#1971c2" stroke-width="6" marker-end="url(#n02c-b)"/>
+        <text x="470" y="50" font-size="20" font-weight="800" fill="#1864ab">속도</text>
+        <g data-step="1"><line x1="330" y1="76" x2="330" y2="150" stroke="#e03131" stroke-width="6" marker-end="url(#n02c-r)"/>
+          <line x1="464" y1="210" x2="390" y2="210" stroke="#e03131" stroke-width="6" marker-end="url(#n02c-r)"/>
+          <text x="345" y="125" font-size="20" font-weight="800" fill="#c92a2a">힘</text><text x="420" y="200" font-size="20" font-weight="800" fill="#c92a2a" text-anchor="middle">힘</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>속도: 원의 접선 방향</p>
+      <p class="mt" data-step="1">힘(줄이 당기는 힘): 원의 중심 방향 → 속도와 수직</p>
+      <p class="mt" data-step="2">속력은 그대로, 운동 <b class="blank" data-n="8" data-step="2">방향</b>만 바뀐다 → 등속 원운동</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>줄에 매단 공을 일정한 빠르기로 돌립니다. 속도는 원에 접하는 방향입니다.</p>
+    <p data-at="1">줄은 공을 중심 쪽으로 당깁니다. 어느 위치에서나 힘이 속도와 수직이에요.</p>
+    <p data-at="2">힘이 속도와 같은 방향이면 빨라지고, 수직이면 빈칸 8번, 방향만 바뀝니다. 그래서 같은 빠르기로 원을 돌죠. 이것이 등속 원운동입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 구심 가속도 -->
+<section class="slide soft" id="n02-accel" data-title="구심 가속도" data-part="③ 등속 원운동과 구심력">
+  <p class="kicker">③ 등속 원운동과 구심력 · 속력이 같아도 가속도가 있다</p>
+  <h2>방향이 바뀌는 것도 가속이다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>속도(벡터)의 방향이 바뀌므로 가속도가 있다</p>
+      <p class="mt">방향: 원의 <b class="blank" data-n="9" data-step="1">중심</b> → 구심 가속도</p>
+      <p class="big mt">a = v² ÷ r</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>v = 10 m/s, r = 5 m</p>
+      <p class="mt">a = 10² ÷ 5 = <b class="blank" data-n="10" data-step="2">20</b> m/s²</p>
+      <p class="mt" data-step="3">빠를수록(v²), 반지름이 작을수록 크다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>속력이 같은데 가속도가 있다니 이상하죠. 가속도는 속도의 변화이고, 속도는 벡터입니다.</p>
+    <p data-at="1">방향이 바뀌는 쪽, 빈칸 9번, 중심을 향합니다. 크기는 v²/r.</p>
+    <p data-at="2">10 m/s로 반지름 5 m를 돌면 빈칸 10번, 20 m/s². 중력 가속도의 두 배입니다.</p>
+    <p data-at="3">급커브를 빠르게 돌면 몸이 크게 쏠리는 까닭이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 구심력 -->
+<section class="slide" id="n02-force" data-title="구심력" data-part="③ 등속 원운동과 구심력">
+  <p class="kicker">③ 등속 원운동과 구심력 · 중심으로 당기는 힘</p>
+  <h2>F = ma = mv² ÷ r</h2>
+  <p class="big center" data-step="1">원운동을 하게 하는 중심 방향의 알짜힘 = <b class="blank" data-n="11" data-step="1">구심력</b> (1 kg, 10 m/s, 5 m → 20 N)</p>
+  <div class="cols mt2" data-step="2">
+    <div class="card"><h3>줄에 매단 공</h3><p>줄의 장력</p></div>
+    <div class="card"><h3>커브를 도는 자동차</h3><p>타이어와 도로 사이 마찰력</p></div>
+    <div class="card"><h3>지구를 도는 달</h3><p>지구의 중력 (다음 시간)</p></div>
+  </div>
+  <aside class="script">
+    <p>가속도에 질량을 곱하면 힘입니다.</p>
+    <p data-at="1">빈칸 11번, 구심력. 따로 있는 새 힘이 아니라, 중심을 향하는 알짜힘에 붙인 이름입니다.</p>
+    <p data-at="2">줄이면 장력, 자동차면 마찰력, 달이면 중력이 구심력 역할을 합니다. 빙판길 커브에서 차가 미끄러지는 것은 마찰력이 모자라기 때문이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 원심력 오해 -->
+<section class="slide soft" id="n02-cut" data-title="줄이 끊어지면" data-part="③ 등속 원운동과 구심력">
+  <p class="kicker">③ 등속 원운동과 구심력 · 흔한 오해</p>
+  <h2>줄이 끊어지면 공은 바깥쪽으로 튕겨 나갈까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 380" aria-label="줄이 끊어진 순간 공은 접선 방향으로 직진하고 바깥쪽으로 가지 않는다">
+        <defs><marker id="n02t-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+        <circle cx="260" cy="240" r="130" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="8 8"/>
+        <circle cx="260" cy="240" r="7" fill="#495057"/>
+        <line x1="260" y1="240" x2="260" y2="126" stroke="#868e96" stroke-width="2"/>
+        <circle cx="260" cy="110" r="16" fill="#74c0fc"/>
+        <g data-step="1"><line x1="260" y1="94" x2="260" y2="20" stroke="#e03131" stroke-width="3" stroke-dasharray="8 6"/>
+          <text x="245" y="40" font-size="20" font-weight="800" fill="#c92a2a" text-anchor="end">✕ 바깥쪽?</text></g>
+        <g data-step="2"><line x1="276" y1="110" x2="640" y2="110" stroke="#1971c2" stroke-width="6" marker-end="url(#n02t-b)"/>
+          <circle cx="420" cy="110" r="16" fill="#74c0fc" opacity=".5"/><circle cx="580" cy="110" r="16" fill="#74c0fc" opacity=".3"/>
+          <text x="460" y="150" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">끊어진 순간의 속도 방향으로 직진</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">바깥으로 미는 ‘원심력’이 실제로 작용한다면 바깥쪽으로 가야 한다</p>
+      <p class="mt" data-step="2">실제로는 <b class="blank" data-n="12" data-step="2">접선</b> 방향으로 직진 — 구심력이 사라졌을 뿐</p>
+      <p class="mt" data-step="3">돌고 있는 사람이 느끼는 ‘바깥으로 쏠림’은 관성 때문</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>원을 돌던 공의 줄을 맨 위에서 놓습니다.</p>
+    <p data-at="1">원심력이라는 힘이 진짜로 공을 바깥으로 민다면 중심에서 멀어지는 쪽으로 날아가야 합니다.</p>
+    <p data-at="2">실제로는 그 순간의 속도 방향, 빈칸 12번, 접선 방향으로 똑바로 날아갑니다. 해머던지기 선수가 손을 놓는 타이밍을 맞추는 까닭이에요.</p>
+    <p data-at="3">차가 돌 때 몸이 바깥으로 쏠리는 느낌은 몸이 직진하려는 관성 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="n02-check" data-title="확인 — 최고점의 속도" data-part="정리">
+  <p class="kicker">확인 · 비스듬히 차 올린 축구공</p>
+  <h2>최고점에서 공의 속도는?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 0이다 — 잠깐 멈춘다</div>
+    <div class="opt right" data-step="1">㉡ 수평 성분만 남는다 — 처음 수평 속도와 같다</div>
+    <div class="opt wrong" data-step="1">㉢ 연직 성분만 남는다</div>
+  </div>
+  <p class="big center mt2" data-step="2">최고점에서는 <span class="c-orange">연직 속도만 0</span> (공기 저항 무시)</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 수평 방향으로는 힘이 없어 수평 속도는 처음 그대로입니다.</p>
+    <p data-at="2">연직 속도만 0입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="n02-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>힘과 속도의 방향 관계가 운동을 정한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">포물선 운동 = 수평 <b>등속도</b> + 연직 <b>등가속도</b>(g) · 5 m 낙하 1 s, 던진 속력과 관계없다</li>
+    <li data-k="2" data-step="2">최고점: 연직 속도 0, 수평 속도 그대로 · 공기 저항이 없으면 역학적 에너지 <b>보존</b></li>
+    <li data-k="3" data-step="3">힘 ⊥ 속도 → 방향만 바뀜: <b>등속 원운동</b> · 구심 가속도 v²/r (10 m/s, 5 m → 20 m/s²)</li>
+    <li data-k="4" data-step="4"><b>구심력</b> mv²/r은 중심 방향 · 줄이 끊어지면 <b>접선</b> 방향으로 직진</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 놓은 공과 던진 공 중 누가 먼저인지 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="n02-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기 (g = 10 m/s²)</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 높이 20 m에서 수평으로 15 m/s로 던진 공이 땅에 닿는 데 걸리는 시간은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 1 s</div>
+        <div class="opt right" data-step="1">㉡ 2 s</div>
+        <div class="opt wrong" data-step="1">㉢ 4 s</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 4 m/s로 반지름 2 m인 원을 등속 원운동하는 물체의 구심 가속도는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 2 m/s²</div>
+        <div class="opt right" data-step="2">㉡ 8 m/s²</div>
+        <div class="opt wrong" data-step="2">㉢ 16 m/s²</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 20 = 5t², t = 2 s. 15 m/s는 함정, 시간에는 영향이 없습니다.</p>
+    <p data-at="2">2번은 ㉡. 4² ÷ 2 = 8 m/s². r로 나누는 것을 잊으면 ㉢.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="n02-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>책상 끝 동전 두 개</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>책상 끝에 동전 하나를 반쯤 걸쳐 두고, 다른 동전을 자로 세게 튕겨 걸쳐 둔 동전을 함께 밀어 떨어뜨려 보자. 하나는 거의 똑바로, 하나는 멀리 날아간다. 바닥에 닿는 소리는 한 번일까, 두 번일까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 케플러 법칙과 중력</h3><p>달은 왜 떨어지지 않고 지구를 돌까? 원운동의 구심력이 중력이라는 생각에서 출발합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>교실이 조용해야 소리를 들을 수 있습니다. 대부분 ‘딸깍’ 한 번만 들립니다. 오늘 첫 추리의 답을 직접 확인하는 활동입니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 최고점 그림의 포물선: x = 8t, y = 6t − 5t² (m). 화면 x: 90 + 8t·60, y: 340 − y·100 (높이 방향 늘림) */
+    var d = ""; for (var i = 0; i <= 48; i++) { var t = i * 0.025, x = 8 * t, y = 6 * t - 5 * t * t; d += (i ? " L" : "M") + (90 + x * 60).toFixed(1) + " " + (340 - y * 100).toFixed(1); }
+    document.getElementById("n02-par").setAttribute("d", d);
+    /* 표지 포물선 */
+    var c = ""; for (var k = 0; k <= 40; k++) { var s = k / 40; c += (k ? " L" : "M") + (225 + s * 800).toFixed(1) + " " + (440 - 1400 * s * (1 - s) * 0.95).toFixed(1); }
+    document.getElementById("n02-cov").setAttribute("d", c);
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

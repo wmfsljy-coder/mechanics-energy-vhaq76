@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 물체의 운동 (역학과 에너지 Ⅰ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #m01-angle .cols { grid-template-columns: repeat(3, 1fr); }
+  #m01-quiz .opt, #m01-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="m01-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="빗면을 미끄러져 내려오는 썰매와 힘의 화살표">
+      <defs><marker id="m01c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker></defs>
+      <path d="M200 60 L1300 440 L200 440 Z" fill="#343a40"/>
+      <line x1="200" y1="60" x2="1300" y2="440" stroke="#adb5bd" stroke-width="8"/>
+      <g transform="translate(700 233) rotate(19)"><rect x="-55" y="-50" width="110" height="44" rx="10" fill="#ff6b6b"/></g>
+      <line x1="710" y1="210" x2="710" y2="400" stroke="#ffd43b" stroke-width="8" marker-end="url(#m01c-a)"/>
+      <line x1="710" y1="210" x2="880" y2="268" stroke="#74c0fc" stroke-width="8" marker-end="url(#m01c-a)"/>
+      <text x="1110" y="430" fill="#adb5bd" font-size="40" font-weight="800">θ</text>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 화살표 길이는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅰ 시공간과 운동 · 01</p>
+    <h1>물체의 운동</h1>
+    <p class="sub" data-step="1">여러 힘이 함께 작용할 때, 물체는 어떻게 움직일까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 여러 힘을 하나로 합치고, 하나의 힘을 둘로 나누는 방법을 배웁니다. 그걸로 빗면 위 물체의 운동을 예측합니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">썰매를 아래로 미는 힘은 중력 전체일까요? 수업 중간에 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="m01-hook" data-title="첫 추리 — 3 N + 4 N" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>3 N과 4 N을 합치면 언제나 7 N일까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>두 사람이 수레에 줄을 매어 끈다.</p>
+      <p class="mt">한 사람은 동쪽으로 3 N, 다른 사람은 북쪽으로 4 N.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>수레가 받는 합쳐진 힘의 크기는 7 N일까? 더 작을까, 클까? 까닭은?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 사람이 서로 직각 방향으로 끌고 있습니다.</p>
+    <p data-at="1">힘의 크기만 더해 7 N이라고 하는 학생이 많습니다. 답은 주지 않고 적게만 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="m01-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>합치고, 나누고, 예측한다</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">벡터와 힘의 합성</li>
+        <li data-k="②">힘의 분해와 빗면</li>
+        <li data-k="③">알짜힘으로 운동 예측</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다. 계산은 g = 10 m/s²로 합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리입니다. 힘을 합치기, 힘을 나누기, 그리고 알짜힘으로 가속도를 구해 운동을 미리 알아내기입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 벡터 -->
+<section class="slide" id="m01-vec" data-title="벡터" data-part="① 벡터와 힘의 합성">
+  <p class="kicker">① 벡터와 힘의 합성 · 방향이 있는 양</p>
+  <h2>크기만으로는 부족한 양</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>크기만 있는 양</h3>
+      <p>질량 2 kg, 시간 3 s, 온도 20 °C</p>
+      <p class="mt">→ 스칼라</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>크기와 방향이 함께 있는 양</h3>
+      <p>힘 ‘동쪽으로 3 N’, 속도 ‘북쪽으로 5 m/s’, 가속도</p>
+      <p class="mt">→ <b class="blank" data-n="1" data-step="2">벡터</b> (화살표: 길이 = 크기, 방향 = 방향)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘3 N’이라고만 하면 어느 쪽으로 당기는지 알 수 없습니다.</p>
+    <p data-at="1">질량, 시간처럼 크기만 있으면 되는 양은 스칼라입니다.</p>
+    <p data-at="2">힘, 속도, 가속도는 방향까지 있어야 하는 양, 빈칸 1번, 벡터입니다. 화살표로 그립니다.</p>
+  </aside>
+</section>
+
+<!-- 5 평행사변형 -->
+<section class="slide soft" id="m01-para" data-title="평행사변형법" data-part="① 벡터와 힘의 합성">
+  <p class="kicker">① 벡터와 힘의 합성 · 첫 추리의 답</p>
+  <h2>두 화살표로 평행사변형을 그리면 대각선이 합력</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="동쪽 3 N과 북쪽 4 N의 평행사변형 합성, 대각선 5 N">
+        <defs>
+          <marker id="m01p-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="m01p-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f9e44"/></marker>
+          <marker id="m01p-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+        </defs>
+        <g stroke="#e9ecef" stroke-width="1"><path d="M200 60 V340 M260 60 V340 M320 60 V340 M380 60 V340 M440 60 V340 M200 340 H500 M200 280 H500 M200 220 H500 M200 160 H500 M200 100 H500"/></g>
+        <circle cx="200" cy="340" r="9" fill="#495057"/>
+        <line x1="200" y1="340" x2="370" y2="340" stroke="#1971c2" stroke-width="7" marker-end="url(#m01p-r)"/>
+        <text x="290" y="375" font-size="22" font-weight="800" fill="#1971c2" text-anchor="middle">동쪽 3 N</text>
+        <line x1="200" y1="340" x2="200" y2="110" stroke="#2f9e44" stroke-width="7" marker-end="url(#m01p-g)"/>
+        <text x="185" y="220" font-size="22" font-weight="800" fill="#2f9e44" text-anchor="end">북쪽 4 N</text>
+        <g data-step="1"><line x1="380" y1="340" x2="380" y2="100" stroke="#868e96" stroke-width="3" stroke-dasharray="8 6"/><line x1="200" y1="100" x2="380" y2="100" stroke="#868e96" stroke-width="3" stroke-dasharray="8 6"/></g>
+        <g data-step="2"><line x1="200" y1="340" x2="372" y2="110" stroke="#e8590c" stroke-width="8" marker-end="url(#m01p-o)"/>
+        <text x="410" y="200" font-size="24" font-weight="900" fill="#e8590c">합력 5 N</text></g>
+        <text x="740" y="390" font-size="16" fill="#5c677d" text-anchor="end">한 칸 = 1 N</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">두 힘을 이웃한 두 변으로 하는 <b class="blank" data-n="2" data-step="1">평행사변형</b>을 그린다</p>
+      <p class="mt" data-step="2">대각선 = 합력: √(3² + 4²) = <b class="blank" data-n="3" data-step="2">5</b> N</p>
+      <p class="mt" data-step="2">방향은 동쪽과 북쪽 사이</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 힘을 같은 점에서 출발하는 화살표로 그립니다. 한 칸이 1 N입니다.</p>
+    <p data-at="1">두 화살표를 두 변으로 하는 빈칸 2번, 평행사변형을 완성합니다. 직각이니 직사각형이 되었네요.</p>
+    <p data-at="2">대각선이 합력입니다. 피타고라스 정리로 빈칸 3번, 5 N. 7 N이 아닙니다. 첫 추리의 답이에요.</p>
+  </aside>
+</section>
+
+<!-- 6 합력의 범위 -->
+<section class="slide" id="m01-range" data-title="합력의 크기 범위" data-part="① 벡터와 힘의 합성">
+  <p class="kicker">① 벡터와 힘의 합성 · 각도에 따라 달라진다</p>
+  <h2>3 N과 4 N의 합력은 1 N부터 7 N까지</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>반대 방향</h3><p class="big">4 − 3 = 1 N</p><p class="mt">가장 작다</p></div>
+    <div class="card" data-step="2"><h3>직각</h3><p class="big">5 N</p><p class="mt">평행사변형의 대각선</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">두 힘 크기의 합 7 N은 두 힘이 <b class="blank" data-n="4" data-step="3">같은 방향</b>일 때만 — 1 N ≤ 합력 ≤ 7 N</p>
+  <aside class="script">
+    <p>사이 각도를 바꾸어 봅니다. 팔 두 개로 화살표를 만들어 보게 해도 좋습니다.</p>
+    <p data-at="1">반대로 당기면 1 N, 가장 작습니다.</p>
+    <p data-at="2">직각이면 5 N.</p>
+    <p data-at="3">7 N이 되는 것은 빈칸 4번, 같은 방향일 때뿐입니다. 합력 크기는 언제나 두 힘 크기의 합이라는 생각은 오해예요.</p>
+  </aside>
+</section>
+
+<!-- 7 힘의 분해 -->
+<section class="slide soft" id="m01-split" data-title="힘의 분해" data-part="② 힘의 분해와 빗면">
+  <p class="kicker">② 힘의 분해와 빗면 · 비스듬히 끄는 썰매</p>
+  <h2>한 힘을 두 방향의 성분으로 나눈다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 380" aria-label="수평과 60도를 이루는 20 N의 힘을 수평 성분 10 N과 수직 성분 약 17 N으로 나눈 그림">
+        <defs>
+          <marker id="m01s-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+          <marker id="m01s-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+        </defs>
+        <line x1="40" y1="330" x2="720" y2="330" stroke="#495057" stroke-width="4"/>
+        <rect x="120" y="290" width="130" height="40" rx="10" fill="#e9c46a"/>
+        <line x1="250" y1="300" x2="390" y2="58" stroke="#e8590c" stroke-width="7" marker-end="url(#m01s-o)"/>
+        <text x="330" y="70" font-size="22" font-weight="800" fill="#e8590c" text-anchor="end">20 N</text>
+        <path d="M300 300 A50 50 0 0 0 275 257" fill="none" stroke="#495057" stroke-width="2"/>
+        <text x="312" y="275" font-size="20" fill="#495057">60°</text>
+        <g data-step="1">
+          <line x1="250" y1="300" x2="380" y2="300" stroke="#1971c2" stroke-width="6" marker-end="url(#m01s-b)"/>
+          <line x1="395" y1="300" x2="395" y2="70" stroke="#1971c2" stroke-width="6" marker-end="url(#m01s-b)"/>
+          <line x1="250" y1="300" x2="395" y2="300" stroke="#1971c2" stroke-width="1" stroke-dasharray="6 6"/>
+          <text x="420" y="320" font-size="21" font-weight="800" fill="#1864ab">수평 성분</text>
+          <text x="420" y="180" font-size="21" font-weight="800" fill="#1864ab">수직 성분 ≈ 17 N</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">한 힘을 서로 수직인 두 성분으로 나누는 것 = 힘의 <b class="blank" data-n="5" data-step="1">분해</b></p>
+      <p class="mt" data-step="2">수평 성분 = 20 × cos60° = <b class="blank" data-n="6" data-step="2">10</b> N → 썰매를 앞으로 끄는 몫</p>
+      <p class="mt" data-step="2">수직 성분 = 20 × sin60° ≈ 17 N → 썰매를 들어 올리는 몫</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>썰매 줄을 비스듬히 위로 20 N 당깁니다. 이 힘 전부가 썰매를 앞으로 끌까요?</p>
+    <p data-at="1">평행사변형을 거꾸로 써서 수평과 수직 두 성분으로 나눕니다. 빈칸 5번, 힘의 분해입니다.</p>
+    <p data-at="2">앞으로 끄는 몫은 빈칸 6번, 10 N뿐입니다. cos60°는 0.5예요. 나머지 성분은 썰매를 위로 들어 올리는 데 쓰입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 빗면 중력 분해 -->
+<section class="slide" id="m01-incline" data-title="빗면 위 중력의 분해" data-part="② 힘의 분해와 빗면">
+  <p class="kicker">② 힘의 분해와 빗면 · 표지의 질문</p>
+  <h2>빗면 위에서 중력을 둘로 나누면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="경사각 θ인 빗면 위 물체의 중력 mg를 빗면에 나란한 성분 mg sinθ와 수직인 성분 mg cosθ로 나눈 벡터 그림">
+        <defs>
+          <marker id="m01i-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#212529"/></marker>
+          <marker id="m01i-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+          <marker id="m01i-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+          <marker id="m01i-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f9e44"/></marker>
+        </defs>
+        <path d="M80 370 L680 370 L680 24 Z" fill="#e9ecef" stroke="#495057" stroke-width="3"/>
+        <path d="M150 370 A70 70 0 0 0 141 335" fill="none" stroke="#495057" stroke-width="2"/>
+        <text x="160" y="358" font-size="24" font-weight="800" fill="#495057">θ</text>
+        <rect x="-32" y="-25" width="64" height="50" rx="6" fill="#e9c46a" transform="translate(368 175) rotate(-30)"/>
+        <line x1="368" y1="175" x2="368" y2="325" stroke="#212529" stroke-width="6" marker-end="url(#m01i-k)"/>
+        <text x="380" y="345" font-size="22" font-weight="800" fill="#212529">mg</text>
+        <g data-step="1">
+          <line x1="368" y1="175" x2="306" y2="211" stroke="#e8590c" stroke-width="6" marker-end="url(#m01i-o)"/>
+          <text x="290" y="245" font-size="21" font-weight="800" fill="#e8590c" text-anchor="end">빗면 아래 방향 성분</text>
+        </g>
+        <g data-step="2">
+          <line x1="368" y1="175" x2="431" y2="285" stroke="#1971c2" stroke-width="6" marker-end="url(#m01i-b)"/>
+          <line x1="306" y1="212" x2="368" y2="325" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 6"/>
+          <line x1="431" y1="287" x2="368" y2="325" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 6"/>
+          <text x="445" y="280" font-size="21" font-weight="800" fill="#1971c2">빗면에 수직인 성분</text>
+        </g>
+        <g data-step="3">
+          <line x1="368" y1="175" x2="306" y2="67" stroke="#2f9e44" stroke-width="6" marker-end="url(#m01i-g)"/>
+          <text x="296" y="60" font-size="21" font-weight="800" fill="#2f9e44" text-anchor="end">수직항력</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">빗면에 나란한 성분 <b class="blank" data-n="7" data-step="1">mg sinθ</b> → 물체를 빗면 아래로 가속</p>
+      <p class="mt" data-step="2">빗면에 수직인 성분 <b class="blank" data-n="8" data-step="2">mg cosθ</b></p>
+      <p class="mt" data-step="3">→ 빗면이 떠받치는 수직항력과 비긴다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>빗면 위 상자에 중력 mg가 똑바로 아래로 작용합니다.</p>
+    <p data-at="1">빗면 방향으로 나누면 빗면 아래쪽 성분, 빈칸 7번, mg sinθ가 상자를 미끄러뜨립니다.</p>
+    <p data-at="2">빗면에 수직인 성분은 빈칸 8번, mg cosθ.</p>
+    <p data-at="3">이 성분은 빗면이 밀어 주는 수직항력과 비겨 상자가 빗면을 뚫고 들어가지 않습니다. 그러니 썰매를 아래로 미는 힘은 중력 전체가 아니라 mg sinθ입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 30도 빗면 -->
+<section class="slide soft" id="m01-30" data-title="30° 빗면 계산" data-part="② 힘의 분해와 빗면">
+  <p class="kicker">② 힘의 분해와 빗면 · 계산해 보기 (g = 10 m/s²)</p>
+  <h2>무게 10 N, 마찰 없는 30° 빗면</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>알짜힘 = mg sin30° = 10 × 0.5</p>
+      <p class="mt">= <b class="blank" data-n="9" data-step="1">5</b> N (빗면 아래 방향)</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>질량 1 kg이므로 a = 5 ÷ 1 = 5 m/s²</p>
+      <p class="mt" data-step="3">일반적으로 a = mg sinθ ÷ m = <b class="blank" data-n="10" data-step="3">g sinθ</b> → 질량과 관계없다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>무게 10 N, 곧 질량 1 kg 물체를 마찰 없는 30° 빗면에 둡니다.</p>
+    <p data-at="1">sin30°는 0.5. 알짜힘 빈칸 9번, 5 N입니다.</p>
+    <p data-at="2">F = ma로 가속도 5 m/s².</p>
+    <p data-at="3">식으로 쓰면 m이 지워져 빈칸 10번, g sinθ. 무거운 상자든 가벼운 상자든 같은 빗면에서는 같은 가속도로 미끄러집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 각도 비교 -->
+<section class="slide" id="m01-angle" data-title="경사각에 따른 가속도" data-part="② 힘의 분해와 빗면">
+  <p class="kicker">② 힘의 분해와 빗면 · 경사각을 바꾸면</p>
+  <h2>a = g sinθ, 기울수록 커진다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>θ = 0° (평평한 바닥)</h3><p class="big">a = 0</p><p class="mt">sin0° = 0, 미끄러지지 않는다</p></div>
+    <div class="card" data-step="2"><h3>θ = 30°</h3><p class="big">a = 5 m/s²</p><p class="mt">sin30° = 0.5</p></div>
+    <div class="card" data-step="3"><h3>θ = 90° (수직 벽)</h3><p class="big">a = 10 m/s²</p><p class="mt">sin90° = 1, 자유 낙하와 같다</p></div>
+  </div>
+  <aside class="script">
+    <p>같은 식으로 각도만 바꿔 봅니다.</p>
+    <p data-at="1">평평하면 0.</p>
+    <p data-at="2">30°면 g의 절반.</p>
+    <p data-at="3">90°면 그냥 떨어지는 것과 같아 g. 갈릴레이가 빗면으로 낙하를 느리게 만들어 연구한 까닭이 여기 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 마찰 -->
+<section class="slide soft" id="m01-fric" data-title="마찰이 있는 빗면" data-part="③ 알짜힘으로 운동 예측">
+  <p class="kicker">③ 알짜힘으로 운동 예측 · 마찰이 있는 빗면</p>
+  <h2>마찰력이 mg sinθ와 같아지면</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>빗면 아래로 mg sinθ, 빗면 위로 마찰력 f</p>
+      <p class="mt">알짜힘 = mg sinθ − f</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>f = mg sinθ 이면 알짜힘 = 0 → a = 0</p>
+      <p class="mt" data-step="3">멈춰 있던 물체는 계속 정지, 내려오던 물체는 <b class="blank" data-n="11" data-step="3">등속</b>으로 내려온다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>실제 빗면에는 마찰이 있습니다. 마찰력은 미끄러지는 방향의 반대, 빗면 위쪽으로 작용합니다.</p>
+    <p data-at="1">알짜힘은 두 힘의 차이입니다.</p>
+    <p data-at="2">둘이 같으면 알짜힘 0, 가속도 0.</p>
+    <p data-at="3">그러면 정지해 있거나, 빈칸 11번, 등속으로 내려옵니다. 알짜힘이 0이라고 꼭 멈춰 있는 것은 아니에요.</p>
+  </aside>
+</section>
+
+<!-- 12 운동 예측 -->
+<section class="slide" id="m01-predict" data-title="알짜힘으로 운동 예측" data-part="③ 알짜힘으로 운동 예측">
+  <p class="kicker">③ 알짜힘으로 운동 예측 · 힘 → 가속도 → 운동</p>
+  <h2>2 s 뒤 수레는 얼마나 빠를까</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 200" aria-label="2 kg 수레에 오른쪽 10 N, 왼쪽 마찰력 4 N">
+      <defs>
+        <marker id="m01r-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+        <marker id="m01r-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+      </defs>
+      <line x1="200" y1="170" x2="1200" y2="170" stroke="#495057" stroke-width="4"/>
+      <rect x="620" y="80" width="160" height="70" rx="10" fill="#e9c46a"/><circle cx="650" cy="155" r="14" fill="#495057"/><circle cx="750" cy="155" r="14" fill="#495057"/>
+      <text x="700" y="124" font-size="24" font-weight="800" fill="#7a4a00" text-anchor="middle">2 kg</text>
+      <line x1="785" y1="115" x2="1035" y2="115" stroke="#e03131" stroke-width="8" marker-end="url(#m01r-r)"/>
+      <text x="910" y="95" font-size="24" font-weight="800" fill="#e03131" text-anchor="middle">끄는 힘 10 N</text>
+      <line x1="615" y1="115" x2="515" y2="115" stroke="#1971c2" stroke-width="8" marker-end="url(#m01r-b)"/>
+      <text x="560" y="95" font-size="24" font-weight="800" fill="#1971c2" text-anchor="middle">마찰력 4 N</text>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="1"><p>알짜힘 = 10 − 4 = 6 N (오른쪽)</p><p class="mt">a = 6 ÷ 2 = <b class="blank" data-n="12" data-step="1">3</b> m/s²</p></div>
+    <div class="card" data-step="2"><p>정지 출발, 2 s 뒤 (등가속도 운동)</p><p class="mt">v = at = 3 × 2 = 6 m/s, 이동 거리 s = ½at² = 6 m</p></div>
+  </div>
+  <aside class="script">
+    <p>정지한 2 kg 수레를 오른쪽으로 10 N 끄는데, 마찰력 4 N이 반대로 작용합니다.</p>
+    <p data-at="1">먼저 합력, 알짜힘 6 N. 질량으로 나누면 빈칸 12번, 3 m/s².</p>
+    <p data-at="2">가속도를 알면 등가속도 운동 식으로 2 s 뒤 속력 6 m/s, 이동 거리 6 m까지 미리 알 수 있습니다. 힘 → 가속도 → 운동, 이것이 오늘의 순서입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide soft" id="m01-check" data-title="확인 — 합력이 될 수 없는 값" data-part="정리">
+  <p class="kicker">확인 · 6 N과 8 N, 사이 각도는 마음대로</p>
+  <h2>합력의 크기가 될 수 없는 것은?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 2 N</div>
+    <div class="opt wrong" data-step="1">㉡ 10 N</div>
+    <div class="opt right" data-step="1">㉢ 15 N</div>
+  </div>
+  <p class="big center mt2" data-step="2">합력은 <span class="c-orange">8 − 6 = 2 N 이상, 8 + 6 = 14 N 이하</span> (직각이면 10 N)</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉢. 같은 방향이어도 14 N이 최대입니다.</p>
+    <p data-at="2">반대 방향이면 2 N, 직각이면 √(36 + 64) = 10 N. 둘 다 가능합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="m01-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>힘을 합치고 나눠 알짜힘을 구한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">힘·속도·가속도는 <b>벡터</b> — <b>평행사변형법</b>으로 합성 (3 N ⊥ 4 N → 5 N), 크기의 합은 같은 방향일 때만</li>
+    <li data-k="2" data-step="2">힘의 <b>분해</b>: 빗면에서 중력 → <b>mg sinθ</b>(빗면 방향) + <b>mg cosθ</b>(수직항력과 비김)</li>
+    <li data-k="3" data-step="3">마찰 없는 빗면 a = <b>g sinθ</b> (질량과 관계없다) · 마찰력 = mg sinθ면 정지 또는 등속</li>
+    <li data-k="4" data-step="4"><b>알짜힘</b> → F = ma로 가속도 → 등가속도 운동으로 속력·위치 예측</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리에 적은 7 N 이야기를 스스로 고쳐 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="m01-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기 (g = 10 m/s²)</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 마찰 없는 30° 빗면 위 질량 4 kg 물체의 가속도 크기는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 5 m/s²</div>
+        <div class="opt wrong" data-step="1">㉡ 10 m/s²</div>
+        <div class="opt wrong" data-step="1">㉢ 20 m/s²</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 질량 1 kg 물체에 3 N과 4 N의 힘이 서로 직각으로 작용한다. 가속도 크기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 1 m/s²</div>
+        <div class="opt right" data-step="2">㉡ 5 m/s²</div>
+        <div class="opt wrong" data-step="2">㉢ 7 m/s²</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. a = g sinθ = 10 × 0.5 = 5 m/s². 질량 4 kg은 함정입니다. 알짜힘 20 N을 답으로 고르면 ㉢.</p>
+    <p data-at="2">2번은 ㉡. 합력 5 N ÷ 1 kg = 5 m/s². 7 N으로 더하면 ㉢이 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 16 다음 -->
+<section class="slide dark" id="m01-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>용수철저울 두 개로 합력 재기</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>고리 하나에 용수철저울 두 개를 걸고 각도를 바꿔 가며 당겨, 세 번째 저울 하나로 버티는 힘과 비교해 보자. 두 저울 눈금의 합과 세 번째 눈금이 같아지는 것은 어떤 각도일 때일까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 포물선 운동과 원운동</h3><p>오늘 배운 힘의 분해를 운동에도 씁니다. 비스듬히 던진 공의 운동을 수평과 연직으로 나누어 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>종이에 각도기를 그려 두고 각도를 맞추면 좋습니다. 같은 방향일 때만 눈금의 합이 같아집니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

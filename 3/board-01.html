@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 단진동 (역학과 에너지 Ⅲ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="천장에 매달린 용수철 진자가 위아래로 진동하고, 그 위치를 시간에 따라 그리면 사인 곡선이 된다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">역학과 에너지 · Ⅲ 탄성파와 소리 · 01</p>
+    <h1>단진동</h1>
+    <p class="sub" data-step="1">당긴 만큼 되돌리는 힘이 만드는 규칙적인 왕복 운동</p>
+  </div>
+  <aside class="script">
+    <p>오늘부터 탄성파와 소리 단원입니다. 소리도 결국 공기 입자의 진동이라, 그 출발점인 진동부터 봅니다.</p>
+    <p data-at="1">용수철에 매단 추의 왕복 운동을 위치, 속도, 가속도, 주기로 하나씩 풀어 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="더 크게 당기면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>용수철 진자를 더 크게 당겼다 놓으면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>용수철에 추를 매달아 5 cm 당겼다 놓으면 추가 위아래로 오르내립니다. 이번에는 10 cm, 두 배로 당겼다 놓습니다. 추가 오가는 거리는 두 배가 됩니다.</p>
+      <p class="big mt">한 번 왕복하는 데 걸리는 시간은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 거리가 두 배이니 시간도 길어진다</div>
+        <div class="opt">㉡ 처음과 같다</div>
+        <div class="opt">㉢ 더 세게 튕겨 나가니 짧아진다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘먼 길을 가면 오래 걸린다’는 직관으로 ㉠을 고르는 학생이 많습니다. 그 생각을 먼저 꺼내게 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 오늘 복원력과 가속도로 답을 찾습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>단진동</b><span>평형 위치를 중심으로 되풀이하는 왕복 운동</span></div>
+    <div class="card"><b>변위 · 진폭</b><span>평형 위치에서 벗어난 정도와 그 최댓값</span></div>
+    <div class="card"><b>주기 · 진동수</b><span>1회 왕복 시간과 1초당 왕복 횟수</span></div>
+    <div class="card"><b>복원력</b><span>평형 위치로 되돌리는 힘</span></div>
+    <div class="card"><b>용수철 진자</b><span>용수철에 매단 물체의 진동</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 단진동이란 -->
+<section class="slide" id="s-what" data-title="용수철 진자의 운동" data-part="① 단진동의 표현">
+  <p class="kicker">① 단진동의 표현 · 용수철에 추를 매달면</p>
+  <h2>평형 위치를 중심으로 같은 왕복을 되풀이한다</h2>
+  <svg id="whSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="(가) 용수철만, (나) 추를 매달아 늘어나 멈춘 평형 위치, (다) x만큼 당긴 상태, (라) 평형 위치 위로 x만큼 올라간 상태"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">추를 매달아 늘어난 채 멈춘 위치 → <b class="blank" data-n="1" data-step="1">평형 위치</b></p>
+    <p class="cap" data-step="2">마찰을 무시할 때 평형 위치를 중심으로 계속되는 왕복 → <b class="blank" data-n="2" data-step="2">단진동</b></p>
+  </div>
+  <aside class="script">
+    <p>(가)는 용수철만 매단 모습입니다.</p>
+    <p data-at="1">빈칸 1번, 평형 위치. 추를 매달면 용수철이 조금 늘어난 채 멈춥니다. 추에 작용하는 중력과 탄성력이 평형을 이룬 위치입니다.</p>
+    <p data-at="2">빈칸 2번, 단진동. 추를 x만큼 당겼다 놓으면 평형 위치를 지나 위로 x만큼 올라갔다가 다시 내려옵니다. 공기 저항과 마찰을 무시하면 이 왕복이 끝없이 되풀이됩니다.</p>
+  </aside>
+</section>
+
+<!-- 5 진폭·주기·진동수 -->
+<section class="slide soft" id="s-graph" data-title="진폭·주기·진동수" data-part="① 단진동의 표현">
+  <p class="kicker">① 단진동의 표현 · 변위를 시간에 따라 그리면</p>
+  <h2>변위-시간 그래프는 사인 곡선이 된다</h2>
+  <svg id="grSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="변위 x를 시간 t에 따라 그린 사인 곡선. 최대 변위 A가 진폭, 한 번 왕복하는 시간 T가 주기"></svg>
+  <div class="cols" style="gap:30px;grid-template-columns:1fr 1fr 1fr">
+    <p class="cap" data-step="1">평형 위치에서 끝까지의 거리 A → <b class="blank" data-n="3" data-step="1">진폭</b></p>
+    <p class="cap" data-step="2">1회 왕복하는 데 걸리는 시간 T → <b class="blank" data-n="4" data-step="2">주기</b> (s)</p>
+    <p class="cap" data-step="3">1초 동안 왕복하는 횟수 f = 1/T → <b class="blank" data-n="5" data-step="3">진동수</b> (Hz)</p>
+  </div>
+  <aside class="script">
+    <p>평형 위치를 0으로 하고 위쪽을 +로 정해, 추의 위치인 변위 x를 시간에 따라 그렸습니다.</p>
+    <p data-at="1">빈칸 3번, 진폭. 변위의 최댓값 A입니다. 끝에서 끝까지가 아니라 평형 위치에서 끝까지입니다.</p>
+    <p data-at="2">빈칸 4번, 주기. 같은 상태로 돌아오기까지, 곧 한 번 왕복하는 시간 T입니다.</p>
+    <p data-at="3">빈칸 5번, 진동수. 1초에 몇 번 왕복하는지, 주기의 역수 f = 1/T이고 단위는 Hz입니다. 주기가 0.5 s면 진동수는 2 Hz입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 속력의 변화 -->
+<section class="slide" id="s-speed" data-title="어디서 가장 빠를까" data-part="① 단진동의 표현">
+  <p class="kicker">① 단진동의 표현 · 위치에 따른 속력</p>
+  <h2>평형 위치에서 가장 빠르고, 양 끝에서 멈춘다</h2>
+  <svg id="spSvg" viewBox="0 0 1400 390" width="1400" height="390" aria-label="마찰 없는 수평면에서 용수철에 매단 물체: 왼쪽 끝과 오른쪽 끝에서는 순간 정지, 평형 위치에서는 속력이 최대"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">평형 위치를 지날 때 속력이 <b class="blank" data-n="6" data-step="1">최대</b></p>
+    <p class="cap" data-step="2">양 끝(최대 변위)에서 속력은 <b class="blank" data-n="7" data-step="2">0</b> → 순간 정지 후 되돌아온다</p>
+  </div>
+  <aside class="script">
+    <p>마찰 없는 수평면에서 용수철에 매단 물체를 오른쪽으로 당겼다 놓았습니다. 중력 효과가 빠져 보기가 더 쉽습니다.</p>
+    <p data-at="1">빈칸 6번, 최대. 평형 위치를 지날 때 가장 빠릅니다. 용수철의 탄성 퍼텐셜 에너지가 모두 운동 에너지로 바뀐 순간입니다.</p>
+    <p data-at="2">빈칸 7번, 0. 양 끝에서는 운동 방향이 바뀌므로 순간적으로 멈춥니다. 이때는 에너지가 모두 탄성 퍼텐셜 에너지로 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 원운동의 그림자 -->
+<section class="slide soft" id="s-circle" data-title="등속 원운동의 그림자" data-part="② 복원력과 가속도">
+  <p class="kicker">② 복원력과 가속도 · 원운동으로 보는 단진동</p>
+  <h2>단진동은 등속 원운동의 그림자와 똑같다</h2>
+  <svg id="ccSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="반지름 A인 원 위를 각속도 ω로 도는 점의 그림자가 수직선 위에서 단진동하고, 그 위치를 시간에 따라 그리면 x = A sin ωt"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">반지름 A인 원 위를 각속도 ω로 도는 <b class="blank" data-n="8" data-step="1">등속 원운동</b>의 그림자 = 단진동</p>
+    <p class="cap" data-step="2"><span class="fml">x = A sin ωt</span> &nbsp; (ω = 2π/T)</p>
+  </div>
+  <aside class="script">
+    <p>원 위를 일정한 빠르기로 도는 점에 옆에서 평행 광선을 비추면, 벽에 생긴 그림자는 위아래로만 오르내립니다.</p>
+    <p data-at="1">빈칸 8번, 등속 원운동. 이 그림자의 움직임이 용수철 진자의 움직임과 똑같습니다. 그래서 원운동의 식을 빌려 단진동의 위치, 속도, 가속도를 구할 수 있습니다.</p>
+    <p data-at="2">회전각이 ωt일 때 그림자의 위치는 x = A sin ωt입니다. 한 바퀴가 한 주기이므로 ω = 2π/T입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 복원력 -->
+<section class="slide" id="s-force" data-title="복원력 F = −kx" data-part="② 복원력과 가속도">
+  <p class="kicker">② 복원력과 가속도 · 되돌리는 힘</p>
+  <h2>늘이면 당기고, 누르면 민다</h2>
+  <svg id="fcSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="물체를 오른쪽으로 x만큼 당기면 용수철이 왼쪽으로 힘을 주고, 왼쪽으로 밀면 오른쪽으로 힘을 준다. 힘의 크기는 변위에 비례"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="2">변위와 반대 방향, 평형 위치로 되돌리려는 힘 → <b class="blank" data-n="9" data-step="2">복원력</b></p>
+    <p class="cap" data-step="2"><span class="fml">F = −kx</span> &nbsp; (k: 용수철 상수, N/m)</p>
+  </div>
+  <aside class="script">
+    <p>물체를 오른쪽으로 x만큼 당기면 늘어난 용수철이 왼쪽으로 당깁니다. 두 배 당기면 힘도 두 배입니다.</p>
+    <p data-at="1">왼쪽으로 밀어 용수철을 누르면 이번에는 오른쪽으로 밉니다. 어느 쪽이든 힘은 평형 위치를 향합니다.</p>
+    <p data-at="2">빈칸 9번, 복원력. 평형 위치로 되돌리려는 힘입니다. F = −kx에서 음(−)의 부호가 ‘변위와 반대 방향’을 뜻하고, k는 용수철의 단단한 정도인 용수철 상수입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 가속도와 변위 -->
+<section class="slide soft" id="s-acc" data-title="가속도는 변위에 비례" data-part="② 복원력과 가속도">
+  <p class="kicker">② 복원력과 가속도 · 가속도와 변위의 관계</p>
+  <h2>가속도는 변위에 비례하고, 방향은 반대이다</h2>
+  <div class="cols" style="grid-template-columns:660px 1fr;align-items:center">
+    <svg id="acSvg" viewBox="0 0 660 430" width="660" height="430" aria-label="가속도 a를 변위 x에 대해 그리면 원점을 지나고 오른쪽 아래로 기운 직선이 된다"></svg>
+    <div class="lines">
+      <p data-step="1">F = ma = −kx → <span class="fml" style="font-size:28px;padding:6px 16px">a = −(k/m)x = −ω²x</span></p>
+      <p data-step="2">가속도의 크기는 변위에 <b class="blank" data-n="10" data-step="2">비례</b>, 방향은 변위와 <b class="blank" data-n="11" data-step="2">반대</b></p>
+      <p data-step="3">평형 위치: 가속도 0 · 양 끝: 속력 0이지만 가속도의 크기는 최대</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>복원력에 뉴턴 운동 제2법칙을 쓰면 ma = −kx입니다.</p>
+    <p data-at="1">양변을 m으로 나누면 a = −(k/m)x. 원운동으로 구하면 a = −ω²x이고, 둘을 비교하면 ω² = k/m입니다.</p>
+    <p data-at="2">빈칸 10번 비례, 11번 반대. 그래프처럼 원점을 지나고 기울기가 음수인 직선입니다. 이것이 단진동의 조건이기도 합니다.</p>
+    <p data-at="3">여기서 흔한 오해. 양 끝에서 속력이 0이니 가속도도 0일 것 같지만, 변위가 가장 크니 복원력과 가속도가 가장 큽니다. 멈춘 순간에도 힘을 받으니 곧바로 되돌아오는 것이죠. 평형 위치에서는 거꾸로 속력은 최대, 가속도는 0입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 계산 -->
+<section class="slide" id="s-calc" data-title="가속도 계산하기" data-part="② 복원력과 가속도">
+  <p class="kicker">② 복원력과 가속도 · 숫자로 확인</p>
+  <h2>k = 20 N/m, 100 g, 30 cm 당겼다 놓는 순간</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg id="clSvg" viewBox="0 0 620 360" width="620" height="360" aria-label="용수철 상수 20 N/m인 용수철에 0.10 kg 물체를 매달아 0.30 m 당긴 상태. 복원력이 평형 위치 쪽으로 작용"></svg>
+    <div class="lines">
+      <p data-step="1">단위부터: m = 100 g = 0.10 kg, x = 30 cm = 0.30 m</p>
+      <p data-step="2">복원력의 크기 F = kx = 20 × 0.30 = 6.0 N</p>
+      <p data-step="3">가속도의 크기 a = F/m = 6.0 / 0.10 = <b class="blank" data-n="12" data-step="3">60</b> m/s² (평형 위치 쪽)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>교과서 확인 문제와 같은 상황입니다. 먼저 혼자 풀어 보게 합니다.</p>
+    <p data-at="1">단위를 먼저 맞춥니다. g은 kg으로, cm는 m로.</p>
+    <p data-at="2">복원력의 크기는 kx = 6.0 N입니다.</p>
+    <p data-at="3">빈칸 12번, 60. a = 6.0 / 0.10 = 60 m/s²로 중력 가속도의 6배쯤 됩니다. 방향은 평형 위치 쪽입니다. 평형 위치를 지날 때는 x = 0이니 가속도도 0입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 주기 -->
+<section class="slide soft" id="s-period" data-title="용수철 진자의 주기" data-part="③ 용수철 진자의 주기">
+  <p class="kicker">③ 용수철 진자의 주기 · 무엇이 주기를 정할까</p>
+  <h2>주기는 질량과 용수철 상수로만 정해진다</h2>
+  <div class="cols" style="grid-template-columns:1fr 700px;align-items:center">
+    <div class="lines">
+      <p data-step="1">ω² = k/m 이고 T = 2π/ω → <span class="fml">T = 2π√(m/k)</span></p>
+      <p data-step="2">주기는 <b class="blank" data-n="13" data-step="2">진폭</b>과 관계없다 (크게 당기면 더 큰 힘으로 더 빨리 움직인다)</p>
+      <p data-step="3">질량이 4배 → 주기는 <b class="blank" data-n="14" data-step="3">2배</b> · 단단한(k가 큰) 용수철 → 주기가 짧다</p>
+    </div>
+    <svg id="pdSvg" viewBox="0 0 700 420" width="700" height="420" aria-label="용수철 상수 20 N/m에서 질량 0.5 kg은 주기 약 0.99 s, 1.0 kg은 약 1.4 s, 2.0 kg은 약 2.0 s. 질량이 4배일 때 주기는 2배"></svg>
+  </div>
+  <aside class="script">
+    <p>ω² = k/m에 T = 2π/ω를 넣으면 T = 2π√(m/k)입니다.</p>
+    <p data-at="2">빈칸 13번, 진폭. 식에 진폭 A가 없습니다. 두 배로 당기면 가야 할 거리도 두 배지만 복원력도 두 배라 더 빨리 움직여서, 걸리는 시간은 같습니다. 도입의 답은 ㉡이에요. 이 성질 덕분에 진동을 시계에 쓸 수 있습니다.</p>
+    <p data-at="3">빈칸 14번, 2배. 주기는 질량의 제곱근에 비례합니다. 용수철 상수 20 N/m에서 0.5 kg은 약 0.99 s, 2.0 kg은 약 2.0 s입니다. 깜짝 상자의 인형을 빨리 튀어나오게 하려면 단단한 용수철, 가벼운 인형이 좋겠죠.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 양 끝의 가속도" data-part="③ 용수철 진자의 주기">
+  <p class="kicker">확인</p>
+  <h2>오른쪽 끝에서 순간 정지한 순간, 가속도는?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 멈췄으므로 0이다</div>
+      <div class="opt right" data-step="1">㉡ 크기가 가장 크고, 방향은 평형 위치 쪽(왼쪽)이다</div>
+      <div class="opt wrong" data-step="1">㉢ 크기가 가장 크고, 방향은 오른쪽이다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. 오른쪽 끝은 변위가 가장 크므로 복원력과 가속도가 가장 크고, 방향은 변위와 반대인 왼쪽입니다. 속력이 0이라고 가속도가 0인 것은 아닙니다. 공을 위로 던졌을 때 최고점과 같은 이치예요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>되돌리는 힘이 변위에 비례하면 단진동</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>단진동</b>: 평형 위치를 중심으로 되풀이하는 왕복 · <b>진폭</b> A, <b>주기</b> T, 진동수 f = 1/T</li>
+    <li data-k="2" data-step="2">평형 위치에서 속력 최대·가속도 0 · 양 끝에서 속력 0·가속도 최대</li>
+    <li data-k="3" data-step="3"><b>복원력</b> F = −kx → 가속도 a = −(k/m)x: 변위에 비례, 방향은 반대</li>
+    <li data-k="4" data-step="4"><b>용수철 진자</b>의 주기 T = 2π√(m/k): 진폭과 무관 · 질량 4배 → 주기 2배</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 용수철 상수 100 N/m, 질량 1.0 kg, 변위 5.0 cm일 때 가속도의 크기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 0.50 m/s²</div>
+        <div class="opt right" data-step="1">㉡ 5.0 m/s²</div>
+        <div class="opt wrong" data-step="1">㉢ 500 m/s²</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 같은 용수철에 매단 물체의 질량을 4배로 하면 주기는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 2배</div>
+        <div class="opt wrong" data-step="2">㉡ 4배</div>
+        <div class="opt wrong" data-step="2">㉢ 1/2배</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. a = kx/m = 100 × 0.050 / 1.0 = 5.0 m/s². 5.0 cm를 그대로 5로 넣으면 500이 나옵니다.</p>
+    <p data-at="2">2번은 ㉠. T = 2π√(m/k)이므로 √4 = 2배입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>용수철 진자의 주기를 재 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>10번 왕복 시간 재기</h3><p>스탠드에 용수철과 추를 매달고 10회 왕복 시간을 재어 10으로 나누세요. 당기는 거리를 바꿔 보고, 추를 늘려 보세요. 추가 튀어 나가지 않게 조금만 당깁니다. 생각해 볼 질문: 왜 1회가 아니라 10회를 잴까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 탄성파</h3><p>진동 하나가 이웃 입자를 흔들며 퍼져 나가면 파동이 됩니다. 용수철과 줄을 따라 가는 탄성파의 진행, 투과, 반사를 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>1회 왕복은 1초 안팎이라 초시계를 누르는 반응 시간 오차가 큽니다. 10회를 재서 나누면 그 오차가 10분의 1로 줄어듭니다. 당기는 거리를 바꿔도 주기가 거의 같은지 확인하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  /* 세로 용수철 (x, 위 y1 → 아래 y2) */
+  function sprV(x, y1, y2, col) { var n = 10, d = "M" + x + " " + y1 + " v12", h = (y2 - y1 - 24) / n; for (var i = 0; i < n; i++) d += " l" + (i % 2 ? -18 : 18) + " " + (h / 2).toFixed(1) + " l" + (i % 2 ? 18 : -18) + " " + (h / 2).toFixed(1); d += " V" + y2; return "<path d='" + d + "' stroke='" + (col || "#495057") + "' stroke-width='3' fill='none'/>"; }
+  /* 가로 용수철 (x1 → x2, y) */
+  function sprH(x1, x2, y, col) { var n = 12, d = "M" + x1 + " " + y + " h12", w = (x2 - x1 - 24) / n; for (var i = 0; i < n; i++) d += " l" + (w / 2).toFixed(1) + " " + (i % 2 ? 16 : -16) + " l" + (w / 2).toFixed(1) + " " + (i % 2 ? -16 : 16); d += " H" + x2; return "<path d='" + d + "' stroke='" + (col || "#495057") + "' stroke-width='3' fill='none'/>"; }
+  /* 벽·바닥과 상자 */
+  function rig(y, x0, x1) { return "<rect x='" + (x0 - 24) + "' y='" + (y - 50) + "' width='24' height='80' fill='#ced4da'/><line x1='" + x0 + "' y1='" + (y + 30) + "' x2='" + x1 + "' y2='" + (y + 30) + "' stroke='#adb5bd' stroke-width='3'/>"; }
+  function box(x, y, col) { return "<rect x='" + (x - 30) + "' y='" + (y - 30) + "' width='60' height='60' rx='6' fill='" + (col || "#ffd8a8") + "' stroke='#e8590c' stroke-width='3'/>"; }
+
+  /* 표지 */
+  (function () {
+    var h = "<line x1='120' y1='40' x2='360' y2='40' stroke='#868e96' stroke-width='8'/>" + sprV(240, 40, 250, "#adb5bd") + "<rect x='205' y='250' width='70' height='70' rx='8' fill='#ffa94d'/>";
+    h += "<g data-step='1'><line x1='440' y1='285' x2='1520' y2='285' stroke='#495057' stroke-width='2' stroke-dasharray='8 8'/>";
+    var d = ""; for (var x = 0; x <= 1060; x += 5) d += (x ? " L" : "M") + (450 + x) + " " + (285 - 120 * Math.sin(x / 1060 * 4 * Math.PI)).toFixed(1);
+    h += "<path d='" + d + "' stroke='#ffd43b' stroke-width='5' fill='none'/></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: (가)~(라) */
+  (function () {
+    var h = "<defs>" + mk("wh-a", "#e8590c") + "</defs>", cx = [180, 520, 860, 1200], top = 30, eq = 220, X = 70;
+    h += "<line x1='60' y1='" + top + "' x2='1340' y2='" + top + "' stroke='#868e96' stroke-width='8'/>";
+    h += "<line x1='60' y1='" + eq + "' x2='1340' y2='" + eq + "' stroke='#1c7ed6' stroke-width='2' stroke-dasharray='10 8'/>" + T(70, eq - 8, "평형 위치", 19, "#1c7ed6");
+    h += sprV(cx[0], top, 160) + T(cx[0], 390, "(가) 용수철만", 21, "#343a40", "middle");
+    h += sprV(cx[1], top, eq - 30) + box(cx[1], eq) + T(cx[1], 390, "(나) 매달고 멈춤", 21, "#343a40", "middle");
+    h += "<g data-step='1'>" + sprV(cx[2], top, eq + X - 30) + box(cx[2], eq + X) + "<path d='M" + (cx[2] + 56) + " " + eq + " V" + (eq + X - 4) + "' stroke='#e8590c' stroke-width='4' marker-end='url(#wh-a)'/>" + T(cx[2] + 70, eq + 44, "x", 22, "#e8590c") + T(cx[2], 390, "(다) x만큼 당김", 21, "#343a40", "middle") + "</g>";
+    h += "<g data-step='2'>" + sprV(cx[3], top, eq - X - 30) + box(cx[3], eq - X) + "<path d='M" + (cx[3] + 56) + " " + eq + " V" + (eq - X + 4) + "' stroke='#e8590c' stroke-width='4' marker-end='url(#wh-a)'/>" + T(cx[3] + 70, eq - 26, "x", 22, "#e8590c") + T(cx[3], 390, "(라) x만큼 올라감", 21, "#343a40", "middle") + "</g>";
+    $("whSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 변위-시간 그래프 */
+  (function () {
+    var x0 = 120, y0 = 180, W = 1160, A = 120, Tp = 460, h = "<defs>" + mk("gr-a", "#495057") + "</defs>";
+    h += "<line x1='" + x0 + "' y1='" + y0 + "' x2='" + (x0 + W + 30) + "' y2='" + y0 + "' stroke='#495057' stroke-width='3' marker-end='url(#gr-a)'/><line x1='" + x0 + "' y1='" + (y0 + A + 40) + "' x2='" + x0 + "' y2='" + (y0 - A - 40) + "' stroke='#495057' stroke-width='3' marker-end='url(#gr-a)'/>";
+    h += T(x0 + W + 40, y0 + 8, "t", 24, "#495057") + T(x0 - 14, y0 - A - 34, "변위 x", 20, "#495057", "end") + T(x0 - 12, y0 + 7, "0", 19, "#495057", "end");
+    var d = ""; for (var x = 0; x <= W - 40; x += 4) d += (x ? " L" : "M") + (x0 + x) + " " + (y0 - A * Math.sin(2 * Math.PI * x / Tp)).toFixed(1);
+    h += "<path d='" + d + "' stroke='#1c7ed6' stroke-width='5' fill='none'/>";
+    h += "<g data-step='1'><line x1='" + (x0 + Tp / 4) + "' y1='" + y0 + "' x2='" + (x0 + Tp / 4) + "' y2='" + (y0 - A) + "' stroke='#e8590c' stroke-width='4'/>" + T(x0 + Tp / 4 + 12, y0 - A / 2 + 8, "A", 26, "#e8590c") + "<line x1='" + (x0 - 6) + "' y1='" + (y0 - A) + "' x2='" + (x0 + Tp / 4) + "' y2='" + (y0 - A) + "' stroke='#e8590c' stroke-width='2' stroke-dasharray='6 6'/>" + T(x0 - 12, y0 - A + 7, "A", 19, "#e8590c", "end") + T(x0 - 12, y0 + A + 7, "−A", 19, "#e8590c", "end") + "</g>";
+    var ya = y0 + A + 30;
+    h += "<g data-step='2'><line x1='" + (x0 + Tp / 4) + "' y1='" + ya + "' x2='" + (x0 + Tp / 4 + Tp) + "' y2='" + ya + "' stroke='#2f9e44' stroke-width='4'/><line x1='" + (x0 + Tp / 4) + "' y1='" + (ya - 12) + "' x2='" + (x0 + Tp / 4) + "' y2='" + (ya + 12) + "' stroke='#2f9e44' stroke-width='4'/><line x1='" + (x0 + Tp / 4 + Tp) + "' y1='" + (ya - 12) + "' x2='" + (x0 + Tp / 4 + Tp) + "' y2='" + (ya + 12) + "' stroke='#2f9e44' stroke-width='4'/>" + T(x0 + Tp / 4 + Tp / 2, ya - 10, "T (1회 왕복)", 22, "#2f9e44", "middle") + "</g>";
+    $("grSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 속력 */
+  (function () {
+    var h = "<defs>" + mk("sp-v", "#2f9e44") + "</defs>", wall = 120, eqx = 700, A = 240, rows = [[70, -A, "왼쪽 끝: 순간 정지", 2], [195, 0, "평형 위치: 속력 최대", 1], [320, A, "오른쪽 끝: 순간 정지 (놓는 곳)", 2]];
+    h += "<line x1='" + eqx + "' y1='20' x2='" + eqx + "' y2='370' stroke='#1c7ed6' stroke-width='2' stroke-dasharray='10 8'/>" + T(eqx, 386, "평형 위치", 19, "#1c7ed6", "middle");
+    rows.forEach(function (r) {
+      var bx = eqx + r[1], s = rig(r[0], wall, 1300) + sprH(wall, bx - 30, r[0]) + box(bx, r[0]);
+      if (r[1] === 0) s += "<g data-step='1'><line x1='" + (bx + 40) + "' y1='" + r[0] + "' x2='" + (bx + 190) + "' y2='" + r[0] + "' stroke='#2f9e44' stroke-width='7' marker-end='url(#sp-v)'/>" + T(bx + 210, r[0] + 8, r[2], 21, "#2f9e44") + "</g>";
+      else s += "<g data-step='2'>" + T(r[1] < 0 ? bx + 50 : bx + 50, r[0] + 8, r[2], 21, "#c92a2a") + "</g>";
+      h += s;
+    });
+    $("spSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 원운동과 그림자 */
+  (function () {
+    var cx = 210, cy = 200, R = 140, th = 50 * Math.PI / 180, px = cx + R * Math.cos(th), py = cy - R * Math.sin(th), sx = 470, h = "<defs>" + mk("cc-a", "#495057") + "</defs>";
+    h += "<circle cx='" + cx + "' cy='" + cy + "' r='" + R + "' fill='none' stroke='#adb5bd' stroke-width='3'/><line x1='" + cx + "' y1='" + cy + "' x2='" + px.toFixed(1) + "' y2='" + py.toFixed(1) + "' stroke='#495057' stroke-width='3'/><circle cx='" + px.toFixed(1) + "' cy='" + py.toFixed(1) + "' r='12' fill='#e8590c'/>";
+    h += "<path d='M" + (cx + 46) + " " + cy + " A46 46 0 0 0 " + (cx + 46 * Math.cos(th)).toFixed(1) + " " + (cy - 46 * Math.sin(th)).toFixed(1) + "' stroke='#7048e8' stroke-width='3' fill='none'/>" + T(cx + 54, cy - 12, "ωt", 20, "#7048e8");
+    h += T(cx - 12, cy - R / 2, "A", 22, "#495057", "end");
+    h += "<line x1='" + sx + "' y1='" + (cy - R - 20) + "' x2='" + sx + "' y2='" + (cy + R + 20) + "' stroke='#495057' stroke-width='4'/>" + T(sx, cy + R + 50, "그림자", 20, "#495057", "middle");
+    h += "<g data-step='1'><line x1='" + px.toFixed(1) + "' y1='" + py.toFixed(1) + "' x2='" + sx + "' y2='" + py.toFixed(1) + "' stroke='#f08c00' stroke-width='3' stroke-dasharray='8 6'/><circle cx='" + sx + "' cy='" + py.toFixed(1) + "' r='12' fill='#495057'/>";
+    h += "<path d='M" + (sx + 30) + " " + (cy - R) + " V" + (cy + R) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='4 6'/></g>";
+    var g0 = 580, W = 760, Tp = 380;
+    h += "<g data-step='2'><line x1='" + g0 + "' y1='" + cy + "' x2='" + (g0 + W + 20) + "' y2='" + cy + "' stroke='#495057' stroke-width='3' marker-end='url(#cc-a)'/>" + T(g0 + W + 30, cy + 8, "t", 22, "#495057");
+    var d = ""; for (var x = 0; x <= W; x += 4) d += (x ? " L" : "M") + (g0 + x) + " " + (cy - R * Math.sin(2 * Math.PI * x / Tp)).toFixed(1);
+    h += "<path d='" + d + "' stroke='#1c7ed6' stroke-width='5' fill='none'/><line x1='" + sx + "' y1='" + py.toFixed(1) + "' x2='" + (g0 + Tp * 50 / 360) + "' y2='" + py.toFixed(1) + "' stroke='#f08c00' stroke-width='2' stroke-dasharray='6 6'/>" + T(g0 + W - 10, cy - R - 10, "x = A sin ωt", 22, "#1c7ed6", "end") + "</g>";
+    $("ccSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 복원력 */
+  (function () {
+    var h = "<defs>" + mk("fc-f", "#e03131") + mk("fc-x", "#495057") + "</defs>", wall = 120, eqx = 620;
+    h += "<line x1='" + eqx + "' y1='20' x2='" + eqx + "' y2='340' stroke='#1c7ed6' stroke-width='2' stroke-dasharray='10 8'/>" + T(eqx, 372, "평형 위치", 19, "#1c7ed6", "middle");
+    var y1 = 100, b1 = eqx + 200;
+    h += rig(y1, wall, 1320) + sprH(wall, b1 - 30, y1) + box(b1, y1);
+    h += "<line x1='" + eqx + "' y1='" + (y1 + 50) + "' x2='" + (b1 - 4) + "' y2='" + (y1 + 50) + "' stroke='#495057' stroke-width='3' marker-end='url(#fc-x)'/>" + T((eqx + b1) / 2, y1 + 74, "변위 +x", 20, "#495057", "middle");
+    h += "<line x1='" + (b1 - 10) + "' y1='" + (y1 - 46) + "' x2='" + (b1 - 150) + "' y2='" + (y1 - 46) + "' stroke='#e03131' stroke-width='7' marker-end='url(#fc-f)'/>" + T(b1 + 50, y1 - 38, "늘어난 용수철이 당김 ← F", 21, "#e03131");
+    h += "<g data-step='1'>";
+    var y2 = 260, b2 = eqx - 200;
+    h += rig(y2, wall, 1320) + sprH(wall, b2 - 30, y2) + box(b2, y2);
+    h += "<line x1='" + eqx + "' y1='" + (y2 + 50) + "' x2='" + (b2 + 4) + "' y2='" + (y2 + 50) + "' stroke='#495057' stroke-width='3' marker-end='url(#fc-x)'/>" + T((eqx + b2) / 2, y2 + 74, "변위 −x", 20, "#495057", "middle");
+    h += "<line x1='" + (b2 + 10) + "' y1='" + (y2 - 46) + "' x2='" + (b2 + 150) + "' y2='" + (y2 - 46) + "' stroke='#e03131' stroke-width='7' marker-end='url(#fc-f)'/>" + T(b2 + 180, y2 - 38, "F → 눌린 용수철이 밂", 21, "#e03131") + "</g>";
+    $("fcSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: a-x 그래프 */
+  (function () {
+    var cx = 330, cy = 210, L = 230, h = "<defs>" + mk("ac-a", "#495057") + "</defs>";
+    h += "<line x1='" + (cx - L - 20) + "' y1='" + cy + "' x2='" + (cx + L + 30) + "' y2='" + cy + "' stroke='#495057' stroke-width='3' marker-end='url(#ac-a)'/><line x1='" + cx + "' y1='" + (cy + 180) + "' x2='" + cx + "' y2='" + (cy - 190) + "' stroke='#495057' stroke-width='3' marker-end='url(#ac-a)'/>";
+    h += T(cx + L + 30, cy + 34, "변위 x", 20, "#495057", "end") + T(cx + 14, cy - 172, "가속도 a", 20, "#495057");
+    h += T(cx - L, cy + 30, "−A", 19, "#495057", "middle") + T(cx + L, cy + 30, "A", 19, "#495057", "middle") + "<line x1='" + (cx - L) + "' y1='" + (cy - 6) + "' x2='" + (cx - L) + "' y2='" + (cy + 6) + "' stroke='#495057' stroke-width='3'/><line x1='" + (cx + L) + "' y1='" + (cy - 6) + "' x2='" + (cx + L) + "' y2='" + (cy + 6) + "' stroke='#495057' stroke-width='3'/>";
+    h += "<g data-step='2'><line x1='" + (cx - L) + "' y1='" + (cy - 150) + "' x2='" + (cx + L) + "' y2='" + (cy + 150) + "' stroke='#e03131' stroke-width='5'/>" + T(cx + L - 10, cy + 176, "기울기 −k/m", 20, "#e03131", "end") + "</g>";
+    h += "<g data-step='3'><circle cx='" + (cx + L) + "' cy='" + (cy + 150) + "' r='9' fill='#7048e8'/><circle cx='" + (cx - L) + "' cy='" + (cy - 150) + "' r='9' fill='#7048e8'/><circle cx='" + cx + "' cy='" + cy + "' r='9' fill='#2f9e44'/>" + T(cx - L + 18, cy - 156, "끝: |a| 최대", 19, "#7048e8") + T(cx - 14, cy + 34, "평형: a = 0", 19, "#2f9e44", "end") + "</g>";
+    $("acSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 계산 상황 */
+  (function () {
+    var h = "<defs>" + mk("cl-f", "#e03131") + mk("cl-x", "#495057") + "</defs>", wall = 70, eqx = 300, bx = 480, y = 190;
+    h += "<line x1='" + eqx + "' y1='60' x2='" + eqx + "' y2='300' stroke='#1c7ed6' stroke-width='2' stroke-dasharray='10 8'/>" + T(eqx, 330, "평형 위치", 19, "#1c7ed6", "middle");
+    h += rig(y, wall, 600) + sprH(wall, bx - 30, y) + box(bx, y) + T(bx + 40, y + 8, "0.10 kg", 19, "#7f3b08");
+    h += "<line x1='" + eqx + "' y1='" + (y + 52) + "' x2='" + (bx - 4) + "' y2='" + (y + 52) + "' stroke='#495057' stroke-width='3' marker-end='url(#cl-x)'/>" + T((eqx + bx) / 2, y + 78, "0.30 m", 20, "#495057", "middle");
+    h += T(180, y + 70, "k = 20 N/m", 20, "#495057", "middle");
+    h += "<g data-step='2'><line x1='" + (bx - 10) + "' y1='" + (y - 46) + "' x2='" + (bx - 130) + "' y2='" + (y - 46) + "' stroke='#e03131' stroke-width='6' marker-end='url(#cl-f)'/>" + T(bx - 70, y - 58, "6.0 N", 20, "#e03131", "middle") + "</g>";
+    $("clSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 질량에 따른 주기 막대 (k = 20 N/m) */
+  (function () {
+    var D = [[0.5, 0.99], [1.0, 1.40], [2.0, 1.99]], x0 = 170, s = 200, h = "";
+    h += T(350, 36, "k = 20 N/m 일 때 주기 T", 21, "#343a40", "middle");
+    h += "<line x1='" + x0 + "' y1='60' x2='" + x0 + "' y2='370' stroke='#495057' stroke-width='3'/>";
+    [0, 1, 2].forEach(function (t) { var x = x0 + t * s; h += "<line x1='" + x + "' y1='370' x2='" + x + "' y2='380' stroke='#495057' stroke-width='3'/>" + T(x, 404, t + " s", 19, "#495057", "middle", 800); });
+    h += "<line x1='" + x0 + "' y1='370' x2='" + (x0 + 2.2 * s) + "' y2='370' stroke='#495057' stroke-width='3'/>";
+    D.forEach(function (d, i) { var y = 76 + i * 90, w = d[1] * s; h += "<g data-step='" + (i === 1 ? 1 : 3) + "'><rect x='" + x0 + "' y='" + y + "' width='" + w.toFixed(1) + "' height='54' rx='6' fill='" + ["#a5d8ff", "#74c0fc", "#339af0"][i] + "'/>" + T(x0 - 12, y + 35, d[0].toFixed(1) + " kg", 20, "#343a40", "end") + T(x0 + w + 12, y + 35, "약 " + d[1].toFixed(2) + " s", 20, "#1864ab") + "</g>"; });
+    h += "<g data-step='3'>" + T(680, 352, "0.5 kg → 2.0 kg (4배): 주기 2배", 20, "#e8590c", "end") + "</g>";
+    $("pdSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>
